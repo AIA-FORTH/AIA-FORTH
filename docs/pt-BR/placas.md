@@ -21,7 +21,90 @@ O mesmo pacote e o mesmo instalador servem para todas as placas suportadas: o `i
 
 ## ESP32
 
-[A PREENCHER: especificação do ESP32 no mesmo formato da seção do ESP32-C3.]
+### 1. Placa e chip
+
+| | |
+|---|---|
+| Placa | ESP32 DevKit comum (testado com ESP32-D0WD-V3) |
+| Chip | Espressif ESP32 |
+| Arquitetura | Xtensa LX6, 32 bits, dois núcleos, 240 MHz |
+| RAM do chip | 520 KB |
+| Flash | 4 MB |
+| Memória do Forth (dicionário) | 56 KB |
+| Divisão da flash | programa 2 MB · código de máquina 512 KB · arquivos (módulos, blocos) 1.408 KB |
+| Conexão com o PC | USB-serial da placa (CP2102 na placa testada), a 1.500.000 baud |
+| Rádio | Wi-Fi 2,4 GHz |
+
+### 2. Recursos do AIA-FORTH na placa
+
+| Recurso | No ESP32 |
+|---|---|
+| Forth completo: base, blocos, módulos, `INSTALL`, `RELOAD`, `UNINSTALL` | sim |
+| `COMPILE-NATIVE`: código de máquina Xtensa gerado na própria placa | sim; a base vem compilada na instalação (127 palavras) |
+| Overlay: módulo guardado na flash, já em código de máquina, que entra só quando é usado | sim |
+| `RUN` e `CHAIN` | sim |
+| Catálogo de módulos pela rede (`CATALOG`, `DOWNLOAD`, `APPS`, `n APP`) | sim |
+| Wi-Fi, com reconexão sozinha | sim |
+| Console Forth pela rede (TCP, porta 23, com senha) | sim |
+| MQTT (cliente; fala com qualquer broker, como o do Home Assistant) | sim |
+| Infravermelho e pulsos (RMT): transmitir e receber | sim |
+| GPIO, ADC, PWM | sim |
+| Tela virtual (`SCREEN`): jogos e desenhos numa janela do editor, sem tela de verdade | sim |
+| Mensagens em português ou inglês, escolhidas na instalação | sim |
+
+Foi no ESP32 que o desempenho foi medido: o código nativo ganha do MicroPython em todos os testes e empata ou ganha do C++ no laço e na soma.
+
+### 3. Configurar o Wi-Fi
+
+O ESP32 configura a rede pela USB, no editor:
+
+```forth
+S" nome-da-rede" S" senha-da-rede" WIFI-CONFIG WIFI-SAVE BYE
+```
+
+A placa reinicia e conecta. Daí em diante, conecta sozinha a cada boot e depois de uma falta de luz, e tenta de novo sozinha se a rede cair. `WIFI-STATUS .` mostra `2` quando está conectada.
+
+### 4. Pinos
+
+| Pino | Uso |
+|---|---|
+| GPIO 4, 13, 14, 16 a 19, 21 a 23, 25 a 27 | livres |
+| GPIO 32 a 39 | com ADC |
+| GPIO 34 a 39 | só entrada (sem saída e sem resistor interno) |
+| GPIO 0, 2, 5, 12, 15 | lidos no boot: livres, mas não force nível ao ligar a placa (o GPIO 12 em nível alto no boot impede a placa de iniciar) |
+| GPIO 0 | também é o botão BOOT |
+| GPIO 1 e 3 | console USB-serial: a placa recusa o uso (erro -295) |
+| GPIO 6 a 11 | flash: a placa recusa o uso (erro -295) |
+
+`n GPIO-VALID? .` confere um pino. Um pino já em uso por PWM, ADC ou infravermelho recusa outro uso (erro -296).
+
+**Cuidados de ligação**
+- Os pinos trabalham em 3,3 V.
+- Motor, servo, relé e LED de potência vão por transistor ou driver, com fonte própria. Um servo alimentado pela placa derruba a alimentação dela.
+- Carga feita para pulsos (como um LED infravermelho) não deve ficar ligada direto: use `RMT-SEND`, não `1 n GPIO!`.
+
+### 5. Características da placa
+
+| Característica | Como lidar |
+|---|---|
+| ADC só nos GPIO 32 a 39 (os outros canais do chip disputam com o Wi-Fi) | ligar sensores analógicos nesses pinos |
+| Bluetooth não é usado pelo AIA-FORTH no ESP32 | o Wi-Fi é configurado pela USB |
+| Precisa do driver da USB-serial da placa (CP210x na placa testada) | instalar uma vez no PC |
+| Console pela rede: um usuário por vez, sem criptografia | usar só na rede local |
+| Atualização do firmware pela USB | `instalar.bat` |
+
+Com 56 KB de Forth e 1,4 MB de arquivos, cabem programas grandes; o overlay continua disponível para dividir aplicações em partes.
+
+### 6. Instalação
+
+O mesmo pacote e o mesmo `instalar.bat` do C3: ele reconhece a placa sozinho. No ESP32:
+- Instale antes o driver CP210x, se a porta não aparecer.
+- Se a placa não responder: segure **BOOT**, aperte e solte **EN** (o reset do DevKit), solte o BOOT e rode de novo.
+- Depois de instalar, configure o Wi-Fi pela USB (seção 3).
+
+### 7. Aplicação real: jogos com tela virtual
+
+O jogo **NOVA** roda inteiro no ESP32, em cinco módulos (abertura, asteroides, pouso, nave-mãe e fim) que se revezam na memória com `CHAIN`: só uma parte fica carregada por vez. A imagem aparece numa janela do editor, sem tela de verdade; as setas do teclado chegam à placa como teclas. 278 das 280 palavras do jogo rodam em código de máquina, a 16 a 20 quadros por segundo. O catálogo traz também BREAKOUT, FOGUETE e CORRIDA, baixados pela rede com `DOWNLOAD`.
 
 ---
 
