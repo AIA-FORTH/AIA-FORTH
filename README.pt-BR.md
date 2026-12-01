@@ -71,6 +71,8 @@ Tabela completa, condições e programas para repetir o teste: [docs/pt-BR/desem
 | Bluetooth (BLE) | | ✔ | | |
 | Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | |
 
+Detalhes de cada placa, pinos e configuração: [Placas](docs/pt-BR/placas.md).
+
 ## Comece
 
 Você precisa de: Windows 10 ou 11 (64 bits), Python 3.13 e uma placa ESP32 ou ESP32-C3 com cabo USB de dados.
