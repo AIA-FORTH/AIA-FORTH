@@ -146,4 +146,4 @@ Erros do próprio AIA-BYTE:
 
 Índice 255 na resposta de erro: vale para o pacote inteiro; nada foi executado.
 
-Lista completa dos códigos do AIA-FORTH: [A PREENCHER: docs/pt-BR/erros.md]
+Lista completa dos códigos do AIA-FORTH: [Códigos de erro](erros.md)
