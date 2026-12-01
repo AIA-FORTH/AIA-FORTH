@@ -6,8 +6,6 @@ O AIA-BYTE é o protocolo binário compacto com que uma IA, ou qualquer programa
 
 **O formato é aberto.** Esta página descreve tudo o que é preciso para montar e ler um pacote: moldura, tipos, ordem dos bytes, CRC, respostas, erros e a tabela `CODES`. Qualquer IA consegue aprender e falar com a placa. A implementação dentro do núcleo é fechada.
 
-<!-- Estado em 30/11: faltam os testes na placa e no console interativo, e o aviso espontâneo da placa. Atualizar antes de publicar. -->
-
 ## A ideia em um exemplo
 
 A ordem é a do Forth: parâmetros antes, palavra depois.
