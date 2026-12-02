@@ -2,7 +2,7 @@
 
 **Faz a placa entender você e a sua IA em tempo real.**
 
-*Artificial Intelligence Assisted Forth*: um sistema Forth que roda dentro das placas da família ESP32, com editor no computador, para você e a sua IA programarem a placa juntos. Escreva, teste, corrija e [compile em código de máquina](docs/pt-BR/desempenho.md) **na própria placa**, sem recompilar nem regravar o firmware.
+*Artificial Intelligence Assisted Forth*: um sistema Forth que roda dentro de microcontroladores (ESP32, ESP32-C3 e Arduino Nano RP2040 Connect), com editor no computador, para você e a sua IA programarem a placa juntos. Escreva, teste, corrija e [compile em código de máquina](docs/pt-BR/desempenho.md) **na própria placa**, sem recompilar nem regravar o firmware.
 
 [English](README.md) · Português
 
@@ -41,9 +41,10 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 ## Mais detalhes
 
 - **Desempenho:** mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
-- **Placas:** ESP32 e ESP32-C3 suportadas; ESP-Mosaico em preparação. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
+- **Placas:** ESP32, ESP32-C3 e Arduino Nano RP2040 Connect suportadas; ESP-Mosaico em preparação. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
 - **Exemplos:** o jogo NOVA e o ILLUMINARE. [Como funcionam](docs/pt-BR/exemplos.md).
 - **Protocolo das IAs:** [AIA-BYTE](docs/pt-BR/aia-byte.md).
+- **Para a sua IA escrever programas:** [Guia para IA](docs/pt-BR/guia-para-ia.md), com módulos em Forth e [extensões em C/C++](docs/pt-BR/extensoes.md).
 
 ## Licença e distribuição
 

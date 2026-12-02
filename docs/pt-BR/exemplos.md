@@ -18,3 +18,54 @@ O painel de controle das luzes da sala é de 2011: não tem rede e só obedece a
 - O Home Assistant manda a ordem pelo Wi-Fi (MQTT), por exemplo "liga" ou "cena 3", e a placa envia o sinal infravermelho ao painel.
 - O programa é todo em Forth, e a placa funciona sozinha, sem computador.
 
+## Um programa que se adapta à placa
+
+O mesmo módulo roda em qualquer placa. Com `NEEDS`, ele só carrega onde o recurso existe; com `HAS?`, ele decide sozinho.
+
+```forth
+MODULE SOM
+NEEDS MIC                  \ sem microfone: para aqui (-311)
+: OUVIR  ( -- )  MIC-START 500 MIC-LEVEL . . CR MIC-STOP ;
+END-MODULE
+```
+
+```forth
+: SENTIR  ( -- )
+  S" MIC" HAS? IF  MIC-START 500 MIC-LEVEL . . MIC-STOP
+  ELSE  ." esta placa nao tem microfone" CR  THEN ;
+```
+
+## Sensor de movimento
+
+O módulo `IMU` do catálogo lê o sensor LSM6DSOX pelo I2C. Na Arduino Nano RP2040 Connect ele já vem na placa; nas outras, vale com o sensor ligado no I2C.
+
+```forth
+IMU-START IMU-SHOW
+```
+
+| Palavra | O que devolve |
+|---|---|
+| `IMU-ACCEL ( -- x y z )` | aceleração em mg (1000 = 1 g) |
+| `IMU-GYRO ( -- x y z )` | giro em milésimos de grau por segundo |
+| `IMU-TEMP ( -- c )` | temperatura em centésimos de grau |
+
+## Infravermelho
+
+O módulo `IR` do catálogo envia e aprende sinais de controle remoto (protocolos NEC e RC5), sobre a extensão `RMT`. Vale em toda placa que tem `RMT` (ESP32, ESP32-C3 e Arduino Nano RP2040 Connect). Precisa de um LED infravermelho (com transistor) num pino e, para aprender, um receptor (TSOP ou VS1838) noutro.
+
+```forth
+38000 33 25 IR-TX          \ portadora de 38 kHz no pino 25
+5 12 IR-NEC-SEND           \ endereço 5, comando 12
+```
+
+| Palavra | O que faz |
+|---|---|
+| `IR-TX ( hz duty% pino -- )` | prepara o envio (38000 33 para NEC, 36000 33 para RC5) |
+| `IR-NEC-SEND ( endereço comando -- )` | monta e manda um quadro NEC |
+| `IR-RC5-FRAME ( endereço comando -- )` | monta um quadro RC5 |
+| `IR-LEARN ( fim-us pino ms -- n )` | espera o sinal de um controle remoto por até ms |
+| `IR-NEC-DECODE ( -- endereço comando -1 \| 0 )` | lê o quadro aprendido como NEC |
+| `IR-SHOW` | mostra o quadro |
+
+Os pinos vêm do bloco 0 do projeto, nunca do módulo.
+
