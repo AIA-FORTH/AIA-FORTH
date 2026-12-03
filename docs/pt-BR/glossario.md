@@ -22,7 +22,7 @@ Para testar sem placa: no editor, escolha o alvo **PC** (`aia-forth.exe` do paco
 | [5. Erros](#5-erros) | [15. COMPILE-NATIVE](#15-compile-native-código-de-máquina-na-placa) | [21. RMT](#21-rmt-pulsos-com-tempo-exato) |
 | [6. Criar palavras](#6-criar-palavras-e-o-compilador) | [16. Aplicativos e catálogo](#16-aplicativos-cadeia-e-catálogo) | [22. Microfone](#22-microfone-só-na-arduino-nano-rp2040-connect) |
 | [7. Texto, entrada e saída](#7-texto-entrada-e-saída) | [25. Extensões C/C++](#25-extensões-cc) | [23. Wi-Fi e MQTT](#23-rede-wi-fi-e-mqtt) |
-| [8. Números e leitura do texto](#8-números-e-a-leitura-do-texto) | [26. AIA-BYTE](#26-aia-byte-comandos-compactos-para-a-ia) | [24. BLE e console pela rede](#24-ble-e-console-pela-rede-só-no-esp32-c3) |
+| [8. Números e leitura do texto](#8-números-e-a-leitura-do-texto) | [26. AIA-BYTE](#26-aia-byte-comandos-compactos-para-a-ia) | [24. BLE e console pela rede](#24-ble-e-console-pela-rede) |
 | [9 e 10. Mais palavras do padrão](#9-mais-palavras-do-padrão) | [27. Palavras internas](#27-palavras-internas) · [28. Regras finais](#28-factory-reset-e-a-pilha-de-retorno) | |
 
 ## Como ler
@@ -543,7 +543,7 @@ Nas outras placas: **-310**.
 
 Sem Wi-Fi habilitado: **-300**; MQTT sem Wi-Fi: **-302**.
 
-## 24. BLE e console pela rede (só no ESP32-C3)
+## 24. BLE e console pela rede
 
 | Palavra | O que faz |
 |---|---|
@@ -551,6 +551,8 @@ Sem Wi-Fi habilitado: **-300**; MQTT sem Wi-Fi: **-302**.
 | ◆ `BLE-READ` `( a cap -- n flag )` · `BLE-WRITE` `( a n -- )` | receber e mandar até 20 bytes |
 | ◆ `BLE-COUNTS` `( -- fila perdas )` · `BLE-FREE` | situação; devolver a RAM do BLE (só volta com reset) |
 | ◆ `NET-PASSWORD` `( a n -- )` · `NET-ON` · `NET-OFF` · `NET-BYE` · `NET-STATUS` `( -- n )` | console Forth pela rede (telnet), com senha de 4 a 32 caracteres |
+
+Nas outras placas (ESP32, Nano RP2040 Connect) e no PC, estas palavras existem e dão **-310** quando usadas; `S" BLE" HAS?` dá 0. Na Nano, o mesmo vale para as `NET-*`.
 
 ## 25. Extensões C/C++
 
