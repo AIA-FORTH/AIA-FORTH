@@ -19,6 +19,11 @@
 - **Sem cabo:** pelo Wi-Fi, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
 - **Casa conectada:** Wi-Fi, Bluetooth, MQTT e Home Assistant. [Veja o ILLUMINARE](docs/pt-BR/exemplos.md#illuminare-um-painel-de-2011-comandado-pelo-home-assistant).
 
+## Dois jeitos de programar
+
+- **Com a sua IA (o jeito mais rápido).** Entregue à IA (Claude, ChatGPT, Gemini...) o [Guia para IA](docs/pt-BR/guia-para-ia.md), o [Glossário](docs/pt-BR/glossario.md) e o manual de [Módulos](docs/pt-BR/modulos.md), e diga o que quer: "um módulo para o sensor de gás no pino 34 que avisa pelo MQTT quando passar do limite". Ela escreve, você testa na placa, ela corrige.
+- **Sozinho.** Quem conhece Forth vai direto ao que o AIA-FORTH tem a mais; quem está começando faz o primeiro módulo, um LED piscando. [Os dois caminhos](docs/pt-BR/modulos.md#dois-caminhos-com-a-sua-ia-ou-sozinho).
+
 ## Comece
 
 1. Instale os pacotes do Python: `python -m pip install esptool pyserial`
@@ -43,6 +48,8 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 - **Desempenho:** mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
 - **Placas:** ESP32, ESP32-C3 e Arduino Nano RP2040 Connect suportadas; ESP-Mosaico em preparação. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
 - **Exemplos:** o jogo NOVA e o ILLUMINARE. [Como funcionam](docs/pt-BR/exemplos.md).
+- **Glossário:** todas as palavras, com exemplo e resultado. [Glossário](docs/pt-BR/glossario.md).
+- **Módulos:** escrever, testar, guardar, overlay, `RUN`, `CHAIN` e catálogo. [Módulos](docs/pt-BR/modulos.md).
 - **Protocolo das IAs:** [AIA-BYTE](docs/pt-BR/aia-byte.md).
 - **Para a sua IA escrever programas:** [Guia para IA](docs/pt-BR/guia-para-ia.md), com módulos em Forth e [extensões em C/C++](docs/pt-BR/extensoes.md).
 

@@ -104,6 +104,8 @@ O código é o mesmo em todas as placas e línguas. Até -56, seguem o padrão F
 | -300 | recurso desmarcado nesta placa: veja `BOOT-CONFIG` |
 | -301 | Bluetooth e Wi-Fi não cabem juntos na RAM (ESP32-C3) |
 | -302 | MQTT precisa do Wi-Fi marcado: `1 BOOT-WIFI` |
+| -310 | esta placa não tem este recurso (sensor, microfone...); o programa roda, só esta palavra não |
+| -311 | este módulo precisa de um recurso que esta placa não tem (veja `RESOURCES`); nada do módulo ficou carregado |
 
 ## AIA-BYTE
 

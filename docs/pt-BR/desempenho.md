@@ -23,6 +23,15 @@ Mais rápido que o MicroPython em todos os testes, inclusive no modo viper, sem 
 
 Tempos em milissegundos; menor é melhor.
 
+## Arduino Nano RP2040 Connect
+
+Medido na placa (133 MHz) em 01/12/2026.
+
+| Rotina (ms) | Interpretado | Nativo |
+|---|---:|---:|
+| Laço `DO 1+ LOOP`, 1 milhão | 1.571 | **567** |
+| Fibonacci de 22 (recursivo) | 389 | **159** |
+
 ## Repita o teste
 
 Os programas de medição (AIA-FORTH, C++ e MicroPython) e os resultados estão no pacote, na pasta `medicao\`. Veja [Comece aqui](comece.md).

@@ -2,6 +2,8 @@
 
 [English](../en/examples.md) · Português
 
+Cada exemplo daqui pode ser pedido a uma IA: entregue a ela o [Guia para IA](guia-para-ia.md) e descreva o que quer.
+
 ## NOVA: um jogo inteiro dentro do ESP32
 
 Um jogo de nave em cinco partes: abertura, cinturão de asteroides, pouso, nave-mãe e fim com recorde.

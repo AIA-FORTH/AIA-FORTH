@@ -8,7 +8,7 @@ No AIA-FORTH, quase tudo se faz em **módulos**: um sensor, um acessório, um ap
 
 ### Com a sua IA (o jeito mais rápido)
 
-Você não precisa saber Forth para ter um módulo funcionando hoje. A IA escreve e você testa na placa.
+Você não precisa conhecer Forth para ter um módulo funcionando hoje. A IA escreve e você testa na placa.
 
 1. Entregue à IA (Claude, ChatGPT, Gemini...) estes três arquivos:
    - o [Guia para IA](guia-para-ia.md);

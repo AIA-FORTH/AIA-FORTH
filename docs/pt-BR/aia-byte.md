@@ -4,7 +4,7 @@
 
 O AIA-BYTE é o protocolo binário compacto com que uma IA, ou qualquer programa, comanda uma placa com AIA-FORTH usando palavras Forth. Serve para qualquer equipamento: robótica, controle de produção, automação.
 
-**O formato é aberto.** Esta página descreve tudo o que é preciso para montar e ler um pacote: moldura, tipos, ordem dos bytes, CRC, respostas, erros e a tabela `CODES`. Qualquer IA consegue aprender e falar com a placa. A implementação fica dentro do núcleo em C.
+**O formato é aberto.** Esta página descreve tudo o que é preciso para montar e ler um pacote: moldura, tipos, ordem dos bytes, CRC, respostas, erros e a tabela `CODES`. Qualquer IA consegue aprender e falar com a placa. A implementação fica no núcleo em C.
 
 ## A ideia em um exemplo
 
