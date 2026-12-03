@@ -288,7 +288,7 @@ Na placa: `21 TWICE .` → `42`; `CREATE V 1 , 2 , 3 , 40 ,  V 4 SUM-CELLS .` �
 ## 8. Como testar
 
 1. **PC, sem placa:** o `aia-forth.exe` do pacote roda o Forth; palavras de hardware dão -310, o resto funciona.
-2. **Placa, pelo editor (AIA-FORTH-CONSOLE):** abrir o `.fs`, rodar (vai para a RAM), testar cada palavra com `CATCH`.
+2. **Placa, pelo editor (AIA-FORTH-CONSOLE):** abrir o `.fs` e **Salvar** (Ctrl+S): o módulo vai para a RAM da placa; testar cada palavra com `CATCH`.
 3. Sempre testar: pilha vazia (-4), valor inválido (-295), recurso desligado (-296), sem o acessório (-297), e `.S` vazio no fim.
 4. Só depois: `INSTALL NOME` e, se for rápido o bastante interpretado, nada mais; se precisar de velocidade, `COMPILE-NATIVE NOME`.
 
