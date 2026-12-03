@@ -499,7 +499,7 @@ Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`,
 | Palavra | O que faz | Efeito ao usar (Nano RP2040 Connect) |
 |---|---|---|
 | ◆ `RMT-TX-SETUP` `( hz duty% pino -- )` | prepara o envio; hz = 0 sem portadora (duty% de 1 a 99 mesmo assim: `0 50 pino`); 38000 33 para IR. Na Nano, a portadora reserva também o outro pino do mesmo bloco de PWM | `38000 33 25 RMT-TX-SETUP` |
-| ◆ `RMT-SEND` `( a n -- )` | manda n células (até 512): +µs nível alto, -µs nível baixo (cada uma de 1 a 32767 µs); espera acabar | Nano: 200 células de ±5000 µs → `1000` ms medidos; ESP32-C3: 20 de ±25000 µs → `500` ms, com e sem portadora |
+| ◆ `RMT-SEND` `( a n -- )` | manda n células (até 512): +µs nível alto, -µs nível baixo (cada uma de 1 a 32767 µs); espera acabar | Nano: 200 células de ±5000 µs → `1000` ms medidos; ESP32-C3: 20 de ±25000 µs → `500` ms, com e sem portadora; ESP32: quadro NEC (`IR-NEC-SEND`) → `71` ms |
 | ◆ `RMT-TX-OFF` | desliga o envio e solta o pino | — |
 | ◆ `RMT-RX-SETUP` `( fim-us pino -- )` | prepara a recepção; o quadro acaba após fim-us sem mudança | `100 26 RMT-RX-SETUP` |
 | ◆ `RMT-LISTEN` | começa a ouvir um quadro | — |

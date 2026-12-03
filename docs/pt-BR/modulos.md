@@ -29,8 +29,6 @@ Mesmo quem sabe Forth ganha tempo assim: a IA faz o rascunho e você revisa. Pe�
 
 ## O primeiro módulo: piscar o LED
 
-<!-- code-2 (015): exemplo BLINK conferido no código, ainda não rodado numa placa; testar no C3 de testes. -->
-
 ```forth
 \ BLINK: pisca um LED.  Bloco 0 do projeto:  2 LED-PIN !
 MODULE BLINK
