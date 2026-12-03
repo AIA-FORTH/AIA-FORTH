@@ -498,15 +498,15 @@ Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`,
 
 | Palavra | O que faz | Efeito ao usar (Nano RP2040 Connect) |
 |---|---|---|
-| ◆ `RMT-TX-SETUP` `( hz duty% pino -- )` | prepara o envio; hz = 0 sem portadora (38000 33 para IR). Na Nano, a portadora reserva também o outro pino do mesmo bloco de PWM | `38000 33 25 RMT-TX-SETUP` |
-| ◆ `RMT-SEND` `( a n -- )` | manda n células: +µs nível alto, -µs nível baixo; espera acabar | 200 células de ±5000 µs → `1000` ms medidos |
+| ◆ `RMT-TX-SETUP` `( hz duty% pino -- )` | prepara o envio; hz = 0 sem portadora (duty% de 1 a 99 mesmo assim: `0 50 pino`); 38000 33 para IR. Na Nano, a portadora reserva também o outro pino do mesmo bloco de PWM | `38000 33 25 RMT-TX-SETUP` |
+| ◆ `RMT-SEND` `( a n -- )` | manda n células (até 512): +µs nível alto, -µs nível baixo (cada uma de 1 a 32767 µs); espera acabar | Nano: 200 células de ±5000 µs → `1000` ms medidos; ESP32-C3: 20 de ±25000 µs → `500` ms, com e sem portadora |
 | ◆ `RMT-TX-OFF` | desliga o envio e solta o pino | — |
 | ◆ `RMT-RX-SETUP` `( fim-us pino -- )` | prepara a recepção; o quadro acaba após fim-us sem mudança | `100 26 RMT-RX-SETUP` |
 | ◆ `RMT-LISTEN` | começa a ouvir um quadro | — |
 | ◆ `RMT-READ` `( a cap -- n flag )` | flag -1: chegou um quadro de n células; flag 0: ainda não | sem sinal → `0 0` |
 | ◆ `RMT-RX-OFF` | desliga a recepção | — |
 
-Envio sem `RMT-TX-SETUP` → **-296**; pino inválido → **-295**; quadro maior que o espaço → **-298**.
+Envio sem `RMT-TX-SETUP` → **-296**; pino ou valor inválido (célula 0 ou fora de ±32767) → **-295**; n fora de 1 a 512, ou quadro maior que o espaço → **-298**.
 
 O módulo `IR` (envio e aprendizado de controle remoto) é feito em Forth em cima destas palavras: veja [Exemplos](exemplos.md#infravermelho).
 

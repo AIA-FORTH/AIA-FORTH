@@ -15,7 +15,7 @@
 | GPIO, ADC e PWM | ✔ | ✔ | ✔ | | |
 | I2C | ✔ | ✔ | ✔ | | |
 | Pulsos com tempo exato: infravermelho, ultrassom (extensão `RMT`) | ✔ | ✔ | ✔ | | |
-<!-- RMT: testada na Nano; no C3 e no ESP32 só compilada; recepção de sinal real ainda não testada (code-2, 013). -->
+<!-- RMT: envio testado na Nano e no ESP32-C3 (02/12); ESP32 só compilado; recepção de sinal real ainda não testada (code-2, 016). -->
 | Bluetooth (BLE) | | ✔ | | | |
 | Sensor de movimento e microfone na placa | | | ✔ | | |
 | Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | | |

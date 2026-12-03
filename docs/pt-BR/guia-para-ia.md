@@ -84,7 +84,7 @@ Pinos pelo **número do chip** (GPIO). Placa sem o recurso: a palavra existe e d
 | `I2C-WRITE` `I2C-READ` | `( a n end -- )` | n bytes da/para a memória |
 | `I2C-REG!` | `( valor reg end -- )` | registrador de 8 bits |
 | `I2C-REG@` | `( reg end -- valor )` | |
-| `RMT-TX-SETUP` | `( hz duty% pino -- )` | pulsos exatos; hz = 0 sem portadora (extensão RMT) |
+| `RMT-TX-SETUP` | `( hz duty% pino -- )` | pulsos exatos; hz = 0 sem portadora, duty% sempre de 1 a 99 (`0 50 pino`) (extensão RMT) |
 | `RMT-SEND` | `( a n -- )` | n células: +µs alto, -µs baixo; espera acabar |
 | `RMT-RX-SETUP` `RMT-LISTEN` `RMT-READ` | `( fim-us pino -- )` `( -- )` `( a cap -- n flag )` | recepção de um quadro |
 | `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |

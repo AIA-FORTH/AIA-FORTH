@@ -23,7 +23,7 @@ A extensão `RMT` gera e lê pulsos com tempo exato, com portadora opcional para
 
 | Palavra | O que faz |
 |---|---|
-| `RMT-TX-SETUP ( hz duty% pino -- )` | prepara o envio; hz = 0 sem portadora |
+| `RMT-TX-SETUP ( hz duty% pino -- )` | prepara o envio; hz = 0 sem portadora (duty% de 1 a 99 mesmo assim: `0 50 pino`) |
 | `RMT-SEND ( a n -- )` | manda n células: +µs nível alto, -µs nível baixo |
 | `RMT-TX-OFF` | desliga o envio |
 | `RMT-RX-SETUP ( fim-us pino -- )` | prepara a recepção |
