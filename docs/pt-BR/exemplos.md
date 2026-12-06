@@ -2,7 +2,7 @@
 
 [English](../en/examples.md) · Português
 
-Cada exemplo daqui pode ser pedido a uma IA: entregue a ela o [Guia para IA](guia-para-ia.md) e descreva o que quer.
+Cada exemplo daqui pode ser pedido a uma IA: entregue a ela o arquivo para IA da sua placa ([Guia para IA](guia-para-ia.md#como-pôr-a-sua-ia-para-programar)) e descreva o que quer.
 
 ## NOVA: um jogo inteiro dentro do ESP32
 

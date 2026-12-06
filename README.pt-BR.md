@@ -8,7 +8,7 @@
 
 <!-- GIF real: editor + placa, uma palavra testada, corrigida e guardada; troca de uma fase do NOVA para a próxima. [A PREENCHER] -->
 
-**Você não precisa conhecer Forth. A sua IA conhece.**
+**Você não precisa conhecer Forth. Com o arquivo para IA, a sua IA conhece.**
 
 ## O que você consegue fazer
 
@@ -21,7 +21,7 @@
 
 ## Dois jeitos de programar
 
-- **Com a sua IA (o jeito mais rápido).** Entregue à IA (Claude, ChatGPT, Gemini...) o [Guia para IA](docs/pt-BR/guia-para-ia.md), o [Glossário](docs/pt-BR/glossario.md) e o manual de [Módulos](docs/pt-BR/modulos.md), e diga o que quer: "um módulo para o sensor de gás no pino 34 que avisa pelo MQTT quando passar do limite". Ela escreve, você testa na placa, ela corrige.
+- **Com a sua IA (o jeito mais rápido).** Entregue à IA o arquivo para IA da sua placa e diga o que quer: "um módulo para o sensor de gás no pino 34 que avisa pelo MQTT quando passar do limite". Recomendado: uma IA com acesso ao seu computador, que testa o módulo no `aia-forth.exe` antes de entregar. [Como fazer](docs/pt-BR/guia-para-ia.md#como-pôr-a-sua-ia-para-programar).
 - **Sozinho.** Quem conhece Forth vai direto ao que o AIA-FORTH tem a mais; quem está começando faz o primeiro módulo, um LED piscando. [Os dois caminhos](docs/pt-BR/modulos.md#dois-caminhos-com-a-sua-ia-ou-sozinho).
 
 ## Comece

@@ -57,7 +57,7 @@ Sem placa: no editor, escolha o alvo PC (`aia-forth.exe`).
 
 ## E agora?
 
-- **Com a sua IA:** entregue a ela o [Guia para IA](guia-para-ia.md), o [Glossário](glossario.md) e o manual de [Módulos](modulos.md), e peça o módulo que você quer.
+- **Com a sua IA:** entregue a ela o arquivo para IA da sua placa e peça o módulo que você quer. Recomendado: uma IA com acesso ao seu computador, que testa antes de entregar. [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar).
 - **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o [Glossário](glossario.md).
 
 ## Ligar o Wi-Fi e o MQTT

@@ -2,13 +2,45 @@
 
 [English](../en/ai-guide.md) · Português
 
-> Entregue a qualquer IA (Claude, ChatGPT, Gemini...), junto com o pedido ("um módulo para o sensor
-> de gás MQ-2", "uma extensão para o rádio LoRa SX1276"), **estes três arquivos, de leitura obrigatória**:
-> 1. **este guia**: regras, palavras de hardware, exemplos e o gancho C/C++;
-> 2. **o [glossário](glossario.md)**: o dicionário completo, com a descrição de cada palavra. Sem ele, a IA erra os comandos;
-> 3. **o manual de [módulos](modulos.md)**: módulos guardados, `OVERLAY`, `RUN`, `CHAIN` e o catálogo.
->
-> Os exemplos daqui foram conferidos no código e testados numa placa. Versão do gancho C/C++: **`aia.h` API 1**.
+## Como pôr a sua IA para programar
+
+**Você não precisa conhecer Forth. Com o arquivo para IA, a sua IA conhece.**
+
+Entregue à IA o **arquivo para IA** da sua placa, junto com o pedido. É um arquivo único, com tudo o que ela precisa: as obrigações, todas as palavras com a pilha, as palavras que **não** existem no AIA-FORTH (com a troca de cada uma), um módulo-modelo, um simulador da placa para testar no PC e o formato da entrega.
+
+| Placa | Arquivo para IA |
+|---|---|
+| ESP32 | [aia-forth-para-ia-esp32.md](ia/aia-forth-para-ia-esp32.md) |
+| ESP32-C3 SuperMini | em preparação |
+| Arduino Nano RP2040 Connect | em preparação |
+
+### Recomendado: uma IA com acesso ao seu computador
+
+Antigravity, Claude Code, Codex, Cursor e similares. A IA lê o arquivo, escreve o módulo, roda no `aia-forth.exe` com a placa simulada, corrige e só então entrega.
+
+### IA no navegador
+
+Anexe o arquivo à conversa. A IA confere o módulo só no papel e diz isso na entrega. Antes de mandar para a placa, rode o módulo no `aia-forth.exe` com o simulador da placa (seção 8 do arquivo para IA) e leve os erros de volta à IA.
+
+### Por que testar faz diferença
+
+O mesmo pedido (os módulos de um robô: servo, braço, triciclo, MQTT e bloco 0) foi feito a três IAs, e cada entrega foi conferida no `aia-forth.exe`:
+
+| IA | Resultado |
+|---|---|
+| com acesso ao computador, testando no `aia-forth.exe` | certo, simples e fiel ao pedido |
+| com acesso ao computador, testando no `aia-forth.exe` | sintaxe certa e testes passando, mas projeto complicado demais e 3 defeitos de comportamento |
+| no navegador, conferindo só no papel | 7 defeitos; depois da correção, ainda 1 silencioso (o comando MQTT chegava e não era executado) |
+
+Testar pega os erros de sintaxe e de pilha; o projeto simples vem das regras do arquivo para IA ("prefira o mais simples", "a palavra de comando age na hora").
+
+### Segurança da IA no seu computador
+
+O arquivo manda a IA gravar só na pasta do projeto, nunca apagar arquivos e nunca gravar firmware nem abrir a porta serial sem o seu "pode".
+
+## Referência para quem lê
+
+O resto desta página é a referência para pessoas: regras, palavras de hardware, exemplos em Forth e extensões em C/C++. Versão do gancho C/C++: **`aia.h` API 1**.
 
 ---
 

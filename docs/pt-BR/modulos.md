@@ -10,10 +10,7 @@ No AIA-FORTH, quase tudo se faz em **módulos**: um sensor, um acessório, um ap
 
 Você não precisa conhecer Forth para ter um módulo funcionando hoje. A IA escreve e você testa na placa.
 
-1. Entregue à IA (Claude, ChatGPT, Gemini...) estes três arquivos:
-   - o [Guia para IA](guia-para-ia.md);
-   - o [Glossário](glossario.md);
-   - este manual.
+1. Entregue à IA o arquivo para IA da sua placa ([Guia para IA](guia-para-ia.md#como-pôr-a-sua-ia-para-programar)). Recomendado: uma IA com acesso ao seu computador, que testa o módulo no `aia-forth.exe` antes de entregar.
 2. Diga o que quer, com o que está ligado e onde:
    > "Tenho um sensor de gás MQ-2 no pino 34 de um ESP32. Quero um módulo que leia o nível a cada 5 segundos e publique no MQTT, no tópico casa/gas, quando passar de 2000."
 3. Abra o módulo no editor e clique em **Salvar** (Ctrl+S). O editor grava o arquivo no PC e manda o módulo para a memória da placa.

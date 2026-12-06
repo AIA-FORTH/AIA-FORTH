@@ -6,7 +6,7 @@ Todas as palavras do AIA-FORTH, com o que fazem e um exemplo. **Cada exemplo foi
 
 ## Dois jeitos de usar este glossário
 
-- **Com a sua IA (o jeito mais rápido).** Entregue à IA este glossário, o [Guia para IA](guia-para-ia.md) e o manual de [Módulos](modulos.md), e peça em português o que você quer: "um módulo para o sensor de gás no pino 34 que avisa pelo MQTT quando passar do limite". A IA escreve, você testa na placa, conta o que aconteceu, ela corrige. Use o glossário para entender o que ela escreveu e para conferir.
+- **Com a sua IA (o jeito mais rápido).** Entregue à IA o arquivo para IA da sua placa ([Guia para IA](guia-para-ia.md#como-pôr-a-sua-ia-para-programar)) e peça em português o que você quer: "um módulo para o sensor de gás no pino 34 que avisa pelo MQTT quando passar do limite". A IA escreve, você testa na placa, conta o que aconteceu, ela corrige. Use o glossário para entender o que ela escreveu e para conferir.
 - **Sozinho.** Quem já conhece Forth vai direto ao que o AIA-FORTH tem a mais: seções 11 a 26, e a tabela "Cuidados para quem vem de outros Forths" do [Guia para IA](guia-para-ia.md#3-comandos-adicionais-do-aia-forth-além-do-ans). Quem está começando lê as seções 1 a 8 digitando os exemplos, um por um.
 
 Para testar sem placa: no editor, escolha o alvo **PC** (`aia-forth.exe` do pacote). As palavras de hardware dão -310 no PC; o resto funciona igual.
