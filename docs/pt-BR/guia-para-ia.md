@@ -18,6 +18,10 @@ Entregue à IA o **arquivo para IA** da sua placa, junto com o pedido. É um arq
 
 Antigravity, Claude Code, Codex, Cursor e similares. A IA lê o arquivo, escreve o módulo, roda no `aia-forth.exe` com a placa simulada, corrige e só então entrega.
 
+### Prefira o modo mais obediente
+
+Para escrever módulos, um modelo rápido, com **esforço de raciocínio baixo**, costuma ir melhor que o mais "pensante": segue o arquivo para IA ao pé da letra e entrega o mais simples que atende o pedido. Nos testes, o modelo gratuito no esforço mais baixo entregou o código mais simples e fiel; um modelo de raciocínio mais forte acertou a sintaxe, mas inventou uma arquitetura que ninguém pediu e trouxe defeitos com ela. Se a sua IA deixa escolher, comece pelo modo rápido e só suba o esforço se ela travar.
+
 ### IA no navegador
 
 Anexe o arquivo à conversa. A IA confere o módulo só no papel e diz isso na entrega. Antes de mandar para a placa, rode o módulo no `aia-forth.exe` com o simulador da placa (seção 8 do arquivo para IA) e leve os erros de volta à IA.
