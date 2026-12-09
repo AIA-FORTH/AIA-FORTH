@@ -205,7 +205,7 @@ Firmware novo, texto mudado ou arquivo estragado: a placa avisa e roda o módulo
 
 ## Placas que conversam: PEERS e PEERS-CALL
 
-Uma placa roda palavras em outra pelo rádio, sem roteador: a ESP32 é o "cérebro", e as placas menores medem e agem. Os dois módulos são Forth: você lê, muda e carrega de novo em segundos, sem recompilar o firmware.
+Uma placa roda palavras em outra pelo rádio, sem roteador: a ESP32 ou a S3 é o "cérebro", e as placas menores medem e agem. Os dois módulos são Forth: você lê, muda e carrega de novo em segundos, sem recompilar o firmware.
 
 Funciona no ESP32 e no ESP32-C3 (rádio ESP-NOW). A Arduino Nano RP2040 Connect não tem esse rádio.
 
@@ -222,7 +222,7 @@ Funciona no ESP32 e no ESP32-C3 (rádio ESP-NOW). A Arduino Nano RP2040 Connect 
 | ESP32-C3 | 5.812 bytes | **2.792 bytes** | não cabe |
 
 - **ESP32-C3: só para atender, e com programa pequeno.** Sobram cerca de 2,8 KB: dá para um sensor que mede e responde, não para um programa grande. A C3 não chama outras placas: o `PEERS-CALL` não cabe.
-- Precisa de mais? Escolha uma placa com mais memória, como a ESP32, para esse papel.
+- Precisa de mais? Escolha uma placa com mais memória (ESP32 ou S3) para esse papel.
 - Em outra placa, faça a conta na hora: `UNUSED .` antes, carregue o módulo, `UNUSED .` depois.
 - O `PEERS` fica carregado enquanto atende (o rádio é atendido o tempo todo), por isso não serve como overlay. Com o `PEERS` ligado dentro de um overlay, o `END-OVERLAY` recusa com -314: chame `PEERS-OFF` antes.
 
