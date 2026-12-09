@@ -106,6 +106,9 @@ O código é o mesmo em todas as placas e línguas. Até -56, seguem o padrão F
 | -302 | MQTT precisa do Wi-Fi marcado: `1 BOOT-WIFI` |
 | -310 | esta placa não tem este recurso (sensor, microfone...); o programa roda, só esta palavra não |
 | -311 | este módulo precisa de um recurso que esta placa não tem (veja `RESOURCES`); nada do módulo ficou carregado |
+| -312 | o vizinho não respondeu a tempo (`PEER-TIMEOUT`, 3 tentativas) |
+| -313 | vizinho desconhecido: nenhuma placa com esse nome (veja `PEERS`) |
+| -314 | `END-OVERLAY` recusado: o `IDLE-HOOK` aponta para dentro do overlay (chame `PEERS-OFF` antes) |
 
 ## AIA-BYTE
 

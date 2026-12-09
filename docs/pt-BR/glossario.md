@@ -543,6 +543,33 @@ Nas outras placas: **-310**.
 
 Sem Wi-Fi habilitado: **-300**; MQTT sem Wi-Fi: **-302**.
 
+### Placas que conversam: PEERS e PEERS-CALL
+
+Uma placa roda palavras em outra pelo rádio (ESP-NOW), sem roteador. Dois módulos em Forth: `PEERS` atende (toda placa do grupo), `PEERS-CALL` chama (a placa que comanda). **Antes de carregar, confira a memória: veja a tabela em [Módulos](modulos.md#placas-que-conversam-peers-e-peers-call).**
+
+| Palavra | O que faz |
+|---|---|
+| ◆ `PEER-KEY` `( a n -- )` | a senha do grupo (a mesma em todas as placas) |
+| ◆ `PEER-NAME` `( a n -- )` | o nome desta placa: `S" sensor" PEER-NAME` |
+| ◆ `PEERS-ON` `( canal -- )` · `PEERS-OFF` | liga e desliga o rádio e o atendimento (0 = canal padrão) |
+| ◆ `PEERS` | lista os vizinhos que responderam ao anúncio |
+| ◆ `REMOTE` `( "placa" "palavra" -- ... )` | roda a palavra no vizinho e traz o resultado (só `PEERS-CALL`) |
+| ◆ `REMOTE-N` `( x1..xn n "placa" "palavra" -- ... )` | o mesmo, levando n números da pilha (só `PEERS-CALL`) |
+| ◆ `PEER-LOOKUP` `( a n -- peer# )` · `PEER-TIMEOUT` | achar um vizinho pelo nome; o tempo de espera da resposta |
+| ■ `IDLE-HOOK` | variável com a palavra que roda quando a placa espera (prompt, `MS`, `PAUSE`); o `PEERS-ON` usa |
+
+Exemplo real (ESP32 chamando uma C3 chamada `c3`, com `MEDE` definida nela):
+
+```forth
+PEERS
+-1 CENTRAL
+  0 C3                ESP32-C3
+REMOTE c3 MEDE .
+100  ok
+```
+
+Vizinho que não responde: **-312**; nome desconhecido: **-313**; `END-OVERLAY` com o `PEERS` ligado dentro dele: **-314** (chame `PEERS-OFF` antes).
+
 ## 24. BLE e console pela rede
 
 | Palavra | O que faz |

@@ -203,6 +203,49 @@ END-MODULE
 
 Firmware novo, texto mudado ou arquivo estragado: a placa avisa e roda o módulo interpretado, com o mesmo resultado. Para refazer o nativo, use `COMPILE-NATIVE nome` com o módulo carregado. Se for do catálogo, `DOWNLOAD nome` de novo.
 
+## Placas que conversam: PEERS e PEERS-CALL
+
+Uma placa roda palavras em outra pelo rádio, sem roteador: a ESP32 é o "cérebro", e as placas menores medem e agem. Os dois módulos são Forth: você lê, muda e carrega de novo em segundos, sem recompilar o firmware.
+
+Funciona no ESP32 e no ESP32-C3 (rádio ESP-NOW). A Arduino Nano RP2040 Connect não tem esse rádio.
+
+- `PEERS` (3.020 bytes): **atende**. Vai em toda placa do grupo.
+- `PEERS-CALL` (4.016 bytes): **chama** (`REMOTE`). Vai na placa que comanda, junto com o `PEERS`.
+
+### Atenção à memória: veja quanto sobra antes de escolher a placa
+
+**Quem monta o projeto precisa conhecer o limite de memória da placa.** Os módulos ocupam a memória do Forth, e o que sobra é o espaço para o seu programa. Medido em 09/12/2026, nas placas, com `UNUSED .`:
+
+| Placa | Livre sem módulos | Com `PEERS` (atende) | Com `PEERS` + `PEERS-CALL` (chama) |
+|---|---|---|---|
+| ESP32 | 30.416 bytes | **27.396 bytes** | **23.356 bytes** |
+| ESP32-C3 | 5.812 bytes | **2.792 bytes** | não cabe |
+
+- **ESP32-C3: só para atender, e com programa pequeno.** Sobram cerca de 2,8 KB: dá para um sensor que mede e responde, não para um programa grande. A C3 não chama outras placas: o `PEERS-CALL` não cabe.
+- Precisa de mais? Escolha uma placa com mais memória, como a ESP32, para esse papel.
+- Em outra placa, faça a conta na hora: `UNUSED .` antes, carregue o módulo, `UNUSED .` depois.
+- O `PEERS` fica carregado enquanto atende (o rádio é atendido o tempo todo), por isso não serve como overlay. Com o `PEERS` ligado dentro de um overlay, o `END-OVERLAY` recusa com -314: chame `PEERS-OFF` antes.
+
+### Exemplo
+
+Na placa que atende (`sensor`):
+
+```forth
+S" senha-do-grupo-1" PEER-KEY
+S" sensor" PEER-NAME
+VARIABLE LEITURA 0 LEITURA ! : MEDE 1 LEITURA +! LEITURA @ 100 * ;
+0 PEERS-ON
+```
+
+Na placa que chama, com `PEERS` e `PEERS-CALL` carregados, a mesma senha e `0 PEERS-ON`:
+
+```forth
+REMOTE sensor MEDE .
+100  ok
+```
+
+Cada chamada leva cerca de 22 ms (ESP32 chamando a C3). As palavras estão no [Glossário](glossario.md#placas-que-conversam-peers-e-peers-call).
+
 ## Quando precisa de C ou C++
 
 Quase nunca. Sensores, acessórios e protocolos ficam em Forth. C/C++ só para o que depende de microssegundos ou de hardware especial. Veja [Extensões em C/C++](extensoes.md).
