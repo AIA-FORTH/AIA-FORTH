@@ -466,6 +466,8 @@ Recursos de cada placa: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC 
 
 **◆ = palavra da placa** (em C, no firmware de cada placa; mesmos nomes e pilhas em todas). Pinos pelo **número do chip** (GPIO). Pino ocupado por outro uso (PWM, ADC, uma extensão): **-296**; pino que não existe ou não pode ser usado: **-295**.
 
+**No ESP-Mosaico:** só os pinos dos encaixes laterais (esquerda: 4 12 13 15 16 17 18 19 48 53 55; direita: 5 10 11 38 46 47); com uma placa encaixada em uso por outro programa, **-296**; PWM em até 2 pinos ao mesmo tempo; ADC até cerca de 1 V. Detalhes em [Placas](placas.md#esp-mosaico-esp32-s31).
+
 | Palavra | O que faz | Efeito ao usar (Nano RP2040 Connect) |
 |---|---|---|
 | ◆ `GPIO-OUTPUT` `GPIO-INPUT` `GPIO-PULLUP` `GPIO-PULLDOWN` `( pino -- )` | modo do pino | `25 GPIO-OUTPUT` |

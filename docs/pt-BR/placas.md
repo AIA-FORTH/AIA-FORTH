@@ -4,21 +4,24 @@
 
 | | ESP32 | ESP32-C3 SuperMini | Arduino Nano RP2040 Connect | ESP-Mosaico (ESP32-S31) | ESP32-S3 |
 |---|:---:|:---:|:---:|:---:|:---:|
-| **Situação** | suportada | suportada | suportada | em preparação | prevista |
+| **Situação** | suportada | suportada | suportada | suportada | prevista |
 | Arquitetura | Xtensa | RISC-V | ARM Cortex-M0+ | RISC-V | Xtensa |
-| Forth completo: base, módulos, blocos, `INSTALL`, `RELOAD`, `UNINSTALL` | ✔ | ✔ | ✔ | | |
+| Forth completo: base, módulos, blocos, `INSTALL`, `RELOAD`, `UNINSTALL` | ✔ | ✔ | ✔ | ✔ | |
+<!-- Mosaico: RELOAD, COMPILE-NATIVE e overlay/RUN/CHAIN não conferidos na placa (code-2, 021). -->
 | `COMPILE-NATIVE`: código de máquina gerado na própria placa | ✔ | ✔ | ✔ | | |
 | Overlay, `RUN` e `CHAIN` | ✔ | ✔ | ✔ | | |
 | Catálogo de módulos pela rede | ✔ | ✔ | | | |
 | Wi-Fi e MQTT | ✔ | ✔ | ✔ | | |
 | Console Forth pela rede | ✔ | ✔ | | | |
-| GPIO, ADC e PWM | ✔ | ✔ | ✔ | | |
+| GPIO, ADC e PWM | ✔ | ✔ | ✔ | ✔ (nos encaixes) | |
 | I2C | ✔ | ✔ | ✔ | | |
 | Pulsos com tempo exato: infravermelho, ultrassom (extensão `RMT`) | ✔ | ✔ | ✔ | | |
 <!-- RMT: envio testado nas três placas (02/12); recepção de sinal real ainda não testada (code-2, 016). -->
+| Rádio entre placas (`PEERS`) | ✔ | ✔ | | ✔ | |
 | Bluetooth (BLE) | | ✔ | | | |
 | Sensor de movimento e microfone na placa | | | ✔ | | |
-| Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | | |
+| Tela de toque, apps com ícone e IA da própria placa que programa em Forth | | | | ✔ | |
+| Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | o Mosaico liga e desliga LEDs de uma ESP32 por botões na tela (`PEERS`) | |
 
 O mesmo pacote e o mesmo instalador servem para todas as placas suportadas: o `instalar.bat` reconhece a placa sozinho. Veja [Comece aqui](comece.md).
 
@@ -47,6 +50,7 @@ Recursos de cada placa:
 | ESP32 | `GPIO ADC PWM WIFI NET MQTT I2C RMT` |
 | ESP32-C3 SuperMini | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | Arduino Nano RP2040 Connect | `GPIO ADC PWM WIFI MQTT I2C MIC RMT` |
+| ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM PEER` |
 
 ---
 
@@ -308,3 +312,91 @@ O mesmo pacote e o mesmo `instalar.bat`: ele reconhece a placa sozinho.
 IMU-START IMU-SHOW         \ aceleração, giro e temperatura
 MIC-START 500 MIC-LEVEL . .  MIC-STOP   \ pico e média do som
 ```
+
+---
+
+## ESP-Mosaico (ESP32-S31)
+
+### 1. Placa e chip
+
+| | |
+|---|---|
+| Placa | ESP-Mosaico, da Espressif: placa modular com tela de toque e encaixes laterais |
+| Chip | Espressif ESP32-S31, RISC-V |
+| Memória do Forth (dicionário) | 128 KB |
+| Onde ficam programas e módulos | memória NAND da placa, na pasta `/aia` |
+
+### 2. Como o AIA-FORTH roda no Mosaico
+
+O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua, como mais uma capacidade da placa. Nada do firmware original sai. O núcleo é o mesmo das outras placas.
+
+| Recurso | No Mosaico |
+|---|---|
+| Forth completo: base, módulos, `NEEDS`, `INSTALL`, `UNINSTALL` | sim |
+| GPIO, ADC e PWM | sim, nos pinos dos encaixes laterais |
+| Rádio entre placas (`PEERS` e `PEERS-CALL`, ESP-NOW) | sim |
+| Tela e toque (`SCREEN-*`: desenho em 320 × 240, toque e teclas) | sim |
+| Apps no menu da placa | sim |
+| IA da própria placa escrevendo, testando e salvando programas em Forth | sim |
+| I2C, Wi-Fi, MQTT e BLE pelo Forth | não: as palavras existem e dão -310 |
+
+### 3. Programar
+
+- Pelo console USB.
+- Pelo editor AIA-FORTH no PC.
+- Pela IA da própria placa, que escreve, testa e salva programas em AIA-FORTH.
+
+**Apps:** o app AIA-FORTH no menu lista os `.fs` e roda cada um com um toque. O botão **+ ICONE** põe um programa como app próprio no menu (tocar de novo tira). Cada app tem os próprios ícones, que o dono troca pela página da placa.
+
+### 4. Pinos dos encaixes laterais
+
+As palavras de pino são as mesmas das outras placas: `GPIO-INPUT GPIO-PULLUP GPIO-PULLDOWN GPIO-OUTPUT GPIO! GPIO@ GPIO-VALID? ADC@ ADC-MV@ ADC-OFF PWM-SETUP PWM! PWM-STOP`.
+
+Valem só os pinos dos dois conectores laterais (2 × 10 pinos, passo de 2,54 mm, o dos fios jumper):
+
+| Encaixe | Pinos (GPIO) |
+|---|---|
+| Esquerda | 4, 12, 13, 15, 16, 17, 18, 19, 48, 53, 55 |
+| Direita | 5, 10, 11, 38, 46, 47 |
+
+Qualquer outro pino dá **-295**. Ficam de fora os que o Mosaico usa:
+
+| Pinos | Uso no Mosaico |
+|---|---|
+| 14 e 39 | escolhem o endereço da placa encaixada |
+| 0 e 1 | I2C das placas encaixadas |
+| 33 e 34 | USB |
+| 37, 40, 49, 52 e 54 | áudio, no encaixe da direita |
+| 58 e 59 | serial |
+
+### 5. Características da placa
+
+| Característica | Como lidar |
+|---|---|
+| Placa encaixada: antes de mexer num pino, o AIA-FORTH pede o encaixe ao gerente de módulos do firmware (o mesmo que a câmera e o app de interação usam) | se outro programa estiver com o encaixe, a palavra dá **-296** e não mexe em nada; a câmera fica com o encaixe da esquerda desde a partida |
+| Depois de 10 s sem comando, o AIA-FORTH devolve o encaixe | os pinos ficam como estavam (um LED aceso continua aceso) |
+| Encaixe vazio, com fios jumper | o pino é usado direto |
+| PWM | até 2 pinos ao mesmo tempo (o firmware usa os outros temporizadores) |
+| ADC | uma faixa só, até cerca de 1 V |
+| Placa de interação: os 6 LEDs coloridos (WS2812, pino 38) e o LED infravermelho (pino 47) | não são comandados pelo Forth |
+
+### 6. Exemplo: placa de interação no encaixe da direita
+
+```forth
+46 ADC@ .   46 ADC-MV@ .        \ luz: leitura e milivolts
+5 GPIO@ .                       \ presença: -1 = movimento
+11 GPIO-PULLUP  10 GPIO-PULLUP  \ teclas
+11 GPIO@ .  10 GPIO@ .          \ 0 = apertada
+```
+
+### 7. Exemplo: o Mosaico comanda uma ESP32 pelo rádio
+
+Com `PEERS` nas duas placas e `PEERS-CALL` no Mosaico, cada botão na tela roda uma palavra na ESP32:
+
+```forth
+REMOTE esp32 RED-ON
+REMOTE esp32 RED-OFF
+```
+
+Medido nos dois sentidos, Mosaico ↔ ESP32: 20 chamadas em 655 ms (Mosaico → ESP32) e em 727 ms (ESP32 → Mosaico). Veja [Placas que conversam](modulos.md#placas-que-conversam-peers-e-peers-call).
+

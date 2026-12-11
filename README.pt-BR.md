@@ -46,7 +46,7 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 ## Mais detalhes
 
 - **Desempenho:** mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
-- **Placas:** ESP32, ESP32-C3 e Arduino Nano RP2040 Connect suportadas; ESP-Mosaico em preparação. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
+- **Placas:** ESP32, ESP32-C3, Arduino Nano RP2040 Connect e ESP-Mosaico suportadas. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
 - **Exemplos:** o jogo NOVA e o ILLUMINARE. [Como funcionam](docs/pt-BR/exemplos.md).
 - **Glossário:** todas as palavras, com exemplo e resultado. [Glossário](docs/pt-BR/glossario.md).
 - **Módulos:** escrever, testar, guardar, overlay, `RUN`, `CHAIN` e catálogo. [Módulos](docs/pt-BR/modulos.md).
