@@ -91,13 +91,17 @@ Performance was measured on the ESP32: native code beats MicroPython in every te
 
 ### 3. Configuring Wi-Fi
 
-The ESP32 configures the network over USB, in the editor:
+The ESP32 joins Wi-Fi over USB, in three ways, without writing the password in any file:
+
+- **`wifi.bat`** (also offered at the end of `instalar.bat`): shows the list of networks; you type the number and the password.
+- **Browser editor**, menu **Board > Connect the board to Wi-Fi...**: list of networks and a hidden password field.
+- **In the editor terminal**, in Forth:
 
 ```forth
-S" network-name" S" network-password" WIFI-CONFIG WIFI-SAVE BYE
+S" network-name" S" network-password" WIFI-JOIN
 ```
 
-The board restarts and connects. From then on, it connects by itself at every boot and after a power outage, and retries by itself if the network drops. `WIFI-STATUS .` shows `2` when connected.
+The board connects, stores the network and answers "Wi-Fi connected" or the reason it failed ("wrong password", "network not found"). It only sees 2.4 GHz networks. From then on, it connects by itself at every boot and after a power outage, and retries by itself if the network drops. `WIFI-STATUS .` shows `2` when connected.
 
 ### 4. Pins
 

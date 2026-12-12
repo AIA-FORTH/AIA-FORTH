@@ -91,13 +91,17 @@ Foi no ESP32 que o desempenho foi medido: o código nativo ganha do MicroPython 
 
 ### 3. Configurar o Wi-Fi
 
-O ESP32 configura a rede pela USB, no editor:
+O ESP32 liga no Wi-Fi pela USB, de três jeitos, sem escrever a senha em arquivo nenhum:
+
+- **`wifi.bat`** (também perguntado no fim do `instalar.bat`): mostra a lista de redes, você digita o número e a senha.
+- **Editor no navegador**, menu **Placa > Ligar a placa no Wi-Fi...**: lista de redes e campo de senha escondido.
+- **No terminal do editor**, em Forth:
 
 ```forth
-S" nome-da-rede" S" senha-da-rede" WIFI-CONFIG WIFI-SAVE BYE
+S" nome-da-rede" S" senha-da-rede" WIFI-JOIN
 ```
 
-A placa reinicia e conecta. Daí em diante, conecta sozinha a cada boot e depois de uma falta de luz, e tenta de novo sozinha se a rede cair. `WIFI-STATUS .` mostra `2` quando está conectada.
+A placa conecta, guarda a rede e responde "Wi-Fi conectado" ou o motivo da falha ("senha errada", "rede nao encontrada"). Só enxerga redes de 2,4 GHz. Daí em diante, conecta sozinha a cada boot e depois de uma falta de luz, e tenta de novo sozinha se a rede cair. `WIFI-STATUS .` mostra `2` quando está conectada.
 
 ### 4. Pinos
 
