@@ -2,7 +2,9 @@
 
 English · [Português](../../pt-BR/ia/aia-forth-para-ia-esp32.md)
 
-Version 4 · word list checked in `aia-forth.exe` (the `WORDS` command).
+Version 5 · word list checked with `WORDS` in `aia-forth.exe` and on the ESP32 with firmware 1.0.0-rc1
+(12/12/2026): both have the same 368 public words. Every word exists on every board; one that uses a
+resource the board lacks gives -310 (section 4.3).
 
 You, the AI, are going to write a program in **AIA-FORTH**, a Forth system for ESP32 boards. It follows ANS
 Forth, but **it is not gforth, Mecrisp or SwiftForth**. This file has everything you need. Do not
@@ -187,15 +189,30 @@ After an error on the line, the stack goes back to the size it had before the li
 `OVERLAY name` ... `END-OVERLAY` (inside a definition, only via `EVALUATE`) · `RUN name` · `COMPILE-NATIVE name`
 `BLOCK BUFFER UPDATE FLUSH SAVE-BUFFERS EMPTY-BUFFERS LOAD THRU LIST SCR BLK`
 `NEEDS name` · `HAS? ( a n -- flag )` · `RESOURCES`
+`CHAIN name` (inside a `RUN`: the current module leaves and the next one comes in, running its `MAIN`; the stack carries over)
+`APPS` lists the applications · `n APP ( n -- )` runs item n · `USE file` switches the blocks file
+`CATALOG` shows the catalog · `CATALOG-SERVER ( a n -- )` stores its address · `DOWNLOAD name` fetches `name.fs` from the catalog, loads and stores it
+**These erase things: use them only if the user asks, in those words.** `DELETE name` (only a loose word) ·
+`DELETE-MODULE name` (the stored module, text and native) · `UNINSTALL-NATIVE name` (only the native) · `FACTORY-RESET`
 
 ### 3.9 Time
 `MS ( u -- )` waits u ms **while yielding** · `PAUSE` yields once · `MS-TICKS ( -- u )` ms since boot.
+`IDLE-HOOK ( -- a )` variable holding the word that runs while the board waits (prompt, `MS`, `PAUSE`);
+`PEERS-ON` uses it. Do not change it while `PEERS` is on.
+
+### 3.10 Other core words
+`\ text` comment to the end of the line · `( text)` comment · `SEE name` shows the definition · `WORDS`
+`DUMP ( a n -- )` memory in hexadecimal · `LATEST ( -- a )` header of the last word created
+Plain ANS Forth: `>BODY` `SLITERAL` `SOURCE` `SOURCE-ID` `>IN` `REFILL` `SAVE-INPUT` `RESTORE-INPUT`
+`ENVIRONMENT?` `QUIT` · `BYE` only on the PC (leaves `aia-forth.exe`)
+The AIs' compact channel (AIA-BYTE), **do not use in a program**: `CODES` `SIGNATURE` `COMPACT-ON`
+`COMPACT-OFF` `COMPACT-MAX`
 
 ---
 
 ## 4. ESP32 board words
 
-ESP32 resources: `GPIO ADC PWM WIFI NET MQTT I2C RMT`. Pins by GPIO number.
+ESP32 resources (`RESOURCES`): `GPIO ADC PWM WIFI NET MQTT I2C RMT PEER`. Pins by GPIO number.
 Invalid pin: -295; busy pin: -296; missing resource: -310.
 
 | Word | Stack | Note |
@@ -232,11 +249,61 @@ Invalid pin: -295; busy pin: -296; missing resource: -310.
 | `MQTT-READ` | `( topic cap data cap -- nt nd flag )` | flag 0: no message |
 | `MQTT-STATUS` | `( -- n )` | 0 stopped, 1 connecting, 2 connected |
 | `.MQTT` | `( -- )` | |
+| `WIFI-CONFIG` | `( network n password n -- )` | configures without turning on or storing |
+| `WIFI-ON` `WIFI-OFF` `WIFI-CLEAR` | `( -- )` | turns on, turns off, forgets in RAM |
+| `WIFI-SAVE` `WIFI-FORGET` | `( -- )` | stores and erases the stored network |
+| `WIFI-SCAN` | `( -- n )` | looks for networks; n found |
+| `WIFI-NET` | `( i a cap -- n rssi type )` | the name of network i into a |
+| `WIFI-SCAN-FREE` | `( -- )` | gives back the scan memory |
+| `WIFI-REASON` `WIFI-DROPS` | `( -- n )` | reason of the failure; drops |
+| `MQTT-CONFIG` | `( uri n id n -- )` | detailed setup (`MQTT-JOIN` already does everything) |
+| `MQTT-AUTH` | `( user n password n -- )` | |
+| `MQTT-CA` | `( a n -- )` | the broker's certificate |
+| `MQTT-ON` `MQTT-OFF` `MQTT-CLEAR` | `( -- )` | turns on, turns off, forgets in RAM |
+| `MQTT-SAVE` `MQTT-FORGET` | `( -- )` | stores and erases the stored broker |
+| `MQTT-ERROR` | `( -- n )` | the last error |
+| `MQTT-COUNTS` | `( -- queue lost )` | |
+| `NET-PASSWORD` | `( a n -- )` | Forth console over the network (telnet), password of 4 to 32 letters |
+| `NET-ON` `NET-OFF` `NET-BYE` | `( -- )` | |
+| `NET-STATUS` | `( -- n )` | |
+| `BOOT-WIFI` `BOOT-MQTT` | `( flag -- )` | what turns on by itself at boot |
+| `BOOT-CONFIG` | `( -- )` | shows what turns on at boot |
 | `HEAP-FREE` | `( -- n )` | |
-| `RESET-REASON` | `( -- n )` | |
+| `RESET-REASON` | `( -- n )` | `.RESET-REASON` shows it as text |
 
 ESP32 pins that disturb boot if connected to a motor or servo: **0, 2, 5, 12, 15**. Avoid them or
 warn the user. GPIO 34 to 39 are input only.
+
+**Passwords** (`WIFI-JOIN`, `MQTT-JOIN`, `MQTT-AUTH`, `NET-PASSWORD`, `PEER-KEY`): never write a password
+in a file and never make one up. Ask the user to type it in the board's terminal.
+
+### 4.2 Boards that talk over the radio: modules `PEERS` and `PEERS-CALL`
+One board runs words on another over the radio (ESP-NOW), without a router. They are Forth modules
+(`modulos\peers.fs` and `modulos\peers-call.fs`): `PEERS` answers and goes on every board of the group;
+`PEERS-CALL` calls and goes only on the board in command. Free memory on the ESP32: 30,416 bytes without
+modules, 27,396 with `PEERS`, 23,356 with both.
+
+| Word | Stack | Note |
+|---|---|---|
+| `PEER-KEY` | `( a n -- )` | the group password, the same on every board (ask the user) |
+| `PEER-KEY?` | `( -- flag )` | 0: the password is missing |
+| `PEER-NAME` | `( a n -- )` | this board's name, up to 16 letters: `S" sensor" PEER-NAME` |
+| `PEERS-ON` | `( channel -- )` | turns on the radio and the answering; 0 = default channel |
+| `PEERS-OFF` | `( -- )` | |
+| `PEERS` | `( -- )` | lists the neighbors that answered |
+| `REMOTE board word` | `( -- results )` | runs the word on the neighbor and brings the result (only `PEERS-CALL`) |
+| `REMOTE-N board word` | `( x1..xn n -- results )` | the same, carrying n numbers (only `PEERS-CALL`) |
+| `PEER-LOOKUP` | `( a n -- peer# )` | finds a neighbor by name (only `PEERS-CALL`) |
+| `PEER-TIMEOUT` | `( -- a )` | variable: wait per try, in ms (1000; 3 tries) |
+
+Neighbor that does not answer: -312; unknown name: -313; `END-OVERLAY` with `PEERS` on inside it: -314.
+Underneath are the words of the `PEER` extension (`PEER-START ( channel -- )` `PEER-STOP` `PEER-SEND ( a n peer# type -- )`
+`PEER-RECV ( a cap -- n peer# type )` `PEER-MAC ( peer# a -- )` `PEER-BOARD ( a cap -- n )` `PEER-FORGET ( peer# -- )`):
+use the modules, not these.
+
+### 4.3 Words that exist but give -310 on the ESP32
+They belong to other boards: `BLE-*`, `BOOT-BLE` and `BOOT-BLE-CONFIG` (Bluetooth of the ESP32-C3), `MIC-*` (microphone of the
+Nano RP2040 Connect), `RGB-*`, `RGB!`, `TOUCH@` and `TOUCH-OFF` (ESP-Mosaico). Do not use them on the ESP32.
 
 ---
 
