@@ -18,7 +18,7 @@ English · [Português](../pt-BR/placas.md)
 | Exact-timing pulses: infrared, ultrasound (`RMT` extension) | ✔ | ✔ | ✔ | | |
 <!-- RMT: sending tested on the three boards (12/02); reception of a real signal not yet tested (code-2, 016). -->
 | Radio between boards (`PEERS`) | ✔ | ✔ | | ✔ | |
-| Bluetooth (BLE) | | ✔ | | | |
+| Bluetooth (BLE) | ✔ | ✔ | | | |
 | Motion sensor and microphone on the board | | | ✔ | | |
 | Touch screen, apps with icons and the board's own AI that programs in Forth | | | | ✔ | |
 | Real application | games with a virtual screen (NOVA) | ILLUMINARE (Home Assistant → MQTT → board → infrared) | | the Mosaico turns the LEDs of an ESP32 on and off with buttons on the screen (`PEERS`) | |
@@ -47,7 +47,7 @@ Each board's resources:
 
 | Board | `RESOURCES` |
 |---|---|
-| ESP32 | `GPIO ADC PWM WIFI NET MQTT I2C RMT` |
+| ESP32 | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | ESP32-C3 SuperMini | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | Arduino Nano RP2040 Connect | `GPIO ADC PWM WIFI MQTT I2C MIC RMT` |
 | ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM PEER` |
@@ -68,7 +68,7 @@ Each board's resources:
 | Forth memory (dictionary) | 56 KB |
 | Flash layout | program 2 MB · machine code 512 KB · files (modules, blocks) 1,408 KB |
 | Connection to the PC | the board's USB-serial (CP2102 on the tested board), at 1,500,000 baud |
-| Radio | Wi-Fi 2.4 GHz |
+| Radio | Wi-Fi 2.4 GHz and Bluetooth LE |
 
 ### 2. AIA-FORTH features on the board
 
@@ -80,6 +80,7 @@ Each board's resources:
 | `RUN` and `CHAIN` | yes |
 | Module catalog over the network (`CATALOG`, `DOWNLOAD`, `APPS`, `n APP`) | yes |
 | Wi-Fi, with automatic reconnection | yes |
+| Bluetooth LE: configure Wi-Fi from the phone and Forth console from the phone | yes |
 | Forth console over the network (TCP, port 23, with password) | yes |
 | MQTT (client; talks to any broker, such as Home Assistant's) | yes |
 | Infrared and pulses (RMT): transmit and receive | yes |
@@ -91,8 +92,9 @@ Performance was measured on the ESP32: native code beats MicroPython in every te
 
 ### 3. Configuring Wi-Fi
 
-The ESP32 joins Wi-Fi over USB, in three ways, without writing the password in any file:
+The ESP32 joins Wi-Fi in four ways, without writing the password in any file:
 
+- **From the phone (Bluetooth)**, with no PC: the same as on the ESP32-C3 (see [ESP32-C3 section 3](#3-configuring-wi-fi-from-the-phone-bluetooth)). With no stored network, the board already comes up in this mode and shows on the phone as "AIA-FORTH-ESP32". To change networks, hold the **BOOT** button for 5 seconds with the board powered. In this mode Bluetooth takes almost all the RAM: the board does not load modules and restarts after it is configured. If a program turns on the radio between boards (`PEERS`), a board with no network drops Bluetooth and goes on without Wi-Fi.
 - **`wifi.bat`** (also offered at the end of `instalar.bat`): shows the list of networks; you type the number and the password.
 - **Browser editor**, menu **Board > Connect the board to Wi-Fi...**: list of networks and a hidden password field.
 - **In the editor terminal**, in Forth:
@@ -111,7 +113,7 @@ The board connects, stores the network and answers "Wi-Fi connected" or the reas
 | GPIO 32 to 39 | with ADC |
 | GPIO 34 to 39 | input only (no output and no internal resistor) |
 | GPIO 0, 2, 5, 12, 15 | read at boot: free, but do not force a level when powering the board (GPIO 12 high at boot prevents the board from starting) |
-| GPIO 0 | is also the BOOT button |
+| GPIO 0 | is also the BOOT button (held 5 s, enters Bluetooth configuration mode) |
 | GPIO 1 and 3 | USB-serial console: the board refuses their use (error -295) |
 | GPIO 6 to 11 | flash: the board refuses their use (error -295) |
 
@@ -127,7 +129,7 @@ The board connects, stores the network and answers "Wi-Fi connected" or the reas
 | Characteristic | How to deal with it |
 |---|---|
 | ADC only on GPIO 32 to 39 (the chip's other channels compete with Wi-Fi) | connect analog sensors to those pins |
-| Bluetooth is not used by AIA-FORTH on the ESP32 | Wi-Fi is configured over USB |
+| In Bluetooth configuration mode only about 5 KB of RAM are left | the board does not load modules in this mode and restarts after it is configured; if you don't want the mode: `0 BOOT-BLE-CONFIG` (then GPIO 0 is free for the program) |
 | Needs the board's USB-serial driver (CP210x on the tested board) | install once on the PC |
 | Network console: one user at a time, unencrypted | use only on the local network |
 | Firmware update over USB | `instalar.bat` |
@@ -139,7 +141,7 @@ With 56 KB of Forth and 1.4 MB of files, large programs fit; overlay remains ava
 The same package and the same `instalar.bat` as the C3: it recognizes the board by itself. On the ESP32:
 - Install the CP210x driver first, if the port does not appear.
 - If the board does not respond: hold **BOOT**, press and release **EN** (the DevKit's reset), release BOOT and run again.
-- After installing, configure Wi-Fi over USB (section 3).
+- After installing, with no stored network, the board comes up in Bluetooth configuration mode. Wi-Fi can also be configured over USB (section 3).
 
 ### 7. Real application: games with a virtual screen
 

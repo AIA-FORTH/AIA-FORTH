@@ -18,7 +18,7 @@
 | Pulsos com tempo exato: infravermelho, ultrassom (extensão `RMT`) | ✔ | ✔ | ✔ | | |
 <!-- RMT: envio testado nas três placas (02/12); recepção de sinal real ainda não testada (code-2, 016). -->
 | Rádio entre placas (`PEERS`) | ✔ | ✔ | | ✔ | |
-| Bluetooth (BLE) | | ✔ | | | |
+| Bluetooth (BLE) | ✔ | ✔ | | | |
 | Sensor de movimento e microfone na placa | | | ✔ | | |
 | Tela de toque, apps com ícone e IA da própria placa que programa em Forth | | | | ✔ | |
 | Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | o Mosaico liga e desliga LEDs de uma ESP32 por botões na tela (`PEERS`) | |
@@ -47,7 +47,7 @@ Recursos de cada placa:
 
 | Placa | `RESOURCES` |
 |---|---|
-| ESP32 | `GPIO ADC PWM WIFI NET MQTT I2C RMT` |
+| ESP32 | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | ESP32-C3 SuperMini | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | Arduino Nano RP2040 Connect | `GPIO ADC PWM WIFI MQTT I2C MIC RMT` |
 | ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM PEER` |
@@ -68,7 +68,7 @@ Recursos de cada placa:
 | Memória do Forth (dicionário) | 56 KB |
 | Divisão da flash | programa 2 MB · código de máquina 512 KB · arquivos (módulos, blocos) 1.408 KB |
 | Conexão com o PC | USB-serial da placa (CP2102 na placa testada), a 1.500.000 baud |
-| Rádio | Wi-Fi 2,4 GHz |
+| Rádio | Wi-Fi 2,4 GHz e Bluetooth LE |
 
 ### 2. Recursos do AIA-FORTH na placa
 
@@ -80,6 +80,7 @@ Recursos de cada placa:
 | `RUN` e `CHAIN` | sim |
 | Catálogo de módulos pela rede (`CATALOG`, `DOWNLOAD`, `APPS`, `n APP`) | sim |
 | Wi-Fi, com reconexão sozinha | sim |
+| Bluetooth LE: configurar o Wi-Fi pelo celular e console Forth pelo celular | sim |
 | Console Forth pela rede (TCP, porta 23, com senha) | sim |
 | MQTT (cliente; fala com qualquer broker, como o do Home Assistant) | sim |
 | Infravermelho e pulsos (RMT): transmitir e receber | sim |
@@ -91,8 +92,9 @@ Foi no ESP32 que o desempenho foi medido: o código nativo ganha do MicroPython 
 
 ### 3. Configurar o Wi-Fi
 
-O ESP32 liga no Wi-Fi pela USB, de três jeitos, sem escrever a senha em arquivo nenhum:
+O ESP32 liga no Wi-Fi de quatro jeitos, sem escrever a senha em arquivo nenhum:
 
+- **Pelo celular (Bluetooth)**, sem PC: igual ao ESP32-C3 (veja a [seção 3 do ESP32-C3](#3-configurar-o-wi-fi-pelo-celular-bluetooth)). Sem rede gravada, a placa já sobe nesse modo e aparece no celular como "AIA-FORTH-ESP32". Para trocar de rede, segure o botão **BOOT** por 5 segundos com a placa ligada. Nesse modo o Bluetooth usa quase toda a RAM: a placa não carrega os módulos e reinicia depois de configurada. Se um programa liga o rádio entre placas (`PEERS`), a placa sem rede larga o Bluetooth e segue sem Wi-Fi.
 - **`wifi.bat`** (também perguntado no fim do `instalar.bat`): mostra a lista de redes, você digita o número e a senha.
 - **Editor no navegador**, menu **Placa > Ligar a placa no Wi-Fi...**: lista de redes e campo de senha escondido.
 - **No terminal do editor**, em Forth:
@@ -111,7 +113,7 @@ A placa conecta, guarda a rede e responde "Wi-Fi conectado" ou o motivo da falha
 | GPIO 32 a 39 | com ADC |
 | GPIO 34 a 39 | só entrada (sem saída e sem resistor interno) |
 | GPIO 0, 2, 5, 12, 15 | lidos no boot: livres, mas não force nível ao ligar a placa (o GPIO 12 em nível alto no boot impede a placa de iniciar) |
-| GPIO 0 | também é o botão BOOT |
+| GPIO 0 | também é o botão BOOT (segurado 5 s, entra no modo de configuração pelo Bluetooth) |
 | GPIO 1 e 3 | console USB-serial: a placa recusa o uso (erro -295) |
 | GPIO 6 a 11 | flash: a placa recusa o uso (erro -295) |
 
@@ -127,7 +129,7 @@ A placa conecta, guarda a rede e responde "Wi-Fi conectado" ou o motivo da falha
 | Característica | Como lidar |
 |---|---|
 | ADC só nos GPIO 32 a 39 (os outros canais do chip disputam com o Wi-Fi) | ligar sensores analógicos nesses pinos |
-| Bluetooth não é usado pelo AIA-FORTH no ESP32 | o Wi-Fi é configurado pela USB |
+| No modo de configuração pelo Bluetooth sobram só uns 5 KB de RAM | a placa não carrega os módulos nesse modo e reinicia depois de configurada; quem não quiser o modo: `0 BOOT-BLE-CONFIG` (aí o GPIO 0 fica livre para o programa) |
 | Precisa do driver da USB-serial da placa (CP210x na placa testada) | instalar uma vez no PC |
 | Console pela rede: um usuário por vez, sem criptografia | usar só na rede local |
 | Atualização do firmware pela USB | `instalar.bat` |
@@ -139,7 +141,7 @@ Com 56 KB de Forth e 1,4 MB de arquivos, cabem programas grandes; o overlay cont
 O mesmo pacote e o mesmo `instalar.bat` do C3: ele reconhece a placa sozinho. No ESP32:
 - Instale antes o driver CP210x, se a porta não aparecer.
 - Se a placa não responder: segure **BOOT**, aperte e solte **EN** (o reset do DevKit), solte o BOOT e rode de novo.
-- Depois de instalar, configure o Wi-Fi pela USB (seção 3).
+- Depois de instalar, sem rede gravada, a placa sobe no modo de configuração pelo Bluetooth. O Wi-Fi também pode ser configurado pela USB (seção 3).
 
 ### 7. Aplicação real: jogos com tela virtual
 
