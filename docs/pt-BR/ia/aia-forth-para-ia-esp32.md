@@ -253,6 +253,7 @@ Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
 | `WIFI-SCAN` | `( -- n )` | procura redes; n achadas |
 | `WIFI-NET` | `( i a cap -- n rssi tipo )` | o nome da rede i em a |
 | `WIFI-SCAN-FREE` | `( -- )` | devolve a memória da procura |
+| `WIFI-SETUP` `WIFI-SETUP-OFF` | `( -- )` | abre e fecha a rede própria da placa, para o usuário ligar a placa no Wi-Fi pelo celular; sem a senha da placa, -296 |
 | `WIFI-REASON` `WIFI-DROPS` | `( -- n )` | motivo da falha; quedas |
 | `MQTT-CONFIG` | `( uri n id n -- )` | configuração detalhada (o `MQTT-JOIN` já faz tudo) |
 | `MQTT-AUTH` | `( usuario n senha n -- )` | |
@@ -261,7 +262,8 @@ Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
 | `MQTT-SAVE` `MQTT-FORGET` | `( -- )` | grava e apaga o broker guardado |
 | `MQTT-ERROR` | `( -- n )` | o último erro |
 | `MQTT-COUNTS` | `( -- fila perdas )` | |
-| `NET-PASSWORD` | `( a n -- )` | console Forth pela rede (telnet), senha de 4 a 32 letras |
+| `NET-PASSWORD` | `( a n -- )` | a senha da placa, de 8 a 32 letras: console Forth pela rede (telnet) e rede própria da placa |
+| `NET-PASSWORD?` | `( -- flag )` | a placa já tem a senha da placa? |
 | `NET-ON` `NET-OFF` `NET-BYE` | `( -- )` | |
 | `NET-STATUS` | `( -- n )` | |
 | `BOOT-WIFI` `BOOT-MQTT` | `( flag -- )` | o que liga sozinho no boot |
@@ -270,7 +272,7 @@ Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
 | `RESET-REASON` | `( -- n )` | `.RESET-REASON` mostra em texto |
 
 Pinos do ESP32 que atrapalham o boot se ligados a motor ou servo: **0, 2, 5, 12, 15**. Evite-os ou
-avise o usuário. GPIO 34 a 39 são só entrada.
+avise o usuário. GPIO 34 a 39 são só entrada. O GPIO 0 é também o botão BOOT: segurado 5 s, abre a rede própria da placa.
 
 **Senhas** (`WIFI-JOIN`, `MQTT-JOIN`, `MQTT-AUTH`, `NET-PASSWORD`, `PEER-KEY`): nunca escreva uma senha
 num arquivo nem invente uma. Peça ao usuário para digitar no terminal da placa.
@@ -299,8 +301,11 @@ Por baixo ficam as palavras da extensão `PEER` (`PEER-START ( canal -- )` `PEER
 use os módulos, não estas.
 
 ### 4.3 Palavras que existem, mas dão -310 na ESP32
-São de outras placas: `BLE-*`, `BOOT-BLE` e `BOOT-BLE-CONFIG` (Bluetooth do ESP32-C3), `MIC-*` (microfone da Nano RP2040 Connect),
+São de outras placas: `MIC-*` (microfone da Nano RP2040 Connect),
 `RGB-*`, `RGB!`, `TOUCH@` e `TOUCH-OFF` (ESP-Mosaico). Não use na ESP32.
+
+`BLE-*`, `BOOT-BLE` e `BOOT-BLE-CONFIG` existem na ESP32, mas o Bluetooth vem desligado e não cabe na RAM junto com o
+Wi-Fi (ligar com `BOOT-BLE` e reset desliga o Wi-Fi). Não use sem o usuário pedir.
 
 ---
 

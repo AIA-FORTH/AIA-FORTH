@@ -255,6 +255,7 @@ Invalid pin: -295; busy pin: -296; missing resource: -310.
 | `WIFI-SCAN` | `( -- n )` | looks for networks; n found |
 | `WIFI-NET` | `( i a cap -- n rssi type )` | the name of network i into a |
 | `WIFI-SCAN-FREE` | `( -- )` | gives back the scan memory |
+| `WIFI-SETUP` `WIFI-SETUP-OFF` | `( -- )` | opens and closes the board's own network, so the user connects the board to Wi-Fi from a phone; without the board password, -296 |
 | `WIFI-REASON` `WIFI-DROPS` | `( -- n )` | reason of the failure; drops |
 | `MQTT-CONFIG` | `( uri n id n -- )` | detailed setup (`MQTT-JOIN` already does everything) |
 | `MQTT-AUTH` | `( user n password n -- )` | |
@@ -263,7 +264,8 @@ Invalid pin: -295; busy pin: -296; missing resource: -310.
 | `MQTT-SAVE` `MQTT-FORGET` | `( -- )` | stores and erases the stored broker |
 | `MQTT-ERROR` | `( -- n )` | the last error |
 | `MQTT-COUNTS` | `( -- queue lost )` | |
-| `NET-PASSWORD` | `( a n -- )` | Forth console over the network (telnet), password of 4 to 32 letters |
+| `NET-PASSWORD` | `( a n -- )` | the board password, 8 to 32 letters: Forth console over the network (telnet) and the board's own network |
+| `NET-PASSWORD?` | `( -- flag )` | does the board already have a board password? |
 | `NET-ON` `NET-OFF` `NET-BYE` | `( -- )` | |
 | `NET-STATUS` | `( -- n )` | |
 | `BOOT-WIFI` `BOOT-MQTT` | `( flag -- )` | what turns on by itself at boot |
@@ -272,7 +274,7 @@ Invalid pin: -295; busy pin: -296; missing resource: -310.
 | `RESET-REASON` | `( -- n )` | `.RESET-REASON` shows it as text |
 
 ESP32 pins that disturb boot if connected to a motor or servo: **0, 2, 5, 12, 15**. Avoid them or
-warn the user. GPIO 34 to 39 are input only.
+warn the user. GPIO 34 to 39 are input only. GPIO 0 is also the BOOT button: held 5 s, it opens the board's own network.
 
 **Passwords** (`WIFI-JOIN`, `MQTT-JOIN`, `MQTT-AUTH`, `NET-PASSWORD`, `PEER-KEY`): never write a password
 in a file and never make one up. Ask the user to type it in the board's terminal.
@@ -302,8 +304,11 @@ Underneath are the words of the `PEER` extension (`PEER-START ( channel -- )` `P
 use the modules, not these.
 
 ### 4.3 Words that exist but give -310 on the ESP32
-They belong to other boards: `BLE-*`, `BOOT-BLE` and `BOOT-BLE-CONFIG` (Bluetooth of the ESP32-C3), `MIC-*` (microphone of the
+They belong to other boards: `MIC-*` (microphone of the
 Nano RP2040 Connect), `RGB-*`, `RGB!`, `TOUCH@` and `TOUCH-OFF` (ESP-Mosaico). Do not use them on the ESP32.
+
+`BLE-*`, `BOOT-BLE` and `BOOT-BLE-CONFIG` exist on the ESP32, but Bluetooth comes off and does not fit in RAM together with
+Wi-Fi (turning it on with `BOOT-BLE` and reset turns Wi-Fi off). Do not use them unless the user asks.
 
 ---
 
