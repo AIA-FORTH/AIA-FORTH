@@ -99,7 +99,7 @@ After an error, the stack is emptied and the definition being made is discarded.
 | Code | Meaning | What to do |
 |---|---|---|
 | -295 | invalid parameter or pin for this resource | check the pin number (`n GPIO-VALID? .`) and the values given |
-| -296 | resource busy, off or not yet configured | configure it first (for example `WIFI-JOIN`, `MQTT-CONFIG`) or free the pin that is already in use |
+| -296 | resource busy, off or not yet configured | configure it first (for example `WIFI-JOIN`, `MQTT-CONFIG`; `WIFI-SETUP` needs the board password: `NET-PASSWORD` or `wifi.bat`) or free the pin that is already in use |
 | -297 | hardware or network driver failure | check the wiring, the data given (certificate, address) and try again |
 | -298 | insufficient buffer or message too large | use a larger buffer or a smaller message |
 | -299 | not enough free RAM to turn on the resource | turn off what you don't use (Bluetooth, another radio) and try again |

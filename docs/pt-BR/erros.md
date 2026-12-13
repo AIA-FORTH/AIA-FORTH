@@ -99,7 +99,7 @@ Depois de um erro, a pilha é esvaziada e a definição que estava sendo feita �
 | Código | Significado | O que fazer |
 |---|---|---|
 | -295 | parâmetro ou pino inválido para este recurso | confira o número do pino (`n GPIO-VALID? .`) e os valores pedidos |
-| -296 | recurso ocupado, desligado ou ainda não configurado | configure antes (por exemplo `WIFI-JOIN`, `MQTT-CONFIG`) ou libere o pino que já está em uso |
+| -296 | recurso ocupado, desligado ou ainda não configurado | configure antes (por exemplo `WIFI-JOIN`, `MQTT-CONFIG`; o `WIFI-SETUP` pede a senha da placa: `NET-PASSWORD` ou `wifi.bat`) ou libere o pino que já está em uso |
 | -297 | falha no driver de hardware ou de rede | confira a ligação, os dados dados (certificado, endereço) e tente de novo |
 | -298 | buffer insuficiente ou mensagem grande demais | use um espaço maior ou uma mensagem menor |
 | -299 | RAM livre insuficiente para ligar o recurso | desligue o que não usa (Bluetooth, outro rádio) e tente de novo |

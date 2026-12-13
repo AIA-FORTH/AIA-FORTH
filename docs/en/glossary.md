@@ -533,6 +533,7 @@ On the other boards: **-310**.
 | ◆ `WIFI-STATUS` `( -- n )` | 0 off, 1 trying, 2 connected |
 | ◆ `WIFI-IP` `( a cap -- n )` · `WIFI-RSSI` `( -- dBm )` · `WIFI-REASON` `( -- n )` · `WIFI-DROPS` `( -- n )` | address, signal, failure reason, drops |
 | ◆ `WIFI-SCAN` `( -- n )` · `WIFI-NET` `( i a cap -- n rssi type )` · `WIFI-SCAN-FREE` | look for networks and read each one |
+| ◆ `WIFI-SETUP` · `WIFI-SETUP-OFF` | open and close the board's own network, to connect the board to Wi-Fi from a phone (the same as holding the BOOT button for 5 s; ESP32 only; without the board password, **-296**) |
 | ◆ `MQTT-JOIN` `( user@server n password n -- )` | connects to the broker (the easy way): `S" aia@server" S" password" MQTT-JOIN` |
 | ◆ `.MQTT` | shows the MQTT state |
 | ◆ `MQTT-CONFIG` `( uri n id n -- )` · `MQTT-AUTH` · `MQTT-CA` · `MQTT-ON` · `MQTT-OFF` · `MQTT-CLEAR` | detailed configuration |
@@ -579,9 +580,10 @@ A neighbor that does not answer: **-312**; unknown name: **-313**; `END-OVERLAY`
 | ◆ `BLE-NAME` `( a n -- )` · `BLE-ON` · `BLE-OFF` · `BLE-ADVERTISE` · `BLE-STATUS` `( -- n )` | Bluetooth LE: name, turn on, turn off, advertise again, state (0, 1, 2 connected) |
 | ◆ `BLE-READ` `( a cap -- n flag )` · `BLE-WRITE` `( a n -- )` | receive and send up to 20 bytes |
 | ◆ `BLE-COUNTS` `( -- queue losses )` · `BLE-FREE` | state; give back the BLE RAM (only returns with a reset) |
-| ◆ `NET-PASSWORD` `( a n -- )` · `NET-ON` · `NET-OFF` · `NET-BYE` · `NET-STATUS` `( -- n )` | Forth console over the network (telnet), with a password of 4 to 32 characters |
+| ◆ `NET-PASSWORD` `( a n -- )` · `NET-ON` · `NET-OFF` · `NET-BYE` · `NET-STATUS` `( -- n )` | Forth console over the network (telnet), with the board password, 8 to 32 characters (on the ESP32 it also protects the board's own network) |
+| ◆ `NET-PASSWORD?` `( -- flag )` | does the board already have a board password? |
 
-On the other boards (ESP32, Nano RP2040 Connect) and on the PC, these words exist and give **-310** when used; `S" BLE" HAS?` gives 0. On the Nano, the same holds for the `NET-*` words.
+On the ESP32 and the C3, the program turns Bluetooth on with `-1 BOOT-BLE` and reset (Wi-Fi turns off: both do not fit in RAM together); on the ESP32 it comes off. On the Nano RP2040 Connect and on the PC, these words exist and give **-310** when used; `S" BLE" HAS?` gives 0. On the Nano, the same holds for the `NET-*` words.
 
 ## 25. C/C++ extensions
 
