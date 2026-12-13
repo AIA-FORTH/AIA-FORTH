@@ -2,96 +2,119 @@
 
 [English](../en/getting-started.md) · Português
 
+A versão 1.0 instala no **Windows** (10 ou mais novo, 64 bits), em duas placas: **ESP32** e **ESP-Mosaico**
+(ESP32-S31). Cada uma tem o seu pacote. ESP32-C3, Arduino Nano RP2040 Connect e Linux vêm depois.
+
 ## Do que você precisa
 
-| Item | Versão mínima |
-|---|---|
-| Windows | 10, 64 bits |
-| Python | 3.13 (com tkinter, que vem no instalador do python.org) |
-| esptool | 5.2.0 |
-| pyserial | 3.5 |
-| Driver USB | CP210x para ESP32 com chip CP2102; o ESP32-C3 e a Nano RP2040 Connect não precisam |
-| Placa | ESP32, ESP32-C3 SuperMini ou Arduino Nano RP2040 Connect, com cabo USB de dados |
+- Um cabo USB **de dados** (alguns cabos só carregam).
+- Na ESP32 com o chip CP2102: o driver CP210x da Silicon Labs. O Mosaico não precisa de driver.
+- No Mosaico: o firmware de fábrica da Espressif, versão 0.6.0 (o instalador confere).
 
-Não é preciso Arduino nem compilador. Linux e Mac: previstos.
-
-## O que vem no pacote
-
-| Pasta / arquivo | Conteúdo |
-|---|---|
-| `firmware\esp32\`, `firmware\esp32c3\` | o firmware de cada placa, em imagem única |
-| `editor\` | o editor e console do AIA-FORTH |
-| `idiomas\` | as mensagens em inglês e português |
-| `base\base.fs` | a base do AIA-FORTH, em Forth |
-| `modulos\` | módulos e exemplos: tela virtual, jogos (NOVA, BREAKOUT, FOGUETE, CORRIDA) e demonstrações |
-| `medicao\` | programas de medição (AIA-FORTH, C++ e MicroPython) e resultados |
-| `aia-forth.exe` | o AIA-FORTH no PC, sem placa |
-| `instalar.bat` | o instalador |
-| `abrir_editor.bat` | abre o editor |
+Só isso. O pacote traz o resto e o `instalar.bat` instala sozinho, sem internet: o **Python 3.13** oficial (só se o
+PC não tiver; sem senha de administrador), o **esptool** e o **pyserial**, e o **editor**, em Python e no navegador.
+Não é preciso Arduino nem compilador.
 
 ## Instalar
 
-1. Instale os pacotes do Python:
-   ```
-   python -m pip install esptool pyserial
-   ```
-2. Descompacte o pacote.
-3. Ligue a placa na USB.
-4. Rode `instalar.bat` (em português: `instalar.bat --idioma pt`).
-   O instalador reconhece se é ESP32, ESP32-C3 ou Arduino Nano RP2040 Connect, guarda uma cópia da flash da placa em `copias-flash\`, pergunta antes de apagar (responda `S`), grava o firmware, as mensagens e a área de arquivos, e compila a base em código de máquina. Termina com `Instalado`.
-5. Rode `abrir_editor.bat` e escolha **Placa na COMx** na barra de baixo.
-6. Digite:
-   ```forth
-   2 3 + .
-   ```
-   A placa responde `5  ok`.
+1. Descompacte o pacote da sua placa.
+2. Ligue a placa na USB (ou nenhuma, para instalar só no PC).
+3. Rode `instalar.bat` e escolha a língua. Ela vale para o instalador, o editor e as mensagens da placa.
 
-Sem placa: no editor, escolha o alvo PC (`aia-forth.exe`).
+O instalador:
+- instala o AIA-FORTH no PC (`Documentos\AIA-FORTH`), com os atalhos **AIA-FORTH (editor)** e **AIA-FORTH (navegador)**;
+- **copia a flash inteira** da placa, lendo duas vezes e conferindo pelo sha256 que as leituras são iguais
+  (sem duas iguais, para sem apagar nada);
+- **pergunta antes de gravar**: digite `SIM` (em inglês, `YES`);
+- grava, **confere cada byte gravado** e testa `2 3 + .` na placa;
+- se algo falhar depois de começar a gravar, oferece voltar a placa ao que era, pela cópia.
+
+Termina com `Instalado e testado`. Na ESP32 leva poucos minutos; no Mosaico, uns 20 (quase tudo na cópia de 16 MB).
+
+**Na ESP32, a instalação apaga a placa.** No Mosaico, não: o instalador grava só o programa e as telas, e o Wi-Fi,
+a chave da IA, os apps e as conversas ficam. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
 
 ### Opções do instalador
 
 | Situação | Comando |
 |---|---|
-| Mais de uma placa ligada | `instalar.bat --porta COM9` |
-| Placa nova, sem nada a guardar | `instalar.bat --sem-copia` |
+| Escolher a língua sem a pergunta | `instalar.bat --language pt` (ou `en`) |
+| Mais de uma placa ligada | `instalar.bat --port COM9` |
+| ESP32 nova, sem nada a guardar | `instalar.bat --no-copy` |
+
+## Primeira palavra
+
+Abra o atalho **AIA-FORTH (editor)**, escolha na barra de baixo o PC (`aia-forth.exe`) ou a **Placa na COMx**, e digite:
+
+```forth
+2 3 + .
+```
+
+A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou pelo ícone **AIA-FORTH** da tela.
+
+## Como se trabalha
+
+1. **Escreva** o programa no editor.
+2. **Teste no PC, sem placa:** escolha o PC (`aia-forth.exe`) na barra de baixo. É o mesmo AIA-FORTH da placa.
+3. **Mande para a placa** quando funcionar.
 
 ## E agora?
 
-- **Com a sua IA:** entregue a ela o arquivo para IA da sua placa e peça o módulo que você quer. Recomendado: uma IA com acesso ao seu computador, que testa antes de entregar. [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar).
-- **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o [Glossário](glossario.md).
+- **Com a sua IA:** entregue a ela o arquivo para IA (no pacote, `ia\aia-forth-para-ia-esp32.md`) e peça o módulo
+  que você quer. Recomendado: uma IA com acesso ao seu computador, que testa no PC antes de entregar.
+  [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa já sabe AIA-FORTH.
+- **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o
+  [Glossário](glossario.md).
 
-## Ligar o Wi-Fi e o MQTT
+## Ligar o Wi-Fi
 
-Uma linha para cada, em qualquer placa:
+**ESP32, sem digitar Forth:** no fim da instalação o instalador pergunta se quer ligar a placa no Wi-Fi; depois, o
+`wifi.bat` faz o mesmo. A placa procura as redes, você escolhe pelo número e digita a senha, que vai pelo cabo
+direto para a placa e fica só nela. Em seguida vem a **senha da placa** (8 a 32 letras), que protege a rede própria
+da placa e o console pela rede.
+
+**ESP32 pelo celular, sem cabo:** a placa abre a rede própria **AIA-FORTH-XXXXXX**, protegida pela senha da placa,
+quando não tem rede gravada ou a rede some por 3 minutos (ou com o botão BOOT segurado 5 segundos, ou `WIFI-SETUP`).
+No celular, entre nela e abra `http://192.168.4.1`. Detalhes em [Placas](placas.md).
+
+**Em Forth:**
 
 ```forth
 S" minha-rede" S" minha-senha" WIFI-JOIN
 S" usuario@broker.local" S" senha" MQTT-JOIN
 ```
 
-A placa conecta, guarda sozinha e responde em texto, na língua instalada ("Wi-Fi conectado", "senha errada", "rede não encontrada"). Daí em diante, conecta sozinha ao ligar. A qualquer hora, `.WIFI` e `.MQTT` mostram o estado.
+A placa conecta, guarda sozinha e responde na língua instalada. `.WIFI` e `.MQTT` mostram o estado. No `MQTT-JOIN`,
+o usuário vai no endereço (`usuario@servidor`); broker sem login: `S" broker.local" S" " MQTT-JOIN`.
+**No máximo dois `S"` digitados na mesma linha** (o padrão Forth 2012 dá duas áreas ao `S"` digitado; o terceiro
+escreve por cima do primeiro).
 
-No `MQTT-JOIN`, o usuário vai no endereço (`usuario@servidor`). Broker sem login: `S" broker.local" S" " MQTT-JOIN`.
+**Mosaico:** o Wi-Fi é na tela dele, *Settings > Network*. O instalador não pede nem grava senha nenhuma.
 
-**No máximo dois `S"` digitados na mesma linha.** O padrão Forth 2012 dá ao `S"` digitado duas áreas; o terceiro escreve por cima do primeiro. E deixe um espaço depois do `S"`.
+## Atualizar
 
-No ESP32-C3 sem rede gravada, a placa sobe no modo de configuração pelo Bluetooth: veja [Placas](placas.md).
+Descompacte o pacote novo e rode o `atualizar.bat` dele. Ele faz a mesma cópia dupla, troca só o programa e as
+mensagens e mantém a língua da placa. **Módulos, blocos e redes gravadas ficam.** Os módulos compilados em nativo
+rodam interpretados até um novo `COMPILE-NATIVE` (a placa avisa). Para trocar a língua: `atualizar.bat --language en`.
 
-## Atualizar o AIA-FORTH
+## Voltar a placa ao que era antes
 
-Rode o `instalar.bat` de novo. **A instalação apaga tudo o que está na placa**; antes, ela copia a flash inteira para `copias-flash\`, inclusive as senhas de Wi-Fi. Guarde essa cópia em lugar seguro ou apague.
+Cada cópia fica em `Documentos\AIA-FORTH\copias-flash\`, numa pasta própria com o arquivo `COMO-VOLTAR.txt`:
 
-Depois de atualizar, rode `COMPILE-NATIVE` de novo nos seus módulos nativos: firmware novo é núcleo novo, e até lá eles rodam interpretados (a placa avisa).
+```powershell
+.\restaurar.bat "copias-flash\<placa>-<mac>-<data>"
+```
 
-<!-- Atualizar sem apagar os programas: entra aqui quando estiver no pacote. -->
+O `restaurar.bat` confere o sha256 da cópia e o MAC da placa, pergunta e confere a gravação.
 
 ## Se não funcionar
 
 | Problema | O que fazer |
 |---|---|
-| A placa não responde ao instalador | segure BOOT, aperte e solte RESET, solte BOOT e rode de novo |
-| A Nano RP2040 Connect não responde | ligue um fio entre REC e GND, aperte e solte RESET, tire o fio e rode de novo |
+| A ESP32 não responde ao instalador | segure BOOT, aperte e solte RESET, solte BOOT e rode de novo |
 | A porta não aparece (ESP32) | instale o driver CP210x |
+| A USB do Mosaico travou na leitura ("Write timeout") | nada foi gravado: aperte POWER, espere a tela acender e rode de novo |
+| O Mosaico não liga | desligado, segure BOOT e toque POWER (tela preta = modo de gravação) e rode o `restaurar.bat` |
 | Cabo não reconhecido | use um cabo USB de dados, não só de carga |
 
-[A PREENCHER: link do Releases quando o repositório for publicado.]
+O LEIA-ME de cada pacote tem tudo isso em detalhe.
