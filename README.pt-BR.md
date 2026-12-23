@@ -2,13 +2,25 @@
 
 **Faz a placa entender você e a sua IA em tempo real.**
 
-*Artificial Intelligence Assisted Forth*: um sistema Forth que roda dentro de microcontroladores (ESP32, ESP32-C3 e Arduino Nano RP2040 Connect), com editor no computador, para você e a sua IA programarem a placa juntos. Escreva, teste, corrija e [compile em código de máquina](docs/pt-BR/desempenho.md) **na própria placa**, sem recompilar nem regravar o firmware.
+*Artificial Intelligence Assisted Forth*: um sistema Forth que roda dentro de microcontroladores (ESP32, ESP32-C3, ESP-Mosaico e Arduino Nano RP2040 Connect), com editor no computador, para você e a sua IA programarem a placa juntos. Escreva, teste, corrija e [compile em código de máquina](docs/pt-BR/desempenho.md) **na própria placa**, sem recompilar nem regravar o firmware.
 
 [English](README.md) · Português
 
 <!-- GIF real: editor + placa, uma palavra testada, corrigida e guardada; troca de uma fase do NOVA para a próxima. [A PREENCHER] -->
 
 **Você não precisa conhecer Forth. Com o arquivo para IA, a sua IA conhece.**
+
+## No ESP-Mosaico, da Espressif
+
+O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA da própria placa escreve, testa, corrige e salva programas em Forth, que viram aplicativos com ícone na tela.
+
+| 8 rainhas, 92 soluções, no Mosaico | Tempo |
+|---|---:|
+| **AIA-FORTH nativo** | **18,4 ms** |
+| AIA-FORTH interpretado | 181,7 ms |
+| Lua | 306,5 ms |
+
+Só o cálculo, mesmo método, mediana; firmware v19, 23/12/2026. [Os dois programas, a memória e os limites](docs/pt-BR/mosaico.md).
 
 ## O que você consegue fazer
 
@@ -17,7 +29,7 @@
 - **Programa grande em placa pequena:** partes do programa entram na memória, rodam e saem, devolvendo cada byte. [Veja o jogo NOVA](docs/pt-BR/exemplos.md#nova-um-jogo-inteiro-dentro-do-esp32).
 - **A IA conversa com a placa:** em texto, com palavras Forth comuns, ou em pacotes compactos e conferidos pelo protocolo aberto [AIA-BYTE](docs/pt-BR/aia-byte.md). Também por MCP, pelo Wi-Fi.
 - **Sem cabo:** pelo Wi-Fi, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
-- **Casa conectada:** Wi-Fi, Bluetooth, MQTT e Home Assistant. [Veja o ILLUMINARE](docs/pt-BR/exemplos.md#illuminare-um-painel-de-2011-comandado-pelo-home-assistant).
+- **Casa conectada:** Wi-Fi, Bluetooth, MQTT e Home Assistant. [Veja o ILLUMINARE](docs/pt-BR/illuminare.md).
 
 ## Dois jeitos de programar
 
@@ -45,9 +57,10 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 
 ## Mais detalhes
 
-- **Desempenho:** mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
+- **Aprender:** do zero até um módulo guardado na placa. [Programar em Forth](docs/pt-BR/programar.md).
+- **Desempenho:** no ESP32, mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
 - **Placas:** ESP32, ESP32-C3, Arduino Nano RP2040 Connect e ESP-Mosaico suportadas. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
-- **Exemplos:** o jogo NOVA e o ILLUMINARE. [Como funcionam](docs/pt-BR/exemplos.md).
+- **Exemplos:** o jogo NOVA, o [ILLUMINARE](docs/pt-BR/illuminare.md) e o Catch. [Como funcionam](docs/pt-BR/exemplos.md).
 - **Glossário:** todas as palavras, com exemplo e resultado. [Glossário](docs/pt-BR/glossario.md).
 - **Módulos:** escrever, testar, guardar, overlay, `RUN`, `CHAIN` e catálogo. [Módulos](docs/pt-BR/modulos.md).
 - **Protocolo das IAs:** [AIA-BYTE](docs/pt-BR/aia-byte.md).

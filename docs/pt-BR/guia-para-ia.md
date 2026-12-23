@@ -124,6 +124,8 @@ Pinos pelo **número do chip** (GPIO). Placa sem o recurso: a palavra existe e d
 | `RMT-SEND` | `( a n -- )` | n células: +µs alto, -µs baixo; espera acabar |
 | `RMT-RX-SETUP` `RMT-LISTEN` `RMT-READ` | `( fim-us pino -- )` `( -- )` `( a cap -- n flag )` | recepção de um quadro |
 | `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
+| `RGB-SETUP` `RGB!` `RGB-SHOW` `RGB-OFF` | `( n pino -- )` `( r g b i -- )` `( -- )` `( -- )` | LEDs coloridos; só no ESP-Mosaico |
+| `TOUCH@` `TOUCH-OFF` | `( pino -- flag )` `( -- )` | teclas de toque; só no ESP-Mosaico |
 | `WIFI-JOIN` `.WIFI` `MQTT-JOIN` `MQTT-PUB` `MQTT-SUB` `MQTT-READ` | ver o glossário | rede |
 
 ## 5. Exemplos em Forth (todos testados na placa)

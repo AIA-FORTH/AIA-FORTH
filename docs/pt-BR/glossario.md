@@ -449,7 +449,7 @@ Detalhes e casos em [Módulos](modulos.md). Exemplos conferidos na Arduino Nano 
 | ■ `HAS?` `( a n -- flag )` | a placa tem o recurso? | `S" RMT" HAS? .` → `-1`; no PC → `0` |
 | ■ `NEEDS` `nome` | no começo de um módulo ou bloco: sem o recurso, para ali com **-311** e nada do módulo fica | `NEEDS ADC` na 2ª linha do módulo |
 
-Recursos de cada placa: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT I2C RMT`; PC `PC`.
+Recursos de cada placa: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP-Mosaico `MOSAICO SCREEN GPIO ADC PWM` e as extensões `PEER RGB RMT TOUCH`; PC `PC`.
 
 ## 18. Tempo e sistema
 
@@ -496,7 +496,7 @@ Ninguém respondeu: **-297**. Sem `I2C-OPEN`: **-296**. Exemplos completos: `mod
 
 ## 21. RMT: pulsos com tempo exato
 
-Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`, que entra de fábrica no firmware do C3, do ESP32 e da Nano. Sem a extensão (ou no PC): as palavras existem e dão **-310**.
+Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`, que entra de fábrica no firmware do C3, do ESP32, da Nano e do ESP-Mosaico (nele, só o envio foi testado). Sem a extensão (ou no PC): as palavras existem e dão **-310**.
 
 | Palavra | O que faz | Efeito ao usar (Nano RP2040 Connect) |
 |---|---|---|
@@ -511,6 +511,19 @@ Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`,
 Envio sem `RMT-TX-SETUP` → **-296**; pino ou valor inválido (célula 0 ou fora de ±32767) → **-295**; n fora de 1 a 512, ou quadro maior que o espaço → **-298**.
 
 O módulo `IR` (envio e aprendizado de controle remoto) é feito em Forth em cima destas palavras: veja [Exemplos](exemplos.md#infravermelho).
+
+### LEDs coloridos e teclas de toque: RGB e TOUCH (ESP-Mosaico)
+
+Nas outras placas, dão **-310**.
+
+| Palavra | O que faz | Efeito ao usar (placa de interação do Mosaico) |
+|---|---|---|
+| ◆ `RGB-SETUP` `( n pino -- )` | prepara n LEDs coloridos (1 a 64), apagados | `6 38 RGB-SETUP` |
+| ◆ `RGB!` `( r g b i -- )` | cor do LED i, de 0 a 255 cada; só aparece no `RGB-SHOW` | `255 0 0 0 RGB!` |
+| ◆ `RGB-SHOW` | manda as cores para os LEDs | o LED 0 acende em vermelho |
+| ◆ `RGB-OFF` | desliga os LEDs | — |
+| ◆ `TOUCH@` `( pino -- flag )` | -1 enquanto o dedo está na tecla; a primeira chamada prepara a tecla e dá 0 | `11 TOUCH@ .` |
+| ◆ `TOUCH-OFF` | solta as teclas | — |
 
 ## 22. Microfone (só na Arduino Nano RP2040 Connect)
 

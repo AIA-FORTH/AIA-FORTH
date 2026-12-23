@@ -32,7 +32,7 @@ O instalador:
 Termina com `Instalado e testado`. Na ESP32 leva poucos minutos; no Mosaico, uns 20 (quase tudo na cópia de 16 MB).
 
 **Na ESP32, a instalação apaga a placa.** No Mosaico, não: o instalador grava só o programa e as telas, e o Wi-Fi,
-a chave da IA, os apps e as conversas ficam. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
+a chave da IA, os aplicativos e as conversas ficam. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
 
 ### Opções do instalador
 
@@ -65,6 +65,8 @@ A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou
   [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa já sabe AIA-FORTH.
 - **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o
   [Glossário](glossario.md).
+
+- **Aprender passo a passo:** [Programar em Forth](programar.md), com exemplos para digitar no PC ou na placa.
 
 ## Ligar o Wi-Fi
 

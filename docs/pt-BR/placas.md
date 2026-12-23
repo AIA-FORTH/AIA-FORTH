@@ -7,23 +7,23 @@
 | **Situação** | suportada | suportada | suportada | suportada | prevista |
 | Arquitetura | Xtensa | RISC-V | ARM Cortex-M0+ | RISC-V | Xtensa |
 | Forth completo: base, módulos, blocos, `INSTALL`, `RELOAD`, `UNINSTALL` | ✔ | ✔ | ✔ | ✔ | |
-<!-- Mosaico: RELOAD, COMPILE-NATIVE e overlay/RUN/CHAIN não conferidos na placa (code-2, 021). -->
-| `COMPILE-NATIVE`: código de máquina gerado na própria placa | ✔ | ✔ | ✔ | | |
-| Overlay, `RUN` e `CHAIN` | ✔ | ✔ | ✔ | | |
+| `COMPILE-NATIVE`: código de máquina gerado na própria placa | ✔ | ✔ | ✔ | ✔ | |
+| Overlay, `RUN` e `CHAIN` | ✔ | ✔ | ✔ | não conferido | |
 | Catálogo de módulos pela rede | ✔ | ✔ | | | |
 | Wi-Fi e MQTT | ✔ | ✔ | ✔ | | |
 | Console Forth pela rede | ✔ | ✔ | | | |
 | GPIO, ADC e PWM | ✔ | ✔ | ✔ | ✔ (nos encaixes) | |
 | I2C | ✔ | ✔ | ✔ | | |
-| Pulsos com tempo exato: infravermelho, ultrassom (extensão `RMT`) | ✔ | ✔ | ✔ | | |
+| Pulsos com tempo exato: infravermelho, ultrassom (extensão `RMT`) | ✔ | ✔ | ✔ | ✔ (envio) | |
+| LEDs coloridos e teclas de toque (`RGB`, `TOUCH`) | | | | ✔ | |
 <!-- RMT: envio testado nas três placas (02/12); recepção de sinal real ainda não testada (code-2, 016). -->
 | Rádio entre placas (`PEERS`) | ✔ | ✔ | | ✔ | |
 | Bluetooth (BLE) | ✔ | ✔ | | | |
 | Sensor de movimento e microfone na placa | | | ✔ | | |
-| Tela de toque, apps com ícone e IA da própria placa que programa em Forth | | | | ✔ | |
+| Tela de toque, aplicativos com ícone e IA da própria placa que programa em Forth | | | | ✔ | |
 | Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | o Mosaico liga e desliga LEDs de uma ESP32 por botões na tela (`PEERS`) | |
 
-O mesmo pacote e o mesmo instalador servem para todas as placas suportadas: o `instalar.bat` reconhece a placa sozinho. Veja [Comece aqui](comece.md).
+O instalador da versão 1.0 atende a ESP32 e o ESP-Mosaico. O do ESP32-C3 e o da Nano RP2040 Connect vêm depois da 1.0. Veja [Comece aqui](comece.md).
 
 ## Um AIA-FORTH para todas as placas
 
@@ -50,7 +50,7 @@ Recursos de cada placa:
 | ESP32 | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | ESP32-C3 SuperMini | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | Arduino Nano RP2040 Connect | `GPIO ADC PWM WIFI MQTT I2C MIC RMT` |
-| ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM PEER` |
+| ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM` e as extensões `PEER RGB RMT TOUCH` |
 
 ---
 
@@ -162,7 +162,7 @@ O jogo **NOVA** roda inteiro no ESP32, em cinco módulos (abertura, asteroides, 
 | Arquitetura | RISC-V, 32 bits, um núcleo |
 | RAM do chip | 400 KB |
 | Flash | 4 MB |
-| Memória do Forth (dicionário) | 32 KB |
+| Memória do Forth (dicionário) | 48 KB (32 KB no firmware anterior a 22/12/2026) |
 | Divisão da flash | programa 1,25 MB · código de máquina 512 KB · arquivos (módulos, blocos) cerca de 2,1 MB |
 | Conexão com o PC | USB do próprio chip (não precisa de driver) |
 | Rádio | Wi-Fi 2,4 GHz e Bluetooth LE |
@@ -184,7 +184,9 @@ O jogo **NOVA** roda inteiro no ESP32, em cinco módulos (abertura, asteroides, 
 | Bluetooth LE: configurar o Wi-Fi pelo celular e uso no programa | sim |
 | Mensagens em português ou inglês, escolhidas na instalação | sim |
 
-Com 32 KB de Forth, o overlay é o caminho natural para programas grandes: cada parte fica guardada na flash e entra na memória só quando roda.
+Medido na placa em 22/12/2026, com 48 KB: 21.980 bytes livres sem módulos (eram 6.488 com 32 KB). Com o módulo `IR` carregado por overlay sobram 19.224, e 60 cargas e descargas seguidas não perderam um byte. O overlay continua sendo o caminho para programas grandes: cada parte fica guardada na flash e entra na memória só quando roda.
+
+Também em 22/12/2026, com MQTT sem TLS: 50 mensagens de ida e volta, todas certas (QoS 0 e 1); senha errada recusada; reconexão sozinha 11,7 s depois da queda do broker e 27 s depois da queda do Wi-Fi. MQTT com TLS: não testado.
 
 ### 3. Configurar o Wi-Fi pelo celular (Bluetooth)
 
@@ -228,14 +230,16 @@ Durante o modo de configuração não há PIN: use-o em casa, sem estranhos por 
 | Característica | Como lidar |
 |---|---|
 | Wi-Fi e Bluetooth não ficam ligados ao mesmo tempo (a RAM do chip não comporta os dois) | a placa escolhe um por vez: `BOOT-WIFI` ou `BOOT-BLE`; o Bluetooth de configuração sai da memória sozinho depois de configurar |
-| Memória do Forth de 32 KB | módulos grandes ficam guardados e entram por overlay, `RUN` ou `CHAIN` |
+| Memória do Forth de 48 KB | módulos grandes ficam guardados e entram por overlay, `RUN` ou `CHAIN` |
 | Antena pequena da SuperMini | o firmware já usa a potência de transmissão que funciona melhor nessa placa |
 | Console pela rede: um usuário por vez, sem criptografia | usar só na rede local |
 | Atualização do firmware só pela USB | `instalar.bat` |
 
-RAM livre medida na placa: 152 KB sem nada ligado; 95 KB com Wi-Fi; cerca de 74 KB com Wi-Fi e MQTT; 75 KB com Bluetooth.
+RAM do sistema livre, medida na placa em 22/12/2026 com os 48 KB do Forth: cerca de 131.900 bytes com o rádio desligado; 71.300 com Wi-Fi; 53.036 com Wi-Fi e MQTT; 53.872 com Bluetooth.
 
 ### 6. Instalação: o que muda em relação ao ESP32
+
+O C3 ainda não está no instalador da versão 1.0. Quando entrar:
 
 O mesmo pacote e o mesmo `instalar.bat`: ele reconhece a placa sozinho. As diferenças:
 - O C3 usa a USB do próprio chip: não precisa de driver.
@@ -244,7 +248,7 @@ O mesmo pacote e o mesmo `instalar.bat`: ele reconhece a placa sozinho. As difer
 
 ### 7. Aplicação real: ILLUMINARE
 
-O ILLUMINARE é o primeiro aplicativo feito inteiro em AIA-FORTH. Uma placa C3 controla um painel de luzes de 2011 que só obedece a controle remoto infravermelho. O Home Assistant manda o comando pelo MQTT (`POWER`, `3 SCENE`), a placa executa as palavras Forth e envia o sinal infravermelho ao painel. Tem botão na placa e um LED que mostra o estado da rede, e funciona sozinha, ligada numa fonte USB, sem computador. Está em uso desde 08/11/2026.
+O ILLUMINARE é o primeiro aplicativo feito inteiro em AIA-FORTH. Uma placa C3 controla um painel de luzes de 2011 que só obedece a controle remoto infravermelho. O Home Assistant manda o comando pelo MQTT (`POWER`, `3 SCENE`), a placa executa as palavras Forth e envia o sinal infravermelho ao painel. Tem botão na placa e um LED que mostra o estado da rede, e funciona sozinha, ligada numa fonte USB, sem computador. Foi homologado em 08/11/2026 na protoboard e em 22/12/2026 na placa definitiva. Como foi feito: [ILLUMINARE](illuminare.md).
 
 ---
 
@@ -310,6 +314,8 @@ O número usado nas palavras é o GPIO do RP2040, como nas outras placas.
 
 ### 6. Instalação: o que muda
 
+A Nano ainda não está no instalador da versão 1.0. Quando entrar:
+
 O mesmo pacote e o mesmo `instalar.bat`: ele reconhece a placa sozinho.
 - A Nano usa a USB do próprio chip: não precisa de driver.
 - Se a placa não responder: ligue um fio entre os pinos **REC** e **GND**, aperte e solte o **RESET**, tire o fio e rode de novo.
@@ -338,14 +344,19 @@ MIC-START 500 MIC-LEVEL . .  MIC-STOP   \ pico e média do som
 
 O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua, como mais uma capacidade da placa. Nada do firmware original sai. O núcleo é o mesmo das outras placas.
 
+A apresentação completa, com desempenho, aplicativos e a IA da placa: [AIA-FORTH no ESP-Mosaico](mosaico.md).
+
 | Recurso | No Mosaico |
 |---|---|
-| Forth completo: base, módulos, `NEEDS`, `INSTALL`, `UNINSTALL` | sim |
+| Forth completo: base, módulos, `NEEDS`, `INSTALL`, `RELOAD`, `UNINSTALL` | sim |
+| `COMPILE-NATIVE`: código de máquina RISC-V gerado na própria placa | sim, desde a v19 (23/12/2026); 72 KB para o código. `COMPILE-NATIVE BASE`: não testado |
+| Overlay, `RUN` e `CHAIN` | não conferidos nesta placa |
 | GPIO, ADC e PWM | sim, nos pinos dos encaixes laterais |
 | Rádio entre placas (`PEERS` e `PEERS-CALL`, ESP-NOW) | sim |
 | Tela e toque (`SCREEN-*`: desenho em 320 × 240, toque e teclas) | sim |
-| Apps no menu da placa | sim |
+| Aplicativos no menu da placa | sim |
 | IA da própria placa escrevendo, testando e salvando programas em Forth | sim |
+| LEDs coloridos (`RGB`), teclas de toque (`TOUCH`) e infravermelho (`RMT`, envio) | sim, com a placa de interação |
 | I2C, Wi-Fi, MQTT e BLE pelo Forth | não: as palavras existem e dão -310 |
 
 ### 3. Programar
@@ -354,7 +365,7 @@ O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua, como
 - Pelo editor AIA-FORTH no PC.
 - Pela IA da própria placa, que escreve, testa e salva programas em AIA-FORTH.
 
-**Apps:** o app AIA-FORTH no menu lista os `.fs` e roda cada um com um toque. O botão **+ ICONE** põe um programa como app próprio no menu (tocar de novo tira). Cada app tem os próprios ícones, que o dono troca pela página da placa.
+**Aplicativos:** o aplicativo AIA-FORTH no menu lista os `.fs` e roda cada um com um toque. O botão **+ ÍCONE** põe um programa como aplicativo próprio no menu (tocar de novo tira). Cada aplicativo tem os próprios ícones, que o dono troca pela página da placa.
 
 ### 4. Pinos dos encaixes laterais
 
@@ -381,20 +392,20 @@ Qualquer outro pino dá **-295**. Ficam de fora os que o Mosaico usa:
 
 | Característica | Como lidar |
 |---|---|
-| Placa encaixada: antes de mexer num pino, o AIA-FORTH pede o encaixe ao gerente de módulos do firmware (o mesmo que a câmera e o app de interação usam) | se outro programa estiver com o encaixe, a palavra dá **-296** e não mexe em nada; a câmera fica com o encaixe da esquerda desde a partida |
+| Placa encaixada: antes de mexer num pino, o AIA-FORTH pede o encaixe ao gerente de módulos do firmware (o mesmo que a câmera e o aplicativo de interação usam) | se outro programa estiver com o encaixe, a palavra dá **-296** e não mexe em nada; a câmera fica com o encaixe da esquerda desde a partida |
 | Depois de 10 s sem comando, o AIA-FORTH devolve o encaixe | os pinos ficam como estavam (um LED aceso continua aceso) |
 | Encaixe vazio, com fios jumper | o pino é usado direto |
 | PWM | até 2 pinos ao mesmo tempo (o firmware usa os outros temporizadores) |
 | ADC | uma faixa só, até cerca de 1 V |
-| Placa de interação: os 6 LEDs coloridos (WS2812, pino 38) e o LED infravermelho (pino 47) | não são comandados pelo Forth |
+| Placa de interação: as teclas são de toque | use `TOUCH@`; `GPIO@` não as enxerga |
 
 ### 6. Exemplo: placa de interação no encaixe da direita
 
 ```forth
 46 ADC@ .   46 ADC-MV@ .        \ luz: leitura e milivolts
 5 GPIO@ .                       \ presença: -1 = movimento
-11 GPIO-PULLUP  10 GPIO-PULLUP  \ teclas
-11 GPIO@ .  10 GPIO@ .          \ 0 = apertada
+11 TOUCH@ .  10 TOUCH@ .        \ teclas: -1 = dedo na tecla
+6 38 RGB-SETUP  255 0 0 0 RGB!  RGB-SHOW   \ primeiro LED em vermelho
 ```
 
 ### 7. Exemplo: o Mosaico comanda uma ESP32 pelo rádio
