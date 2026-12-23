@@ -124,6 +124,8 @@ Pins by the **chip number** (GPIO). Board without the resource: the word exists 
 | `RMT-SEND` | `( a n -- )` | n cells: +µs high, -µs low; waits until finished |
 | `RMT-RX-SETUP` `RMT-LISTEN` `RMT-READ` | `( end-us pin -- )` `( -- )` `( a cap -- n flag )` | receiving a frame |
 | `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
+| `RGB-SETUP` `RGB!` `RGB-SHOW` `RGB-OFF` | `( n pin -- )` `( r g b i -- )` `( -- )` `( -- )` | colored LEDs; only on the ESP-Mosaico |
+| `TOUCH@` `TOUCH-OFF` | `( pin -- flag )` `( -- )` | touch keys; only on the ESP-Mosaico |
 | `WIFI-JOIN` `.WIFI` `MQTT-JOIN` `MQTT-PUB` `MQTT-SUB` `MQTT-READ` | see the glossary | network |
 
 ## 5. Forth examples (all tested on the board)

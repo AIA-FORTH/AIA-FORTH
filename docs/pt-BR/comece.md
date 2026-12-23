@@ -65,7 +65,6 @@ A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou
   [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa já sabe AIA-FORTH.
 - **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o
   [Glossário](glossario.md).
-
 - **Aprender passo a passo:** [Programar em Forth](programar.md), com exemplos para digitar no PC ou na placa.
 
 ## Ligar o Wi-Fi

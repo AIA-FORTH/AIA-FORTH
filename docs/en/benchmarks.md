@@ -7,6 +7,7 @@ Faster than MicroPython in every test, including viper mode, without having to d
 ## Conditions
 
 - Board: ESP32 (ESP32-D0WD-V3, 240 MHz).
+- Measured on the board on November 12, 2026, with the firmware of that date; MicroPython 1.29.0.
 - Each routine measured 5 times; the median counts.
 - The same algorithms in all three languages.
 
@@ -23,9 +24,25 @@ Faster than MicroPython in every test, including viper mode, without having to d
 
 Times in milliseconds; lower is better.
 
+## ESP-Mosaico: AIA-FORTH and Lua
+
+8 queens, all 92 solutions, same method in both languages, calculation only. Measured on the Mosaico on December 23, 2026, with firmware v19.
+
+| | Measurements | Median (ms) |
+|---|---:|---:|
+| **AIA-FORTH native** | 12 | **18.4** |
+| AIA-FORTH interpreted | 9 | 181.7 |
+| Lua | 12 | 306.5 |
+
+In this calculation, native code is 16.7 times faster than Lua. Both programs, what the test does not measure and the memory of each one: [Mosaico](mosaico.md#performance-the-same-calculation-in-aia-forth-and-in-lua).
+
+## ESP32-C3
+
+No table yet: the measurements with the new code generator, of December 23, 2026, have not been made on this board.
+
 ## Arduino Nano RP2040 Connect
 
-Measured on the board (133 MHz) on 12/01/2026.
+Measured on the board (133 MHz) on December 1, 2026.
 
 | Routine (ms) | Interpreted | Native |
 |---|---:|---:|
@@ -34,4 +51,4 @@ Measured on the board (133 MHz) on 12/01/2026.
 
 ## Repeat the test
 
-The measurement programs (AIA-FORTH, C++ and MicroPython) and the results are in the package, in the `medicao\` folder. See [Getting started](getting-started.md).
+The ESP32 programs (AIA-FORTH, C++ and MicroPython) and the results are in the package, in the `medicao\` folder. See [Getting started](getting-started.md). The Mosaico ones are on [its page](mosaico.md#performance-the-same-calculation-in-aia-forth-and-in-lua).

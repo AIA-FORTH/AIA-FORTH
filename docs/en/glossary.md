@@ -449,7 +449,7 @@ Details and cases in [Modules](modules.md). Examples checked on the Arduino Nano
 | ■ `HAS?` `( a n -- flag )` | does the board have the resource? | `S" RMT" HAS? .` → `-1`; on the PC → `0` |
 | ■ `NEEDS` `name` | at the start of a module or block: without the resource, it stops there with **-311** and nothing of the module stays | `NEEDS ADC` on the module's 2nd line |
 
-Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT I2C RMT`; PC `PC`.
+Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP-Mosaico `MOSAICO SCREEN GPIO ADC PWM` and the extensions `PEER RGB RMT TOUCH`; PC `PC`.
 
 ## 18. Time and system
 
@@ -496,7 +496,7 @@ Nobody answered: **-297**. Without `I2C-OPEN`: **-296**. Complete examples: `mod
 
 ## 21. RMT: pulses with exact timing
 
-The basis of infrared (the `IR` module) and ultrasound. It comes from the `RMT` extension, which is built into the firmware of the C3, the ESP32 and the Nano. Without the extension (or on the PC): the words exist and give **-310**.
+The basis of infrared (the `IR` module) and ultrasound. It comes from the `RMT` extension, which is built into the firmware of the C3, the ESP32, the Nano and the ESP-Mosaico (there, only sending was tested). Without the extension (or on the PC): the words exist and give **-310**.
 
 | Word | What it does | Effect when used (Nano RP2040 Connect) |
 |---|---|---|
@@ -511,6 +511,19 @@ The basis of infrared (the `IR` module) and ultrasound. It comes from the `RMT` 
 Sending without `RMT-TX-SETUP` → **-296**; invalid pin or value (cell 0 or outside ±32767) → **-295**; n outside 1 to 512, or a frame larger than the space → **-298**.
 
 The `IR` module (sending and learning remote control) is made in Forth on top of these words: see [Examples](examples.md#infrared).
+
+### Colored LEDs and touch keys: RGB and TOUCH (ESP-Mosaico)
+
+On the other boards, they give **-310**.
+
+| Word | What it does | Effect when used (Mosaico interaction board) |
+|---|---|---|
+| ◆ `RGB-SETUP` `( n pin -- )` | prepares n colored LEDs (1 to 64), all off | `6 38 RGB-SETUP` |
+| ◆ `RGB!` `( r g b i -- )` | color of LED i, 0 to 255 each; only appears at `RGB-SHOW` | `255 0 0 0 RGB!` |
+| ◆ `RGB-SHOW` | sends the colors to the LEDs | LED 0 lights up in red |
+| ◆ `RGB-OFF` | turns the LEDs off | — |
+| ◆ `TOUCH@` `( pin -- flag )` | -1 while the finger is on the key; the first call prepares the key and gives 0 | `11 TOUCH@ .` |
+| ◆ `TOUCH-OFF` | releases the keys | — |
 
 ## 22. Microphone (only on the Arduino Nano RP2040 Connect)
 

@@ -31,7 +31,22 @@ The `RMT` extension generates and reads pulses with exact timing, with an option
 | `RMT-READ ( a cap -- n flag )` | flag -1: a frame of n cells arrived |
 | `RMT-RX-OFF` | turns reception off |
 
+On the ESP-Mosaico, sending was tested with the interaction board's infrared LED; reception was not.
+
 On top of it, the `IR` module, in Forth, speaks the remote control protocols. See [Examples](examples.md#infrared).
+
+## The `RGB` and `TOUCH` extensions (ESP-Mosaico)
+
+| Word | What it does |
+|---|---|
+| `RGB-SETUP ( n pin -- )` | prepares a strip of n colored LEDs (1 to 64), all off |
+| `RGB! ( r g b i -- )` | chooses the color of LED i, 0 to 255 each |
+| `RGB-SHOW` | sends the colors to the LEDs |
+| `RGB-OFF` | turns them off |
+| `TOUCH@ ( pin -- flag )` | -1 while the finger is on the key; the first call prepares the key and gives 0 |
+| `TOUCH-OFF` | releases the keys |
+
+Complete example: [interaction board](mosaico.md#interaction-board).
 
 ## How to write an extension
 

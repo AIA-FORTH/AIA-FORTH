@@ -19,6 +19,13 @@ The control panel for the living room lights dates from 2011: it has no network 
 - An ESP32-C3 board with AIA-FORTH sits in front of it, playing the role of the remote control.
 - Home Assistant sends the command over Wi-Fi (MQTT), for example "on" or "scene 3", and the board sends the infrared signal to the panel.
 - The program is all in Forth, and the board works on its own, without a computer.
+- Approved on the final board on December 22, 2026.
+
+The circuit, the program and the Home Assistant configuration: [ILLUMINARE](illuminare.md).
+
+## Catch: a game made by the Mosaico's AI
+
+The board's own AI received the request as text, wrote the game in Forth, tested it, fixed it and saved it as an app with an icon, in 70 seconds. The request and the program, unchanged: [Mosaico](mosaico.md#the-boards-ai-programs-in-forth).
 
 ## A program that adapts to the board
 

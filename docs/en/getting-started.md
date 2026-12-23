@@ -66,6 +66,7 @@ The answer is `5  ok`. On the Mosaico, also on the USB console: `forth 2 3 + .`,
   [How to do it](ai-guide.md#how-to-put-your-ai-to-work-programming). On the Mosaico, the board's own AI already knows AIA-FORTH.
 - **On your own:** build the [first module](modules.md#the-first-module-blinking-the-led), a blinking LED, and then
   follow the [Glossary](glossary.md).
+- **Learn step by step:** [Programming in Forth](programming.md), with examples to type on the PC or on the board.
 
 ## Turning on Wi-Fi
 
