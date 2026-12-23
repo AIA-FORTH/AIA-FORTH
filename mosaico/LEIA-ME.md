@@ -85,6 +85,7 @@ sempre funciona: o Mosaico não tem trava que impeça a volta.
 - **No console USB:** `forth 2 3 + .` responde `5  ok`.
 - **A IA do Mosaico programa em Forth:** na página da placa no navegador (o endereço aparece em
   *Settings > AI Model*), abra o **Web Chat**, toque em **New conversation** e peça o programa. Pedidos prontos para copiar: pasta `ia\`.
+- **Código de máquina:** `COMPILE-NATIVE NOME` compila uma palavra ou um módulo para o processador do Mosaico.
 - **AIA-FORTH e Lua, o mesmo cálculo:** `comparar.bat` mede os dois no próprio Mosaico, em cerca de 1 minuto.
 
 ## Ligar o Mosaico na sua rede Wi-Fi

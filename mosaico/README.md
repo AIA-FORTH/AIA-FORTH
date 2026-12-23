@@ -88,6 +88,7 @@ works: the Mosaico has no lock that prevents going back.
 - **On the USB console:** `forth 2 3 + .` answers `5  ok`.
 - **The Mosaico's AI programs in Forth:** on the board's page in the browser (the address shows in
   *Settings > AI Model*), open **Web Chat**, tap **New conversation** and ask for the program. Requests ready to copy: the folder `ia\`.
+- **Machine code:** `COMPILE-NATIVE NAME` compiles a word or a module for the Mosaico's processor.
 - **AIA-FORTH and Lua, the same work:** `comparar.bat` times both on the Mosaico itself, in about 1 minute.
 
 ## Connect the Mosaico to your Wi-Fi network
