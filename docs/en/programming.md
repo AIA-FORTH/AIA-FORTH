@@ -152,8 +152,8 @@ Complete examples and measurements: [Modules](modules.md#overlay-memory-only-whi
 | `IR` | sending and learning remote control signals (NEC and RC5) |
 | `PEERS`, `PEERS-CALL` | boards that run each other's words over radio |
 | `NOVA` | spaceship game in five parts |
-| `BREAKOUT`, `CORRIDA`, `FOGUETE`, `BOLA` | games and drawings on the virtual screen |
-| `FASE1`, `FASE2`, `PRIMOS` | demonstrations of `CHAIN`, `RUN` and measuring |
+| `BREAKOUT`, `RACE`, `ROCKET`, `BALL` | games and drawings on the virtual screen |
+| `STAGE1`, `STAGE2`, `PRIMES` | demonstrations of `CHAIN`, `RUN` and measuring |
 
 ## Next steps
 

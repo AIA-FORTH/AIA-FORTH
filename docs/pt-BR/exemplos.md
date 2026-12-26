@@ -4,7 +4,7 @@
 
 Cada exemplo daqui pode ser pedido a uma IA: entregue a ela o arquivo para IA da sua placa ([Guia para IA](guia-para-ia.md#como-pôr-a-sua-ia-para-programar)) e descreva o que quer.
 
-**O fonte destes programas:** [pasta dos fontes](../../source/README.pt-BR.md).
+**O fonte destes programas:** [pasta dos fontes](../../source/pt-BR/README.md).
 
 ## NOVA: um jogo inteiro dentro do ESP32
 

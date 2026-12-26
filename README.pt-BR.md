@@ -30,7 +30,7 @@ Em outra comparação, com os dois programas das rainhas escritos por nós com o
 > memória NAND (aplicativos, programas, conversas e fotos). O instalador copia os dois. Passo a passo:
 > [backup, instalação e restauração](docs/pt-BR/mosaico-roteiros.md). O backup contém as senhas de Wi-Fi: guarde em lugar seguro.
 
-**Leia os programas:** [Pong, os módulos, os exemplos e as medições](source/README.pt-BR.md), todos em código-fonte.
+**Leia os programas:** [Pong, os módulos, os exemplos e as medições](source/pt-BR/README.md), todos em código-fonte.
 
 ## O que você consegue fazer
 
@@ -83,7 +83,7 @@ O AIA-FORTH é distribuído em componentes:
 | Componente | Forma de distribuição | Licença |
 |---|---|---|
 | Firmware (núcleo do sistema) | binário pré-compilado para cada placa | [grátis para uso pessoal, estudo e pesquisa; uso comercial com autorização](LICENSE.md) |
-| Base em Forth, módulos, exemplos e programas de medição | [código-fonte neste repositório](source/README.pt-BR.md) | [MIT](LICENSE-MIT.txt) |
+| Base em Forth, módulos, exemplos e programas de medição | [código-fonte neste repositório](source/pt-BR/README.md) | [MIT](LICENSE-MIT.txt) |
 | Documentação | neste repositório | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) |
 | Especificação do protocolo AIA-BYTE | neste repositório | aberta: qualquer cliente, IA ou ferramenta pode implementá-la |
 

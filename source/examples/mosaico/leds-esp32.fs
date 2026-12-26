@@ -1,9 +1,9 @@
-\ LEDS na ESP32: tres LEDs que o Mosaico liga e desliga pelo radio (13.BE), 10/12/2026.
-\ Montagem (USB para baixo, lado esquerdo): GPIO 25 vermelho, 26 amarelo, 27 verde; cada pino -> resistor
-\ de 220 ohms -> perna longa do LED; a perna curta no GND.
-\ Antes, uma vez: a senha do grupo (a mesma do Mosaico) e o modulo PEERS instalado (INSTALL PEERS).
-\ Instalar: mandar este arquivo e depois INSTALL LEDS. A cada partida o modulo acende o radio sozinho.
-\ O canal 1 e o canal do roteador hoje (o Mosaico usa o do roteador e mostra no log ao ligar o radio).
+\ LEDS on the ESP32: three LEDs that the Mosaico turns on and off by radio (13.BE), 10 Dec 2026.
+\ Wiring (USB facing down, left side): GPIO 25 red, 26 yellow, 27 green; each pin -> 220 ohm
+\ resistor -> long leg of the LED; short leg to GND.
+\ Before, once: the group password (the same as the Mosaico) and the PEERS module installed (INSTALL PEERS).
+\ To install: send this file and then INSTALL LEDS. At every start the module turns the radio on by itself.
+\ Channel 1 is the channel of our router today (the Mosaico uses the router's and shows it in the log when it turns the radio on).
 MODULE LEDS
 NEEDS PEER
 : RED-ON      1 25 GPIO! ;

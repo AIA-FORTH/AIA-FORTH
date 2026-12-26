@@ -5,7 +5,7 @@
 O ESP-Mosaico tem uma IA própria, da Espressif. Com o AIA-FORTH instalado, ela escreve, testa na própria placa, corrige e salva programas em
 Forth. Esta página mostra como pedir para o programa sair **certo** e **rápido**. Tudo aqui foi feito numa placa de verdade.
 
-**Os programas, em código-fonte:** [pasta dos fontes](../../source/README.pt-BR.md).
+**Os programas, em código-fonte:** [pasta dos fontes](../../source/pt-BR/README.md).
 
 ## As instruções que ela segue
 

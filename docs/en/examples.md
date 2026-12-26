@@ -34,14 +34,14 @@ The board's own AI received the request as text, wrote the game in Forth, tested
 The same module runs on any board. With `NEEDS`, it only loads where the resource exists; with `HAS?`, it decides by itself.
 
 ```forth
-MODULE SOM
+MODULE SOUND
 NEEDS MIC                  \ no microphone: stops here (-311)
-: OUVIR  ( -- )  MIC-START 500 MIC-LEVEL . . CR MIC-STOP ;
+: LISTEN  ( -- )  MIC-START 500 MIC-LEVEL . . CR MIC-STOP ;
 END-MODULE
 ```
 
 ```forth
-: SENTIR  ( -- )
+: SENSE  ( -- )
   S" MIC" HAS? IF  MIC-START 500 MIC-LEVEL . . MIC-STOP
   ELSE  ." this board has no microphone" CR  THEN ;
 ```
@@ -71,11 +71,11 @@ The catalog's `IR` module sends and learns remote control signals (NEC and RC5 p
 
 | Word | What it does |
 |---|---|
-| `IR-TX ( hz duty% pino -- )` | prepares sending (38000 33 for NEC, 36000 33 for RC5) |
-| `IR-NEC-SEND ( endereço comando -- )` | builds and sends a NEC frame |
-| `IR-RC5-FRAME ( endereço comando -- )` | builds an RC5 frame |
-| `IR-LEARN ( fim-us pino ms -- n )` | waits for a remote control signal for up to ms |
-| `IR-NEC-DECODE ( -- endereço comando -1 \| 0 )` | reads the learned frame as NEC |
+| `IR-TX ( hz duty% pin -- )` | prepares sending (38000 33 for NEC, 36000 33 for RC5) |
+| `IR-NEC-SEND ( address command -- )` | builds and sends a NEC frame |
+| `IR-RC5-FRAME ( address command -- )` | builds an RC5 frame |
+| `IR-LEARN ( end-us pin ms -- n )` | waits for a remote control signal for up to ms |
+| `IR-NEC-DECODE ( -- address command -1 \| 0 )` | reads the learned frame as NEC |
 | `IR-SHOW` | shows the frame |
 
 The pins come from the project's block 0, never from the module.

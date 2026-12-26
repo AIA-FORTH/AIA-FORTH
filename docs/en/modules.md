@@ -128,26 +128,26 @@ A module with the word `MAIN` is an **application**.
 - Both work at the prompt and inside definitions, also in native code.
 
 ```forth
-MODULE FASE1
-: MAIN  ( score -- score )  10 +  ." stage 1 cleared "  CHAIN FASE2 ;
+MODULE STAGE1
+: MAIN  ( score -- score )  10 +  ." stage 1 cleared "  CHAIN STAGE2 ;
 END-MODULE
 
-MODULE FASE2
-: MAIN  20 +  ." stage 2 "  RUN BONUS  ." back "  CHAIN FIM ;
+MODULE STAGE2
+: MAIN  20 +  ." stage 2 "  RUN BONUS  ." back "  CHAIN FINALE ;
 END-MODULE
 
-MODULE FIM
+MODULE FINALE
 : MAIN  ." the end, score " . ;
 END-MODULE
 
-0 RUN FASE1        \ stage 1, stage 2 (which calls BONUS and returns), the end
+0 RUN STAGE1        \ stage 1, stage 2 (which calls BONUS and returns), the end
 ```
 
 Each module is stored as usual: `COMPILE-NATIVE name` and then `UNINSTALL name`.
 
 Measured on the ESP32:
 
-| | FASE1 | FASE2 |
+| | STAGE1 | STAGE2 |
 |---|---:|---:|
 | Text | 272 bytes | 317 bytes |
 | Native code | 1,691 bytes | 2,223 bytes |
@@ -233,14 +233,14 @@ On the board that answers (`sensor`):
 ```forth
 S" group-1-password" PEER-KEY
 S" sensor" PEER-NAME
-VARIABLE LEITURA 0 LEITURA ! : MEDE 1 LEITURA +! LEITURA @ 100 * ;
+VARIABLE READING 0 READING ! : MEASURE 1 READING +! READING @ 100 * ;
 0 PEERS-ON
 ```
 
 On the board that calls, with `PEERS` and `PEERS-CALL` loaded, the same password and `0 PEERS-ON`:
 
 ```forth
-REMOTE sensor MEDE .
+REMOTE sensor MEASURE .
 100  ok
 ```
 

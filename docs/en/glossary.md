@@ -167,7 +167,7 @@ The full list of codes, with what to do about each, is in [Error codes](errors.m
 | ■ `;` | ends the word | (in the example above) |
 | ■ `IMMEDIATE` | the last word created also runs during compilation | `: SAUDA ." hi " ; IMMEDIATE : T5 SAUDA ." later " ; T5` → `hi later` (the `hi` comes out when compiling). If it leaves a value on the stack, use `LITERAL` to store it in the word: `: PROVA7 7 ; IMMEDIATE : PROVA10 PROVA7 LITERAL ; PROVA10 .` → `7`. Without the `LITERAL` (`: PROVA8 PROVA7 ;`) → `; ? incomplete structure (-22)` |
 | ■ `CREATE` `( "name" -- )` | creates a word that returns the address of its data | `CREATE V 3 , 4 , V @ . V CELL+ @ .` → `3 4` |
-| ■ `DOES>` | says what the words created by this definition do | `: DOBRO CREATE , DOES> @ 2 * ; 9 DOBRO NOVE NOVE .` → `18` |
+| ■ `DOES>` | says what the words created by this definition do | `: DOUBLE CREATE , DOES> @ 2 * ; 9 DOUBLE NINE NINE .` → `18` |
 | ■ `'` `( "name" -- xt )` | gets the execution address of a word | `3 ' DUP EXECUTE .S` → `<2> 3 3` |
 | ■ `FIND` `( c-addr -- c-addr 0 \| xt ±1 )` | looks up a name (with the length in the first byte) | `CREATE N 3 C, 68 C, 85 C, 80 C, N FIND NIP .` → `-1` (found `DUP`) |
 | ■ `[` `]` | leaves and returns to compilation mode, to do a calculation during the definition | `: T6 [ 2 3 + ] LITERAL . ; T6` → `5` |
@@ -244,9 +244,9 @@ The full list of codes, with what to do about each, is in [Error codes](errors.m
 | □ `ABORT"` `( flag "text" -- )` | if the flag is true, shows the text and aborts | `: T4 0= ABORT" got zero" ." passed" ; 0 T4` → `got zero` and `T4 ? aborted (-1)` |
 | □ `ACCEPT` `( a n -- read )` | reads up to n characters from the keyboard, up to Enter | — |
 | □ `[']` | the `'` inside a definition | `: T3 ['] DUP EXECUTE ; 4 T3 .S` → `<2> 4 4` |
-| □ `SEE` | shows how the word was defined | `: QUADRADO DUP * ; SEE QUADRADO` → `: QUADRADO DUP * ;`; `SEE DUP` → `core primitive (layer 1)` |
+| □ `SEE` | shows how the word was defined | `: SQUARE DUP * ; SEE SQUARE` → `: SQUARE DUP * ;`; `SEE DUP` → `core primitive (layer 1)` |
 | □ `MARKER` | creates a marker; executing the name removes the marker and everything that came after | `MARKER LIMPA : X1 1 ; LIMPA X1` → `X1 ? unknown word (-13)` |
-| □ `FORGET` | removes the word and all those created after it (ANS standard) | `FORGET QUADRADO`; `FORGET DUP` → `core or base word: cannot be removed (-15)` |
+| □ `FORGET` | removes the word and all those created after it (ANS standard) | `FORGET SQUARE`; `FORGET DUP` → `core or base word: cannot be removed (-15)` |
 
 `SEE` shows `IF`, `DO` and the others with the source names (section 10).
 
@@ -294,9 +294,9 @@ File names are relative to the folder where the program is running. On the PC th
 
 | Word | What it does | Effect when used |
 |---|---|---|
-| □ `INCLUDE` `( "file" -- )` | loads and interprets a whole file, line by line; valid until reset | `INCLUDE dados/m3-inc.fs` → `m3-inc loaded`; then `5 DOBRO .` → `10` |
-| ■ `INCLUDED` `( a n -- )` | the same, with the name on the stack | `S" dados/m3-inc.fs" INCLUDED` |
-| (error in a file) | shows the file and the line, and stops the file (and those that included it); what came before the error stays | `INCLUDE dados/m3-erro.fs` → `dados/m3-erro.fs line 3: NAO-EXISTE ? unknown word (-13)` |
+| □ `INCLUDE` `( "file" -- )` | loads and interprets a whole file, line by line; valid until reset | `INCLUDE data/m3-inc.fs` → `m3-inc loaded`; then `5 DOUBLE .` → `10` |
+| ■ `INCLUDED` `( a n -- )` | the same, with the name on the stack | `S" data/m3-inc.fs" INCLUDED` |
+| (error in a file) | shows the file and the line, and stops the file (and those that included it); what came before the error stays | `INCLUDE data/m3-error.fs` → `data/m3-error.fs line 3: NO-SUCH-WORD ? unknown word (-13)` |
 | ■ `R/O` <b style="color:#ff9f1c">W/O</b> <b style="color:#ff9f1c">R/W</b> <b style="color:#ff9f1c">BIN</b> | open mode: read only, write only, both; `BIN` = binary | — |
 | ■ `CREATE-FILE` `( a n mode -- id ior )` | creates the file (erases the contents, if it exists) | `S" m3-tmp.txt" R/W CREATE-FILE . VALUE ARQ` → `0` |
 | ■ `OPEN-FILE` `( a n mode -- id ior )` | opens a file that already exists | `S" nao-tem.txt" R/O OPEN-FILE . .` → `-38 0` |
@@ -310,13 +310,13 @@ File names are relative to the folder where the program is running. On the PC th
 | ■ `RENAME-FILE` `( a1 n1 a2 n2 -- ior )` | changes the name | `S" m3-tmp.txt" S" m3-tmp2.txt" RENAME-FILE .` → `0` |
 | ■ `DELETE-FILE` `( a n -- ior )` | deletes the file | `S" m3-tmp2.txt" DELETE-FILE .` → `0`; again → `-38` |
 | ■ `UNUSED` `( -- n )` | free bytes in the dictionary | `UNUSED 0> .` → `-1` |
-| ■ `MODULE` `name` ... <b style="color:#ff9f1c">END-MODULE</b> | the words between the two become part of module `name` | file with `MODULE m3mod` / `: VERSAO 1 ;` / `: USA VERSAO 10 * ;` / `END-MODULE`; `INCLUDE` it; `VERSAO . USA .` → `1 10` |
-| ■ `RELOAD` `name` | loads the file `name.fs` again and swaps the module, without losing the others | with `: VERSAO 2 ;` in the file: `RELOAD dados/m3mod VERSAO . USA .` → `2 20` |
-| (RELOAD with an error) | the new words leave and **the previous version stays in force** | `dados/m3mod.fs line 3: ERRO-AQUI ? unknown word (-13)`; `VERSAO .` → `2` |
+| ■ `MODULE` `name` ... <b style="color:#ff9f1c">END-MODULE</b> | the words between the two become part of module `name` | file with `MODULE m3mod` / `: VERSION 1 ;` / `: USES-IT VERSION 10 * ;` / `END-MODULE`; `INCLUDE` it; `VERSION . USES-IT .` → `1 10` |
+| ■ `RELOAD` `name` | loads the file `name.fs` again and swaps the module, without losing the others | with `: VERSION 2 ;` in the file: `RELOAD data/m3mod VERSION . USES-IT .` → `2 20` |
+| (RELOAD with an error) | the new words leave and **the previous version stays in force** | `data/m3mod.fs line 3: ERROR-HERE ? unknown word (-13)`; `VERSION .` → `2` |
 | ■ `MODULES` | lists the loaded, installed and stored modules (sections 13 and 16) | `MODULES` → `m3mod (2 words)` |
 
 **Cautions (the same as the Forth standard's):**
-- A word **from outside the module**, compiled before the `RELOAD`, keeps calling the old version: `: CHAMA VERSAO ;` made with version 1 → after the `RELOAD`, `CHAMA .` → `1`. To pick up the new one, recompile the word (or put it in the module).
+- A word **from outside the module**, compiled before the `RELOAD`, keeps calling the old version: `: CALLS-IT VERSION ;` made with version 1 → after the `RELOAD`, `CALLS-IT .` → `1`. To pick up the new one, recompile the word (or put it in the module).
 - The memory of the replaced words does not come back on each `RELOAD`; `UNUSED` shows how much is left. Restarting the program gives everything back.
 - `S"` outside a definition has **two** temporary places, so two on the same line work: `S" a.txt" S" b.txt" RENAME-FILE`.
 - `MODULE` inside `MODULE` gives an error (-258); `END-MODULE` alone gives an error (-260).
@@ -327,24 +327,24 @@ A block is the **board's .INI**: 1 KB (16 lines of 64 characters) stored in a fi
 
 | Word | What it does | Effect when used |
 |---|---|---|
-| □ `USE` `( "file" -- )` | starts using another block file (writes what was pending first) | `USE dados/m3b.fb` |
+| □ `USE` `( "file" -- )` | starts using another block file (writes what was pending first) | `USE data/m3b.fb` |
 | □ `BLOCK` `( n -- address )` | brings block n into RAM and returns where it is; if the block does not exist yet, the file grows with spaces | `6 BLOCK C@ .` → `32` (space); the file now has `7168` bytes (blocks 0 to 6) |
 | □ `BUFFER` `( n -- address )` | like `BLOCK`, but does not read the file: it comes full of spaces, for writing a new block | — |
 | □ `UPDATE` | marks the RAM block as changed | `... MOVE UPDATE` |
 | □ `FLUSH` | writes the changed block and empties the RAM | `FLUSH` |
 | □ `SAVE-BUFFERS` `EMPTY-BUFFERS` | only writes; only empties (without writing) | `EMPTY-BUFFERS 1 LOAD` reads from the file again |
-| □ `LOAD` `( n -- )` | executes the block as Forth text, line by line (the `\` holds to the end of the 64-column line) | block 1 with `MAQUINA: ROBO-01` and `1810 TO SERVO-0`: `1 LOAD MAQUINA COUNT TYPE SPACE SERVO-0 .` → `ROBO-01 1810` |
+| □ `LOAD` `( n -- )` | executes the block as Forth text, line by line (the `\` holds to the end of the 64-column line) | block 1 with `MACHINE: ROBOT-01` and `1810 TO SERVO-0`: `1 LOAD MACHINE COUNT TYPE SPACE SERVO-0 .` → `ROBOT-01 1810` |
 | □ `THRU` `( first last -- )` | `LOAD` of several consecutive blocks | `3 4 THRU` → `block-3 block-4 block-3 back-to-4` (4 does `3 LOAD`) |
-| □ `LIST` `( n -- )` | shows the block with each line's number | `1 LIST` → `block 1` and the lines ` 1 \ block 1: board parameters`, ` 2 MAQUINA: ROBO-01`... |
+| □ `LIST` `( n -- )` | shows the block with each line's number | `1 LIST` → `block 1` and the lines ` 1 \ block 1: board parameters`, ` 2 MACHINE: ROBOT-01`... |
 | □ `BLK` `SCR` | block that `LOAD` is executing (0 = none); last block of `LIST` | `BLK @ .` → `0` |
 | □ `-TRAILING` `( a n -- a n' )` | removes the spaces at the end of a text | used by `LIST` |
-| (error in a block) | shows the block and the line | `2 LOAD` → `block 2 line 2: NAO-EXISTE ? unknown word (-13)` |
+| (error in a block) | shows the block and the line | `2 LOAD` → `block 2 line 2: NO-SUCH-WORD ? unknown word (-13)` |
 | (block 0 and LOAD) | `LOAD` does not load block 0 (ANS standard); a negative number is also refused | `0 LOAD` → `LOAD ? invalid block number (-35)`; `-5 BLOCK` → `BLOCK ? invalid block number (-35)` |
 
 **Block 0, the system block:**
 - **Read and edit it like the others:** `0 LIST`, `0 BLOCK`, `UPDATE`, `FLUSH`.
-- **Boot executes it by itself, last** (after the base; on the board, also after the installed modules), if the block file exists. It does not create a file. An error is shown and the prompt appears: `block 0 line 2: NAO-EXISTE ? unknown word (-13)`.
-- **It only writes after being tested in RAM.** Before writing block 0 (on `FLUSH`, on `SAVE-BUFFERS` or when another block takes its place), the new text runs, already applying the values. With an error, the write is refused: `block 0 line 3: NAO-EXISTE-0 ? unknown word (-13)` and `? block 0 refused: the old one stays (-263)`. The file keeps the old one, and the RAM keeps the edited text, still marked, to fix it; `EMPTY-BUFFERS` gives up the edit.
+- **Boot executes it by itself, last** (after the base; on the board, also after the installed modules), if the block file exists. It does not create a file. An error is shown and the prompt appears: `block 0 line 2: NO-SUCH-WORD ? unknown word (-13)`.
+- **It only writes after being tested in RAM.** Before writing block 0 (on `FLUSH`, on `SAVE-BUFFERS` or when another block takes its place), the new text runs, already applying the values. With an error, the write is refused: `block 0 line 3: NO-SUCH-WORD-0 ? unknown word (-13)` and `? block 0 refused: the old one stays (-263)`. The file keeps the old one, and the RAM keeps the edited text, still marked, to fix it; `EMPTY-BUFFERS` gives up the edit.
 - **It cannot be erased:** a fully blank block 0 is refused: `0 BLOCK 1024 BLANK UPDATE FLUSH` → `FLUSH ? block 0 blank: the old one stays (-264)`.
 - Block 0 can call others: `3 LOAD` inside it works (the text runs from a copy).
 - **This is where your modules' pins and calibrations live:** the module declares a `VARIABLE` (`LDR-PIN`) and block 0 writes the number (`26 LDR-PIN !`). This way the same module serves any board and any assembly. See [Modules](modules.md#pins-and-calibration-in-block-0).
@@ -353,13 +353,13 @@ A block is the **board's .INI**: 1 KB (16 lines of 64 characters) stored in a fi
 
 ```forth
 \ block 1: board parameters
-MAQUINA: ROBO-01
+MACHINE: ROBOT-01
 1810 TO SERVO-0      \ base servo calibration
 4880 TO SERVO-90
 7950 TO SERVO-180
 ```
 
-`MAQUINA:` and the `SERVO-...` `VALUE`s are words of the user's program (in the test, defined before the `LOAD`). A definition may take more than one line of the block (`: SOMA3 ...` on one line, `+ + ;` on the other). `FORGET` and `MARKER` do not erase the blocks' RAM.
+`MACHINE:` and the `SERVO-...` `VALUE`s are words of the user's program (in the test, defined before the `LOAD`). A definition may take more than one line of the block (`: SUM3 ...` on one line, `+ + ;` on the other). `FORGET` and `MARKER` do not erase the blocks' RAM.
 
 ## 13. INSTALL and UNINSTALL: the module stays in flash
 
@@ -370,16 +370,16 @@ On the PC, the "flash" is the `flash` folder inside the folder where the program
 
 | Word | What it does | Effect when used |
 |---|---|---|
-| ■ `INSTALL` `name` | writes to flash **the text of the module that is in RAM** (the tested version), the codes of its words, and puts the name in the boot list. Safe write: temporary file, verifies by reading back, only then swaps | `MODULE m4mod` / `: M4-DOBRO 2 * ;` / ... / `END-MODULE`, then `INSTALL m4mod`; `MODULES` → `m4mod (2 words) installed` |
+| ■ `INSTALL` `name` | writes to flash **the text of the module that is in RAM** (the tested version), the codes of its words, and puts the name in the boot list. Safe write: temporary file, verifies by reading back, only then swaps | `MODULE m4mod` / `: M4-DOUBLE 2 * ;` / ... / `END-MODULE`, then `INSTALL m4mod`; `MODULES` → `m4mod (2 words) installed` |
 | (INSTALL without the module in RAM) | refuses: load and test first | `INSTALL m4mod` before the `MODULE` → `m4mod ? INSTALL: the module is not in RAM (load and test it first) (-266)` |
 | (INSTALL after RELOAD) | writes the version that is in force; a `RELOAD` with an error changes nothing | version 2 loaded, version 3 with an error: flash gets 2 |
-| ■ `UNINSTALL` `name` | takes the module out of the boot list and the dictionary; **the files stay** in flash | `UNINSTALL m4mod 5 M4-DOBRO .` → `M4-DOBRO ? unknown word (-13)`; `flash/m4mod.fs` is still there |
+| ■ `UNINSTALL` `name` | takes the module out of the boot list and the dictionary; **the files stay** in flash | `UNINSTALL m4mod 5 M4-DOUBLE .` → `M4-DOUBLE ? unknown word (-13)`; `flash/m4mod.fs` is still there |
 | (UNINSTALL of the core or the base) | refuses | `UNINSTALL base` → `base ? UNINSTALL: core and base cannot be removed (-267)`; a module that does not exist → `-268` |
 | ■ `MODULES` | now also shows which are installed | `m4mod (2 words) installed`; installed but failed at boot: `m4erro (installed, not loaded)` |
-| ■ `LIST-MODULE` `name` | shows the **module's source text**, from `MODULE` to `END-MODULE`, as it was sent, with the comments: the RAM one (the version under test) or, if it is not in RAM, the flash one (the installed one). It compiles nothing. Sibling of the blocks' `LIST` | `LIST-MODULE VELO` → VELO's text and ` ok`; a module that does not exist → `NADA ? unknown module (-268)` |
-| ■ `DELETE` `name` | deletes **only** a loose word (typed outside a module); the others stay. If there was a previous one with the same name, it takes effect again. Whoever already called it keeps working (the memory comes back at reset). The AIA-FORTH way; `FORGET` also erases everything that came after | `: X 1 . ;` `: X 2 . ;` `DELETE X` `X` → `1`; `DELETE GIRA` (from VELO) → `GIRA ? DELETE: module word (edit the module or remove it with UNINSTALL) (-290)`; `DELETE DUP` → `-15` |
-| (the boot) | after the base, loads the modules in the list, in order; before each one, gives back its codes; last, block 0 | the module's word works right at power-on: `5 M4-DOBRO .` → `10` |
-| (error at boot) | shows the error and goes on with the next module; the prompt always appears | `flash/m4erro.fs line 2: NAO-EXISTE ? unknown word (-13)` |
+| ■ `LIST-MODULE` `name` | shows the **module's source text**, from `MODULE` to `END-MODULE`, as it was sent, with the comments: the RAM one (the version under test) or, if it is not in RAM, the flash one (the installed one). It compiles nothing. Sibling of the blocks' `LIST` | `LIST-MODULE SPEED` → SPEED's text and ` ok`; a module that does not exist → `NOTHING ? unknown module (-268)` |
+| ■ `DELETE` `name` | deletes **only** a loose word (typed outside a module); the others stay. If there was a previous one with the same name, it takes effect again. Whoever already called it keeps working (the memory comes back at reset). The AIA-FORTH way; `FORGET` also erases everything that came after | `: X 1 . ;` `: X 2 . ;` `DELETE X` `X` → `1`; `DELETE SPIN` (from SPEED) → `SPIN ? DELETE: module word (edit the module or remove it with UNINSTALL) (-290)`; `DELETE DUP` → `-15` |
+| (the boot) | after the base, loads the modules in the list, in order; before each one, gives back its codes; last, block 0 | the module's word works right at power-on: `5 M4-DOUBLE .` → `10` |
+| (error at boot) | shows the error and goes on with the next module; the prompt always appears | `flash/m4erro.fs line 2: NO-SUCH-WORD ? unknown word (-13)` |
 
 **What goes to flash is the text from `MODULE` to `END-MODULE`**, line by line, as it was typed or loaded. Whatever comes after `END-MODULE`, on the same line, is left out. An `INCLUDE` inside the module stays as the `INCLUDE` line: the included file is not copied and must exist at boot. A module inside a block is only stored whole if it fits in one block.
 
@@ -391,11 +391,11 @@ For a large routine of occasional use (for example, a diagnostic of all the sens
 
 | Word | What it does | Effect when used |
 |---|---|---|
-| (store the module in flash, outside boot) | `INSTALL name` writes; `UNINSTALL name` takes it out of boot and the dictionary, **the file stays** | `MODULE MERGULHO` / `: SENSORES 12345 FOTO ! ;` / `END-MODULE` / `INSTALL MERGULHO` / `UNINSTALL MERGULHO` |
-| ■ `OVERLAY` `name` | marks where the dictionary is and loads `flash/name.fs` (with the compact codes from `name.cod`). With an error in the file, nothing of it stays and the memory comes back | on the board: `OVERLAY MERGULHO` → `MODULES` shows `MERGULHO (2 words) in overlay`; the dictionary used 108 bytes |
-| ■ `END-OVERLAY` | takes the dictionary back to the mark of the newest `OVERLAY`: the overlay's words **and those created after it** disappear; the memory comes back in full | on the board: `SENSORES END-OVERLAY` → free memory equal to what it was before (difference `0`); `FOTO @ .` → `12345`; `SENSORES` → `unknown word (-13)` |
-| (the "photo") | the result stays in a variable created **before** the `OVERLAY`, or in a block/file | `VARIABLE FOTO` before; `SENSORES` writes to it |
-| (inside a word) | `OVERLAY` reads the name on the spot; inside a definition, use `EVALUATE` | `: VERIFICA S" OVERLAY m4ov M4-MEDE END-OVERLAY" EVALUATE ;` |
+| (store the module in flash, outside boot) | `INSTALL name` writes; `UNINSTALL name` takes it out of boot and the dictionary, **the file stays** | `MODULE DIVE` / `: SENSORS 12345 PHOTO ! ;` / `END-MODULE` / `INSTALL DIVE` / `UNINSTALL DIVE` |
+| ■ `OVERLAY` `name` | marks where the dictionary is and loads `flash/name.fs` (with the compact codes from `name.cod`). With an error in the file, nothing of it stays and the memory comes back | on the board: `OVERLAY DIVE` → `MODULES` shows `DIVE (2 words) in overlay`; the dictionary used 108 bytes |
+| ■ `END-OVERLAY` | takes the dictionary back to the mark of the newest `OVERLAY`: the overlay's words **and those created after it** disappear; the memory comes back in full | on the board: `SENSORS END-OVERLAY` → free memory equal to what it was before (difference `0`); `PHOTO @ .` → `12345`; `SENSORS` → `unknown word (-13)` |
+| (the "photo") | the result stays in a variable created **before** the `OVERLAY`, or in a block/file | `VARIABLE PHOTO` before; `SENSORS` writes to it |
+| (inside a word) | `OVERLAY` reads the name on the spot; inside a definition, use `EVALUATE` | `: CHECK S" OVERLAY m4ov M4-MEASURE END-OVERLAY" EVALUATE ;` |
 | (one inside another) | up to 4 at the same time; `END-OVERLAY` closes the newest | the 5th → `too many overlays (at most 4, one inside the other) (-280)` |
 | (refusals) | `END-OVERLAY` without an overlay (-281); from inside the overlay itself, because it would erase the code that is running (-282); `OVERLAY` of a module that is already in RAM (-283); swapping or removing, during the overlay, a module loaded before it (-284); in the middle of a definition (-29) | `: M4-SAI END-OVERLAY ;` inside the overlay → `M4-SAI ? END-OVERLAY from inside the overlay itself (-282)` |
 
@@ -408,10 +408,10 @@ After testing, the module becomes machine code **on the board itself**, with no 
 | Word | What it does | Effect when used (on the board) |
 |---|---|---|
 | ■ `COMPILE-NATIVE` `name` | the `:` words of module `name` become machine code; writes the text and the code to flash and puts the module in boot. Shows how many became native and which stayed interpreted, with the reason | `COMPILE-NATIVE NB` → `6 native, 0 interpreted; stored for boot` |
-| (loose word) | a word outside a module stays native only until reset | `GIRA native until reset (for boot: COMPILE-NATIVE of the module)` |
-| (what stays interpreted) | a word with `DOES>`; the rest becomes native: `IF ELSE THEN`, `BEGIN UNTIL`, `DO ?DO LOOP +LOOP LEAVE`, `I J`, `EXIT`, `RECURSE`, `S"`, `."`, numbers, `EXECUTE`, variables, constants, `VALUE`, `CATCH`/`THROW` | `T-CRIA stays interpreted: it has DOES>` |
+| (loose word) | a word outside a module stays native only until reset | `SPIN native until reset (for boot: COMPILE-NATIVE of the module)` |
+| (what stays interpreted) | a word with `DOES>`; the rest becomes native: `IF ELSE THEN`, `BEGIN UNTIL`, `DO ?DO LOOP +LOOP LEAVE`, `I J`, `EXIT`, `RECURSE`, `S"`, `."`, numbers, `EXECUTE`, variables, constants, `VALUE`, `CATCH`/`THROW` | `T-CREATE stays interpreted: it has DOES>` |
 | `COMPILE-NATIVE BASE` | compiles the whole base. The installer already does this; redo it after updating the firmware | shows how many words became native |
-| (`SEE` of a native one) | warns and shows the body | `( native ) : GIRA 1000000 0 DO LOOP ;` |
+| (`SEE` of a native one) | warns and shows the body | `( native ) : SPIN 1000000 0 DO LOOP ;` |
 | ■ `UNINSTALL-NATIVE` `name` | deletes only the stored native code; the module goes back to interpreted | — |
 
 | Case | What happens |
@@ -432,7 +432,7 @@ Details and cases in [Modules](modules.md). Examples checked on the Arduino Nano
 | Word | What it does | Effect when used |
 |---|---|---|
 | ■ `RUN` `name` | `OVERLAY` + runs the module's `MAIN` word + `END-OVERLAY` | `MODULE REPORT` ... `: MAIN ... ;` `END-MODULE` `INSTALL REPORT` `UNINSTALL REPORT` `RUN REPORT` → shows the report; afterwards `' MAIN` → `-13` |
-| □ `CHAIN` `name` | inside a `RUN`: the current module leaves and the next one enters in its place, running its `MAIN`; the stack passes along (game stages). Outside a `RUN`, it counts as `RUN` | `: MAIN 10 + CHAIN FASE2 ;` |
+| □ `CHAIN` `name` | inside a `RUN`: the current module leaves and the next one enters in its place, running its `MAIN`; the stack passes along (game stages). Outside a `RUN`, it counts as `RUN` | `: MAIN 10 + CHAIN STAGE2 ;` |
 | ■ `DELETE-MODULE` `name` | deletes the stored module (text and native) | `DELETE-MODULE REPORT` → `MODULES` no longer shows it |
 | ■ `UNINSTALL-NATIVE` `name` | deletes only the stored native code; the module goes back to interpreted | — |
 | ■ `CATALOG-SERVER` `( a n -- )` | stores the catalog address | `S" http://server:8080" CATALOG-SERVER` |
@@ -589,13 +589,13 @@ One board runs words on another over radio (ESP-NOW), with no router. Two Forth 
 | ◆ `PEER-BOARD` `( a cap -- n )` | the technical name of this board, such as `ESP32-C3` |
 | ◆ `PEER-FORGET` `( peer# -- )` | forgets the neighbor; it comes back when it speaks again |
 
-Real example (an ESP32 calling a C3 named `c3`, with `MEDE` defined on it):
+Real example (an ESP32 calling a C3 named `c3`, with `MEASURE` defined on it):
 
 ```forth
 PEERS
 -1 CENTRAL
   0 C3                ESP32-C3
-REMOTE c3 MEDE .
+REMOTE c3 MEASURE .
 100  ok
 ```
 

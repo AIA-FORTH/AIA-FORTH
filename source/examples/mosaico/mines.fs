@@ -1,22 +1,22 @@
-\ MINES: campo minado 6 x 6 com 6 bombas, na tela e no toque do ESP-Mosaico (22/12/2026).
-\ E o programa de referencia da demonstracao da IA da placa (docs/DEMO-IA-NO-MOSAICO.md).
-\ Toque abre a casa. Bomba = BOOM; todas as casas livres = YOU WIN; outro toque = jogo novo.
-\ As bombas sao sorteadas no primeiro toque: a primeira casa aberta nunca explode.
+\ MINES: a 6 x 6 minefield with 6 bombs, on the screen and touch of the ESP-Mosaico (22 Dec 2026).
+\ It is the reference program of the demonstration of the board's AI.
+\ A tap opens the cell. Bomb = BOOM; every safe cell open = YOU WIN; another tap = new game.
+\ The bombs are drawn at the first tap: the first cell opened never explodes.
 NEEDS SCREEN
-CREATE BOMBS 36 ALLOT                   \ 1 = bomba
-CREATE OPENED 36 ALLOT                  \ 1 = aberta
-VARIABLE SEED   VARIABLE SAFE-LEFT      \ casas livres que faltam abrir
-VARIABLE PHASE                          \ 0 espera o primeiro toque, 1 jogando, 2 acabou
-VARIABLE HELD                           \ o dedo ja estava na tela
+CREATE BOMBS 36 ALLOT                   \ 1 = bomb
+CREATE OPENED 36 ALLOT                  \ 1 = open
+VARIABLE SEED   VARIABLE SAFE-LEFT      \ safe cells still to open
+VARIABLE PHASE                          \ 0 waits for the first tap, 1 playing, 2 over
+VARIABLE HELD                           \ the finger was already on the screen
 : RND  ( n -- 0..n-1 )
   SEED @ 1103515245 * 12345 + DUP SEED !  16 RSHIFT 32767 AND SWAP MOD ;
 : CELL-XY  ( i -- x y )  6 /MOD 36 * 12 + SWAP 36 * 52 + SWAP ;
 : CELL-PAINT  ( i color -- )  >R CELL-XY 1+ SWAP 1+ SWAP 34 34 R> SCREEN-RECT ;
-: BOMB@  ( col row -- 0|1 )             \ fora da grade vale 0
+: BOMB@  ( col row -- 0|1 )             \ outside the grid it is 0
   2DUP 0 6 WITHIN SWAP 0 6 WITHIN AND 0= IF 2DROP 0 EXIT THEN  6 * + BOMBS + C@ ;
-: AROUND  ( i -- n )                    \ bombas nas 8 casas em volta (e nela mesma)
+: AROUND  ( i -- n )                    \ bombs in the 8 cells around (and in itself)
   6 /MOD 0  2 -1 DO  2 -1 DO  2 PICK I +  2 PICK J +  BOMB@ +  LOOP LOOP  NIP NIP ;
-: BOMBS-PLACE  ( i -- )                 \ 6 bombas, nenhuma na casa i
+: BOMBS-PLACE  ( i -- )                 \ 6 bombs, none in cell i
   6 BEGIN DUP WHILE
     36 RND  DUP 3 PICK =  OVER BOMBS + C@ OR
     IF DROP ELSE BOMBS + 1 SWAP C! 1- THEN
@@ -45,7 +45,7 @@ VARIABLE HELD                           \ o dedo ja estava na tela
 : CELL-AT  ( x y -- i true | false )
   12 - SWAP 52 - 2DUP 0 216 WITHIN SWAP 0 216 WITHIN AND 0= IF 2DROP FALSE EXIT THEN
   36 / SWAP 36 / 6 * + TRUE ;
-: TAP  ( -- x y true | false )          \ so um toque novo conta
+: TAP  ( -- x y true | false )          \ only a new tap counts
   SCREEN-TOUCH IF HELD @ IF 2DROP FALSE ELSE TRUE HELD ! TRUE THEN
   ELSE 0 HELD ! FALSE THEN ;
 : TAPPED  ( x y -- )

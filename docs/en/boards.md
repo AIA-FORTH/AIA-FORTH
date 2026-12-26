@@ -147,7 +147,7 @@ The same package and the same `instalar.bat` as the C3: it recognizes the board 
 
 ### 7. Real application: games with a virtual screen
 
-The **NOVA** game runs entirely on the ESP32, in five modules (opening, asteroids, landing, mothership and ending) that take turns in memory with `CHAIN`: only one part is loaded at a time. The image appears in an editor window, with no real display; the keyboard arrows reach the board as keys. 278 of the game's 280 words run as machine code, at 16 to 20 frames per second. The catalog also brings BREAKOUT, FOGUETE and CORRIDA, downloaded over the network with `DOWNLOAD`.
+The **NOVA** game runs entirely on the ESP32, in five modules (opening, asteroids, landing, mothership and ending) that take turns in memory with `CHAIN`: only one part is loaded at a time. The image appears in an editor window, with no real display; the keyboard arrows reach the board as keys. 278 of the game's 280 words run as machine code, at 16 to 20 frames per second. The catalog also brings BREAKOUT, ROCKET and RACE, downloaded over the network with `DOWNLOAD`.
 
 ---
 

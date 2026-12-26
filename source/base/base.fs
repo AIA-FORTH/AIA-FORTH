@@ -1,22 +1,22 @@
 : \  10 PARSE 2DROP ; IMMEDIATE
 : (  41 PARSE 2DROP ; IMMEDIATE
 \ ==========================================================================
-\ AIA-FORTH - camada 2: a base em Forth (aberta, sempre carregada).
-\ Feita so com as palavras do nucleo (camada 1, em C). A ordem importa:
-\ cada palavra so usa as que ja foram definidas acima dela.
-\ As duas linhas de cima vem antes deste comentario porque sao elas que
-\ criam os comentarios: \ vai ate o fim da linha; ( vai ate o fecha-parentese.
-\ Em 29/10 as palavras basicas de uso altissimo (pilha: NIP TUCK 2DUP 2DROP
-\ 2SWAP 2OVER ?DUP; contas: 1+ 1- NEGATE ABS / MOD 2* 2/ CELLS CELL+ MIN MAX
-\ */ */MOD FM/MOD S>D; comparacoes: > 0> <> 0<> U> WITHIN TRUE FALSE; laco:
-\ I J 2>R 2R> 2R@; memoria: +! 2@ 2! COUNT FILL ERASE BLANK CMOVE CMOVE> MOVE
-\ >BODY ROLL; texto: /STRING COMPARE SEARCH CR SPACE SPACES TYPE) passaram
-\ para o nucleo, em C (Fernando): em Forth, o I sozinho custava ~4 us.
+\ AIA-FORTH - layer 2: the base in Forth (open, always loaded).
+\ Built only with the words of the core (layer 1, in C). Order matters:
+\ each word uses only the ones already defined above it.
+\ The two lines at the top come before this comment because they are what
+\ creates comments: \ runs to the end of the line; ( runs to the closing one.
+\ On 29 Oct the most heavily used words (stack: NIP TUCK 2DUP 2DROP
+\ 2SWAP 2OVER ?DUP; arithmetic: 1+ 1- NEGATE ABS / MOD 2* 2/ CELLS CELL+ MIN MAX
+\ */ */MOD FM/MOD S>D; comparison: > 0> <> 0<> U> WITHIN TRUE FALSE; loops:
+\ I J 2>R 2R> 2R@; memory: +! 2@ 2! COUNT FILL ERASE BLANK CMOVE CMOVE> MOVE
+\ >BODY ROLL; text: /STRING COMPARE SEARCH CR SPACE SPACES TYPE) moved
+\ into the core, in C: written in Forth, I alone took about 4 us.
 \ ==========================================================================
 
-\ ---- controle ----
-\ So agem na compilacao: deixam no lugar um desvio do nucleo
-\ ((BRANCH) ou (0BRANCH)) e anotam na pilha onde ele deve cair.
+\ ---- control flow ----
+\ They act only while compiling: they leave a core branch in place
+\ ((BRANCH) or (0BRANCH)) and note on the stack where it must land.
 : IF      POSTPONE (0BRANCH) HERE 0 , ; IMMEDIATE
 : THEN    HERE SWAP ! ; IMMEDIATE
 : ELSE    POSTPONE (BRANCH) HERE 0 ,  SWAP POSTPONE THEN ; IMMEDIATE
@@ -25,61 +25,61 @@
 : AGAIN   POSTPONE (BRANCH) , ; IMMEDIATE
 : WHILE   POSTPONE IF SWAP ; IMMEDIATE
 : REPEAT  POSTPONE AGAIN POSTPONE THEN ; IMMEDIATE
-\ DO guarda na pilha de retorno a saida, o limite e o indice (no topo).
+\ DO keeps the exit, the limit and the index (on top) on the return stack.
 : DO      POSTPONE (DO) HERE 0 , ; IMMEDIATE
-: ?DO     POSTPONE (?DO) HERE 0 , ; IMMEDIATE   \ como o DO, mas nao entra se limite = inicio
+: ?DO     POSTPONE (?DO) HERE 0 , ; IMMEDIATE   \ like DO, but does not enter if limit = start
 : LOOP    POSTPONE (LOOP) DUP CELL+ , HERE SWAP ! ; IMMEDIATE
 : +LOOP   POSTPONE (+LOOP) DUP CELL+ , HERE SWAP ! ; IMMEDIATE
 : LEAVE   POSTPONE (LEAVE) ; IMMEDIATE
-\ dois itens de uma vez na pilha de retorno (o R> de dentro e a volta desta palavra)
+\ two items at once on the return stack (the inner R> and this word's return)
 
 : ABORT  ( -- )  -1 THROW ;
-: [']  ( "nome" -- )  ' POSTPONE LITERAL ; IMMEDIATE
-\ CASE x OF ... ENDOF ... ENDCASE: o CASE marca o comeco com 0 na pilha
-\ (de compilacao); o ENDCASE fecha cada ENDOF ate achar o 0.
+: [']  ( "name" -- )  ' POSTPONE LITERAL ; IMMEDIATE
+\ CASE x OF ... ENDOF ... ENDCASE: CASE marks the start with a 0 on the
+\ (compile-time) stack; ENDCASE closes each ENDOF until it finds the 0.
 : CASE     ( -- 0 )  0 ; IMMEDIATE
 : OF       POSTPONE OVER POSTPONE = POSTPONE IF POSTPONE DROP ; IMMEDIATE
 : ENDOF    POSTPONE ELSE ; IMMEDIATE
 : ENDCASE  POSTPONE DROP BEGIN ?DUP WHILE POSTPONE THEN REPEAT ; IMMEDIATE
 : COMPILE,  ( xt -- )  , ;
-\ QUIT esvazia a pilha de retorno e volta ao teclado, sem mensagem (a sessao trata o -56)
+\ QUIT empties the return stack and goes back to the keyboard, with no message (the session handles -56)
 : QUIT  ( -- )  -56 THROW ;
 
-\ ---- dados ----
-\ Uma palavra de CREATE tem: codigo, lugar do DOES> e o corpo.
-: VARIABLE  ( "nome" -- )    CREATE 0 , ;
-: CONSTANT  ( n "nome" -- )  CREATE , DOES> @ ;
-: VALUE     ( n "nome" -- )  CREATE , DOES> @ ;
-: TO  ( n "nome" -- )  ' >BODY  STATE @ IF POSTPONE LITERAL POSTPONE ! ELSE ! THEN ; IMMEDIATE
+\ ---- data ----
+\ A CREATE word has: code, room for DOES> and the body.
+: VARIABLE  ( "name" -- )    CREATE 0 , ;
+: CONSTANT  ( n "name" -- )  CREATE , DOES> @ ;
+: VALUE     ( n "name" -- )  CREATE , DOES> @ ;
+: TO  ( n "name" -- )  ' >BODY  STATE @ IF POSTPONE LITERAL POSTPONE ! ELSE ! THEN ; IMMEDIATE
 32 CONSTANT BL
-: BUFFER:  ( n "nome" -- )  CREATE ALLOT ;
-\ DEFER nome: palavra que executa outra, trocada depois com IS
+: BUFFER:  ( n "name" -- )  CREATE ALLOT ;
+\ DEFER name: a word that runs another one, changed later with IS
 : (DEFER-EMPTY)  ( -- )  -265 THROW ;
-: DEFER   ( "nome" -- )  CREATE ['] (DEFER-EMPTY) , DOES> @ EXECUTE ;
+: DEFER   ( "name" -- )  CREATE ['] (DEFER-EMPTY) , DOES> @ EXECUTE ;
 : DEFER@  ( xt1 -- xt2 )  >BODY @ ;
 : DEFER!  ( xt2 xt1 -- )  >BODY ! ;
-: IS  ( xt "nome" -- )  STATE @ IF POSTPONE ['] POSTPONE DEFER! ELSE ' DEFER! THEN ; IMMEDIATE
-: ACTION-OF  ( "nome" -- xt )  STATE @ IF POSTPONE ['] POSTPONE DEFER@ ELSE ' DEFER@ THEN ; IMMEDIATE
+: IS  ( xt "name" -- )  STATE @ IF POSTPONE ['] POSTPONE DEFER! ELSE ' DEFER! THEN ; IMMEDIATE
+: ACTION-OF  ( "name" -- xt )  STATE @ IF POSTPONE ['] POSTPONE DEFER@ ELSE ' DEFER@ THEN ; IMMEDIATE
 
-\ ---- comparacoes de conveniencia (03/12/2026) ----
-\ Fora do ANS, mas comuns (gforth e outros): quem vem de la escreve sem pensar.
+\ ---- convenience comparisons (3 Dec 2026) ----
+\ Outside ANS, but common (gforth and others): people coming from there type them without thinking.
 : >=   ( a b -- flag )  < 0= ;
 : <=   ( a b -- flag )  > 0= ;
 : U>=  ( u1 u2 -- flag )  U< 0= ;
 : U<=  ( u1 u2 -- flag )  SWAP U< 0= ;
 
-\ ---- memoria em bytes ----
-\ MOVE copia certo mesmo quando origem e destino se sobrepoem
-\ COMPARE: 0 se iguais; -1 se o primeiro vem antes (byte menor, ou e mais curto); 1 se depois
-\ SEARCH: procura o texto 2 dentro do 1; achou: devolve dali ate o fim e verdadeiro
+\ ---- memory in bytes ----
+\ MOVE copies correctly even when source and destination overlap
+\ COMPARE: 0 if equal; -1 if the first comes before (lower byte, or shorter); 1 if after
+\ SEARCH: looks for text 2 inside text 1; if found, returns from there to the end, and true
 
-\ ---- mostrar ----
+\ ---- output ----
 : DECIMAL  ( -- )  10 BASE ! ;
 : HEX      ( -- )  16 BASE ! ;
-: (DIGIT)  ( 0..35 -- caractere )  DUP 9 > IF 7 + THEN 48 + ;
-\ Numero em texto (padrao ANS): <# comeca, # tira um algarismo (do fim
-\ para o comeco), #S tira todos, HOLD poe um caractere, SIGN poe o "-",
-\ #> entrega o texto. O numero e de dupla celula (64 bits).
+: (DIGIT)  ( 0..35 -- char )  DUP 9 > IF 7 + THEN 48 + ;
+\ Number to text (ANS standard): <# starts, # takes one digit (from the end
+\ to the beginning), #S takes them all, HOLD adds a character, SIGN adds the "-",
+\ #> hands over the text. The number is double-cell (64 bits).
 CREATE (PAD)  64 ALLOT
 VARIABLE (HLD)
 : <#    ( -- )  (PAD) 64 + (HLD) ! ;
@@ -91,34 +91,34 @@ VARIABLE (HLD)
 : (.)   ( n -- )  DUP ABS 0 <# #S ROT SIGN #> TYPE ;
 : .     ( n -- )  (.) SPACE ;
 : U.    ( u -- )  0 <# #S #> TYPE SPACE ;
-: .R    ( n largura -- )  >R DUP ABS 0 <# #S ROT SIGN #> R> OVER - SPACES TYPE ;   \ alinhado a direita
-: U.R   ( u largura -- )  >R 0 <# #S #> R> OVER - SPACES TYPE ;
+: .R    ( n width -- )  >R DUP ABS 0 <# #S ROT SIGN #> R> OVER - SPACES TYPE ;   \ right-aligned
+: U.R   ( u width -- )  >R 0 <# #S #> R> OVER - SPACES TYPE ;
 : HOLDS ( a n -- )  BEGIN DUP WHILE 1- 2DUP + C@ HOLD REPEAT 2DROP ;
-CREATE PAD  128 ALLOT     \ area de rascunho do usuario (o <# usa outra)
-: ?     ( endereco -- )  @ . ;
+CREATE PAD  128 ALLOT     \ the user's scratch area (<# uses another one)
+: ?     ( address -- )  @ . ;
 : .S   ( -- )  60 EMIT DEPTH (.) 62 EMIT SPACE
   DEPTH BEGIN DUP 0> WHILE DUP PICK . 1- REPEAT DROP ;
-: CHAR    ( "x" -- caractere )  PARSE-NAME DROP C@ ;
+: CHAR    ( "x" -- char )  PARSE-NAME DROP C@ ;
 : [CHAR]  ( "x" -- )  CHAR POSTPONE LITERAL ; IMMEDIATE
-\ S" e ." servem dentro e fora de uma definicao. Fora, o texto do S" fica
-\ num lugar provisorio (ate 255 caracteres). Sao dois lugares, usados um de
-\ cada vez (Forth 2012), para dois S" na mesma linha: S" a" S" b" RENAME-FILE
+\ S" and ." work inside and outside a definition. Outside, the text of S" stays
+\ in a temporary place (up to 255 characters). There are two places, used in
+\ turn (Forth 2012), for two S" on the same line: S" a" S" b" RENAME-FILE
 CREATE (S"BUF)  512 ALLOT
 VARIABLE (S"TURN)
 : (S"SLOT)  ( -- a )  (S"TURN) @ 1 XOR DUP (S"TURN) ! 256 * (S"BUF) + ;
-: S"  ( "texto" -- a n )  34 PARSE STATE @ IF POSTPONE SLITERAL
+: S"  ( "text" -- a n )  34 PARSE STATE @ IF POSTPONE SLITERAL
   ELSE 255 MIN DUP >R (S"SLOT) DUP >R SWAP MOVE R> R> THEN ; IMMEDIATE
-: ."  ( "texto" -- )  STATE @ IF POSTPONE S" POSTPONE TYPE ELSE 34 PARSE TYPE THEN ; IMMEDIATE
-: ABORT"  ( flag "texto" -- )  POSTPONE IF POSTPONE ." POSTPONE CR POSTPONE ABORT POSTPONE THEN ; IMMEDIATE
-\ ACCEPT le ate n caracteres do teclado, ate o Enter; devolve quantos leu
-: ACCEPT  ( a n -- lidos )
+: ."  ( "text" -- )  STATE @ IF POSTPONE S" POSTPONE TYPE ELSE 34 PARSE TYPE THEN ; IMMEDIATE
+: ABORT"  ( flag "text" -- )  POSTPONE IF POSTPONE ." POSTPONE CR POSTPONE ABORT POSTPONE THEN ; IMMEDIATE
+\ ACCEPT reads up to n characters from the keyboard, until Enter; returns how many it read
+: ACCEPT  ( a n -- count )
   0 BEGIN 2DUP > WHILE
     KEY DUP 10 = OVER 13 = OR OVER 0< OR IF DROP NIP NIP EXIT THEN
     >R 2 PICK OVER + R> SWAP C! 1+
   REPEAT NIP NIP ;
-: .(  ( "texto" -- )  41 PARSE TYPE ; IMMEDIATE
-\ S\" texto": como o S", com escapes: \n (nova linha) \t \r \e (ESC) \q ou \" (aspas)
-\ \\ (barra) \a \b \f \v \l \m (13 e 10) \z (zero) \xHH (byte em hexadecimal)
+: .(  ( "text" -- )  41 PARSE TYPE ; IMMEDIATE
+\ S\" text": like S", with escapes: \n (new line) \t \r \e (ESC) \q or \" (quote)
+\ \\ (backslash) \a \b \f \v \l \m (13 and 10) \z (zero) \xHH (byte in hexadecimal)
 CREATE (ESC-BUF)  256 ALLOT
 VARIABLE (ESC-N)
 : (ESC+)    ( c -- )  (ESC-N) @ 255 < IF (ESC-BUF) (ESC-N) @ + C! 1 (ESC-N) +! ELSE DROP THEN ;
@@ -139,21 +139,21 @@ VARIABLE (ESC-N)
     (ESC-READ) DUP 34 = IF DROP (ESC-BUF) (ESC-N) @ EXIT THEN
     DUP 92 = IF DROP (ESC-ONE) ELSE (ESC+) THEN
   REPEAT (ESC-BUF) (ESC-N) @ ;
-: S\"  ( "texto" -- a n )  (S\"READ) STATE @ IF POSTPONE SLITERAL
+: S\"  ( "text" -- a n )  (S\"READ) STATE @ IF POSTPONE SLITERAL
   ELSE DUP >R (S"SLOT) DUP >R SWAP MOVE R> R> THEN ; IMMEDIATE
-\ WORD c: pula os c do comeco e le ate o proximo c; devolve o texto com o
-\ tamanho no primeiro byte (padrao ANS; o PARSE-NAME e o jeito novo)
+\ WORD c: skips the leading c's and reads up to the next c; returns the text with the
+\ length in the first byte (ANS standard; PARSE-NAME is the newer way)
 CREATE (WORD-BUF)  258 ALLOT
 VARIABLE (WD)
 : (DELIM?)  ( c -- flag )  (WD) @ 32 = IF 33 < ELSE (WD) @ = THEN ;
-: WORD  ( c "<c>texto<c>" -- c-addr )  (WD) !
+: WORD  ( c "<c>text<c>" -- c-addr )  (WD) !
   SOURCE >IN @ /STRING
   BEGIN DUP 0> WHILE OVER C@ (DELIM?) WHILE 1 /STRING REPEAT THEN
   OVER >R
   BEGIN DUP 0> WHILE OVER C@ (DELIM?) 0= WHILE 1 /STRING REPEAT THEN
   0> IF 1 ELSE 0 THEN OVER + SOURCE DROP - >IN !
   R@ - 255 MIN DUP (WORD-BUF) C! R> (WORD-BUF) 1+ ROT MOVE (WORD-BUF) ;
-\ >NUMBER: junta algarismos (na BASE) ao numero ud, ate achar um que nao e algarismo
+\ >NUMBER: adds digits (in BASE) to the number ud, until it finds one that is not a digit
 : (DIGIT?)  ( c -- n flag )
   DUP 48 58 WITHIN IF 48 - ELSE DUP 65 91 WITHIN IF 55 - ELSE
   DUP 97 123 WITHIN IF 87 - ELSE DROP 99 THEN THEN THEN  DUP BASE @ U< ;
@@ -163,9 +163,9 @@ VARIABLE (WD)
   BEGIN DUP 0> WHILE OVER C@ (DIGIT?) WHILE
     >R 2SWAP BASE @ R> (UD*+) 2SWAP 1 /STRING
   REPEAT DROP THEN ;
-\ ENVIRONMENT? pergunta um limite deste Forth; o que ele nao conhece da falso
+\ ENVIRONMENT? asks for a limit of this Forth; what it does not know gives false
 : (ENV=)  ( a n a2 n2 -- a n flag )  2OVER COMPARE 0= ;
-: ENVIRONMENT?  ( a n -- falso | valor verdadeiro )
+: ENVIRONMENT?  ( a n -- false | value true )
   S" /COUNTED-STRING" (ENV=) IF 2DROP 255 TRUE EXIT THEN
   S" /HOLD" (ENV=) IF 2DROP 64 TRUE EXIT THEN
   S" /PAD" (ENV=) IF 2DROP 128 TRUE EXIT THEN
@@ -179,20 +179,20 @@ VARIABLE (WD)
   S" RETURN-STACK-CELLS" (ENV=) IF 2DROP 64 TRUE EXIT THEN
   S" STACK-CELLS" (ENV=) IF 2DROP 64 TRUE EXIT THEN
   2DROP FALSE ;
-\ SAVE-INPUT e RESTORE-INPUT: guardam e voltam a posicao na entrada atual.
-\ So voltam dentro da mesma linha ou texto; fora dele o RESTORE-INPUT
-\ devolve verdadeiro (= nao conseguiu), como o padrao permite.
+\ SAVE-INPUT and RESTORE-INPUT: save and restore the position in the current input.
+\ They only go back within the same line or text; outside it RESTORE-INPUT
+\ returns true (= could not), as the standard allows.
 : SAVE-INPUT  ( -- id a n in 4 )  SOURCE-ID SOURCE >IN @ 4 ;
 : RESTORE-INPUT  ( id a n in 4 -- flag )
   DUP 4 <> IF 0 ?DO DROP LOOP TRUE EXIT THEN DROP
   >R SOURCE ROT = >R = R> AND SWAP SOURCE-ID = AND
   IF R> >IN ! FALSE ELSE R> DROP TRUE THEN ;
-\ PAGE limpa a tela com o codigo padrao de terminal: ESC [2J apaga, ESC [H volta
-\ o cursor ao canto. Fica aqui (Forth), porque depende do terminal, nao do chip.
-\ ESC [3J apaga tambem o que rolou para cima, como o cls e o clear (13.AS).
+\ PAGE clears the screen with the standard terminal code: ESC [2J erases, ESC [H returns
+\ the cursor to the corner. It lives here (Forth) because it depends on the terminal, not on the chip.
+\ ESC [3J also erases what has scrolled up, like cls and clear (13.AS).
 : PAGE  ( -- )  27 EMIT ." [2J" 27 EMIT ." [3J" 27 EMIT ." [H" ;
-\ DUMP: a memoria em hexadecimal, 16 bytes por linha, e os caracteres ao lado
-: (H.)  ( u algarismos -- )  >R 0 <# R> 0 ?DO # LOOP #> TYPE ;
+\ DUMP: memory in hexadecimal, 16 bytes per line, with the characters beside it
+: (H.)  ( u digits -- )  >R 0 <# R> 0 ?DO # LOOP #> TYPE ;
 : DUMP  ( a n -- )  BASE @ >R HEX  OVER + SWAP
   BEGIN 2DUP > WHILE
     CR DUP 4 (H.) ." : "
@@ -201,44 +201,44 @@ VARIABLE (WD)
     16 +
   REPEAT 2DROP CR R> BASE ! ;
 
-\ ---- dicionario ----
-\ Cabecalho: ligacao (+0), modulo (+4), marcas (+8), tamanho do nome (+9), nome (+10).
+\ ---- dictionary ----
+\ Header: link (+0), module (+4), flags (+8), name length (+9), name (+10).
 : WORDS  ( -- )  LATEST
   BEGIN ?DUP WHILE
     DUP 8 + C@ 2 AND 0= IF DUP 10 + OVER 9 + C@ TYPE SPACE THEN
     @
   REPEAT CR ;
-\ INCLUDE arquivo: carrega e interpreta um arquivo inteiro (vale ate o reset)
-: INCLUDE  ( "arquivo" -- )  PARSE-NAME INCLUDED ;
-: (XT)    ( cabecalho -- xt )  DUP 9 + C@ SWAP 10 + + ALIGNED ;
-: (NAME)  ( xt -- cabecalho | 0 )
+\ INCLUDE file: loads and interprets a whole file (lasts until reset)
+: INCLUDE  ( "file" -- )  PARSE-NAME INCLUDED ;
+: (XT)    ( header -- xt )  DUP 9 + C@ SWAP 10 + + ALIGNED ;
+: (NAME)  ( xt -- header | 0 )
   >R LATEST BEGIN DUP WHILE DUP (XT) R@ = IF R> DROP EXIT THEN @ REPEAT R> DROP ;
 : (.NAME) ( xt -- )  DUP (NAME) ?DUP IF NIP DUP 10 + SWAP 9 + C@ TYPE SPACE ELSE . THEN ;
 
-\ FORGET nome: apaga a palavra e todas as criadas depois dela (padrao ANS).
-\ MARKER nome: cria um marco; executar o nome apaga o marco e o que veio depois.
-\ As palavras do nucleo e da base nao podem ser apagadas.
-: FORGET  ( "nome" -- )  ' (NAME) (FORGET) ;
-: MARKER  ( "nome" -- )  CREATE DOES> 2 CELLS - (NAME) (FORGET) ;
+\ FORGET name: erases the word and all those created after it (ANS standard).
+\ MARKER name: creates a marker; running the name erases the marker and what came after it.
+\ The words of the core and of the base cannot be erased.
+: FORGET  ( "name" -- )  ' (NAME) (FORGET) ;
+: MARKER  ( "name" -- )  CREATE DOES> 2 CELLS - (NAME) (FORGET) ;
 
-\ SEE nome: mostra como a palavra foi definida, a partir do que foi compilado.
-\ O IF, o ELSE, o BEGIN... viram desvios; o THEN e o BEGIN nao deixam nada.
-\ Por isso uma primeira passada anota cada desvio (onde esta, para onde vai,
-\ o que e) e a segunda escreve os nomes do fonte nos lugares certos.
-: (WORD-END)   ( cabecalho -- fim )   \ onde a palavra termina: no cabecalho seguinte
+\ SEE name: shows how the word was defined, from what was compiled.
+\ IF, ELSE, BEGIN... become branches; THEN and BEGIN leave nothing behind.
+\ So a first pass notes each branch (where it is, where it goes, what it
+\ is) and the second writes the source names in the right places.
+: (WORD-END)   ( header -- end )   \ where the word ends: at the next header
   >R HERE LATEST BEGIN DUP WHILE DUP @ R@ = IF NIP DUP THEN @ REPEAT DROP R> DROP ;
-CREATE (SB-FROM)    64 CELLS ALLOT   \ onde esta o desvio
-CREATE (SB-TO)  64 CELLS ALLOT   \ para onde ele vai
+CREATE (SB-FROM)    64 CELLS ALLOT   \ where the branch is
+CREATE (SB-TO)  64 CELLS ALLOT   \ where it goes
 CREATE (SB-KIND)  64 CELLS ALLOT   \ 1 IF  2 ELSE  3 UNTIL  4 AGAIN  5 REPEAT  6 WHILE
-CREATE (SB-THEN)  64 CELLS ALLOT   \ verdadeiro: um THEN fecha este desvio
+CREATE (SB-THEN)  64 CELLS ALLOT   \ true: a THEN closes this branch
 VARIABLE (SB-N)
-: (SB)   ( tabela i -- a )  CELLS + ;
-: (SB@)  ( tabela i -- x )  CELLS + @ ;
-: (SB+)  ( de para tipo -- )
+: (SB)   ( table i -- a )  CELLS + ;
+: (SB@)  ( table i -- x )  CELLS + @ ;
+: (SB+)  ( from to type -- )
   (SB-N) @ 64 < IF (SB-N) @ >R
     DUP 3 < (SB-THEN) R@ (SB) !  (SB-KIND) R@ (SB) !  (SB-TO) R@ (SB) !  (SB-FROM) R@ (SB) !
     R> 1+ (SB-N) !  ELSE DROP 2DROP THEN ;
-\ a celula seguinte, pulando o que vem junto (numero, texto, destino)
+\ the next cell, skipping what comes along (number, text, destination)
 : (SEE-NEXT)  ( ip -- ip' )
   DUP @ >R CELL+
   R@ ['] (LIT) = IF CELL+ THEN
@@ -246,11 +246,11 @@ VARIABLE (SB-N)
   R@ ['] (C") = IF DUP C@ + 1+ ALIGNED THEN
   R@ ['] (BRANCH) = R@ ['] (0BRANCH) = OR R@ ['] (DO) = OR R@ ['] (?DO) = OR
   R@ ['] (LOOP) = OR R> ['] (+LOOP) = OR IF CELL+ THEN ;
-\ Tambem acha o fim de verdade: o EXIT que nenhum desvio pula. Depois dele
-\ pode vir codigo sem nome (:NONAME), que nao e desta palavra.
-VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
-: (SB-TARGET!)  ( destino -- )  (SB-TARGET) @ MAX (SB-TARGET) ! ;
-: (SEE-NOTE)  ( fim inicio -- fim' )  0 (SB-N) !  0 (SB-TARGET) !
+\ Also finds the real end: the EXIT that no branch jumps over. After it
+\ there may be nameless code (:NONAME), which is not part of this word.
+VARIABLE (SB-TARGET)     \ the furthest destination seen so far
+: (SB-TARGET!)  ( target -- )  (SB-TARGET) @ MAX (SB-TARGET) ! ;
+: (SEE-NOTE)  ( end start -- end' )  0 (SB-N) !  0 (SB-TARGET) !
   BEGIN 2DUP > WHILE
     DUP @ ['] EXIT = OVER (SB-TARGET) @ < 0= AND IF NIP CELL+ EXIT THEN
     DUP @ ['] (DO) = OVER @ ['] (?DO) = OR IF DUP CELL+ @ (SB-TARGET!) THEN
@@ -259,8 +259,8 @@ VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
       >R 2DUP U< 0= IF R> 2 + ELSE R> THEN (SB+)
     THEN (SEE-NEXT)
   REPEAT DROP ;
-\ IF que cai logo depois de um ELSE: quem fecha e o ELSE. IF que cai logo
-\ depois de um desvio para tras: e um WHILE, e o desvio e o REPEAT.
+\ IF that lands right after an ELSE: the ELSE closes it. IF that lands right
+\ after a backward branch: it is a WHILE, and the branch is the REPEAT.
 : (SEE-LINK)  ( -- )
   (SB-N) @ 0 ?DO (SB-KIND) I (SB@) 1 = IF
     (SB-N) @ 0 ?DO (SB-FROM) I (SB@) 2 CELLS + (SB-TO) J (SB@) = IF
@@ -269,8 +269,8 @@ VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
         5 (SB-KIND) I (SB) !  6 (SB-KIND) J (SB) !  FALSE (SB-THEN) J (SB) ! THEN
     THEN LOOP
   THEN LOOP ;
-\ BEGIN ... WHILE ... WHILE ... REPEAT ... THEN: o IF de dentro do laco que
-\ cai depois do REPEAT tambem e um WHILE (fechado por um THEN)
+\ BEGIN ... WHILE ... WHILE ... REPEAT ... THEN: the IF inside the loop that
+\ lands after the REPEAT is also a WHILE (closed by a THEN)
 : (SEE-WHILE2)  ( -- )
   (SB-N) @ 0 ?DO (SB-KIND) I (SB@) 5 = IF
     (SB-N) @ 0 ?DO (SB-KIND) I (SB@) 1 =
@@ -278,13 +278,13 @@ VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
       (SB-TO) I (SB@) (SB-FROM) J (SB@) > AND IF 6 (SB-KIND) I (SB) ! THEN
     LOOP
   THEN LOOP ;
-: (SEE-MARKS)  ( ip -- ip )   \ os THEN e os BEGIN que caem aqui
+: (SEE-MARKS)  ( ip -- ip )   \ the THENs and BEGINs that land here
   (SB-N) @ 0 ?DO (SB-THEN) I (SB@) IF (SB-TO) I (SB@) OVER = IF ." THEN " THEN THEN LOOP
   (SB-N) @ 0 ?DO (SB-KIND) I (SB@) DUP 2 > SWAP 6 < AND IF
     (SB-TO) I (SB@) OVER = IF ." BEGIN " THEN THEN LOOP ;
-: (SEE-KIND)  ( ip -- tipo | 0 )
+: (SEE-KIND)  ( ip -- type | 0 )
   0 SWAP (SB-N) @ 0 ?DO (SB-FROM) I (SB@) OVER = IF NIP (SB-KIND) I (SB@) SWAP THEN LOOP DROP ;
-: (.KIND)  ( tipo -- )
+: (.KIND)  ( type -- )
   CASE 1 OF ." IF " ENDOF 2 OF ." ELSE " ENDOF 3 OF ." UNTIL " ENDOF
     4 OF ." AGAIN " ENDOF 5 OF ." REPEAT " ENDOF 6 OF ." WHILE " ENDOF ENDCASE ;
 : (SEE-TEXT)  ( ip -- )  CELL+ DUP CELL+ SWAP @ TYPE 34 EMIT SPACE ;
@@ -293,7 +293,7 @@ VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
   DUP (SEE-KIND) ?DUP IF (.KIND) (SEE-NEXT) EXIT THEN
   DUP @ >R
   R@ ['] (LIT) = IF DUP CELL+ @ . R> DROP (SEE-NEXT) EXIT THEN
-  R@ ['] (S") = IF R> DROP DUP (SEE-NEXT) DUP @ ['] TYPE =     \ S" ... TYPE e o ."
+  R@ ['] (S") = IF R> DROP DUP (SEE-NEXT) DUP @ ['] TYPE =     \ S" ... TYPE is ."
     IF CELL+ SWAP 46 ELSE SWAP 83 THEN EMIT 34 EMIT SPACE (SEE-TEXT) EXIT THEN
   R@ ['] (C") = IF 67 EMIT 34 EMIT SPACE DUP CELL+ COUNT TYPE 34 EMIT SPACE R> DROP (SEE-NEXT) EXIT THEN
   R@ ['] (DO) = IF ." DO " ELSE R@ ['] (?DO) = IF ." ?DO " ELSE
@@ -301,7 +301,7 @@ VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
   R@ ['] (LEAVE) = IF ." LEAVE " ELSE R@ ['] (DOES>) = IF ." DOES> " ELSE
   R@ (.NAME) THEN THEN THEN THEN THEN THEN
   R> DROP (SEE-NEXT) ;
-: SEE  ( "nome" -- )   \ nativa (campo de codigo >= 65536): avisa e mostra o corpo, que continua na RAM
+: SEE  ( "name" -- )   \ native (code field >= 65536): says so and shows the body, which stays in RAM
   ' DUP @ DUP 65535 > IF DROP [MSG see_native] (.MSG) 0 THEN
   ?DUP IF NIP 3 < IF [MSG see_created_with_create] (.MSG) ELSE [MSG see_core_primitive] (.MSG) THEN
     CR EXIT THEN
@@ -312,29 +312,29 @@ VARIABLE (SB-TARGET)     \ o destino mais adiante visto ate aqui
     2DUP CELL+ = OVER @ ['] EXIT = AND IF (SEE-MARKS) 59 EMIT DROP DUP ELSE (SEE-ONE) THEN
   REPEAT 2DROP CR ;
 
-\ ---- blocos: os parametros da placa (o .INI dela) ----
-\ Bloco = 1 KB (16 linhas de 64 caracteres) num arquivo; o padrao e
-\ blocks.fb na pasta atual (USE troca). O bloco n fica na posicao n*1024.
-\ O bloco 0 e o bloco do sistema: o boot o executa por ultimo, ele se le e
-\ se edita como os outros, mas nao se carrega com LOAD (padrao ANS), e so
-\ e gravado no arquivo depois de testado (ver (BLK0-SAVE)).
-\ Um buffer so, tirado do alto da memoria no primeiro BLOCK (quem nao usa
-\ blocos nao gasta a RAM). Fora do dicionario de proposito: FORGET, MARKER
-\ e RELOAD nao o apagam. Grava so no FLUSH/SAVE-BUFFERS, ou quando outro
-\ bloco toma o buffer e este foi marcado com UPDATE.
-CREATE (BLK-FILE)  256 ALLOT     \ nome do arquivo (tamanho no 1o byte)
+\ ---- blocks: the board's parameters (its .INI) ----
+\ Block = 1 KB (16 lines of 64 characters) in a file; the default is
+\ blocks.fb in the current folder (USE changes it). Block n sits at position n*1024.
+\ Block 0 is the system block: boot runs it last, it is read and
+\ edited like the others, but it is not loaded with LOAD (ANS standard), and it is
+\ only written to the file after being tested (see (BLK0-SAVE)).
+\ A single buffer, taken from the top of memory at the first BLOCK (if you do not use
+\ blocks you do not spend the RAM). Outside the dictionary on purpose: FORGET, MARKER
+\ and RELOAD do not erase it. It writes only on FLUSH/SAVE-BUFFERS, or when another
+\ block takes the buffer and this one was marked with UPDATE.
+CREATE (BLK-FILE)  256 ALLOT     \ file name (length in the 1st byte)
 : (BLK-FILE!)  ( a n -- )  255 MIN DUP (BLK-FILE) C! (BLK-FILE) 1+ SWAP MOVE ;
 S" blocks.fb" (BLK-FILE!)
-VARIABLE (BLK-BUF)     \ endereco do buffer (0 = ainda nao reservado)
-VARIABLE (BLK-NUM)     \ bloco que esta no buffer (-1 = nenhum)
+VARIABLE (BLK-BUF)     \ buffer address (0 = not reserved yet)
+VARIABLE (BLK-NUM)     \ block held in the buffer (-1 = none)
 -1 (BLK-NUM) !
-VARIABLE (BLK-DIRTY)    \ o UPDATE marcou: gravar antes de trocar
-VARIABLE (BLK-ID)      \ arquivo aberto agora
-VARIABLE (BLK-LEVEL)   \ LOAD dentro de LOAD
-VARIABLE BLK           \ bloco sendo carregado pelo LOAD (0 = nenhum)
-VARIABLE SCR           \ ultimo bloco mostrado pelo LIST
-\ buffer de 1 KB + 8 linhas de 64 (uma por nivel de LOAD) + 1 KB onde o
-\ texto do bloco 0 roda (no teste antes de gravar e no boot)
+VARIABLE (BLK-DIRTY)    \ UPDATE marked it: write before replacing
+VARIABLE (BLK-ID)      \ file open now
+VARIABLE (BLK-LEVEL)   \ LOAD inside LOAD
+VARIABLE BLK           \ block being loaded by LOAD (0 = none)
+VARIABLE SCR           \ last block shown by LIST
+\ 1 KB buffer + 8 lines of 64 (one per LOAD level) + 1 KB where the
+\ text of block 0 runs (in the test before writing and at boot)
 : (BLK-RESERVE)  ( -- )  (BLK-BUF) @ 0= IF 1024 8 64 * + 1024 + (RESERVE) (BLK-BUF) ! THEN ;
 : (BLK0-COPY)  ( -- a )  (BLK-BUF) @ 1024 + 8 64 * + ;
 : (BLK-N?)  ( n -- n )  DUP 0< IF -35 THROW THEN ;
@@ -342,9 +342,9 @@ VARIABLE SCR           \ ultimo bloco mostrado pelo LIST
   (BLK-FILE) COUNT R/W BIN OPEN-FILE IF DROP (BLK-FILE) COUNT R/W BIN CREATE-FILE THROW THEN
   (BLK-ID) ! ;
 : (BLK-CLOSE)  ( -- )  (BLK-ID) @ CLOSE-FILE THROW ;
-: (BLK-SEEK)  ( posicao -- )  0 (BLK-ID) @ REPOSITION-FILE THROW ;
-\ o arquivo cresce com espacos ate ter "fim" bytes (o buffer ja tem espacos)
-: (BLK-GROW)  ( fim -- )
+: (BLK-SEEK)  ( position -- )  0 (BLK-ID) @ REPOSITION-FILE THROW ;
+\ the file grows with spaces until it has "end" bytes (the buffer already holds spaces)
+: (BLK-GROW)  ( end -- )
   (BLK-ID) @ FILE-SIZE THROW DROP
   BEGIN 2DUP > WHILE
     DUP (BLK-SEEK)
@@ -356,25 +356,25 @@ VARIABLE SCR           \ ultimo bloco mostrado pelo LIST
   DUP 1024 * (BLK-SEEK)
   (BLK-BUF) @ 1024 (BLK-ID) @ READ-FILE THROW DROP
   (BLK-NUM) !  0 (BLK-DIRTY) !  (BLK-CLOSE) ;
-: (BLK-WRITE)  ( a n -- )  \ grava 1 KB, de a, no bloco n do arquivo
+: (BLK-WRITE)  ( a n -- )  \ writes 1 KB, from a, to block n of the file
   (BLK-OPEN) 1024 * (BLK-SEEK) 1024 (BLK-ID) @ WRITE-FILE THROW (BLK-CLOSE) ;
 : (BLK-SAVE-N)  ( -- )  (BLK-BUF) @ (BLK-NUM) @ (BLK-WRITE)  0 (BLK-DIRTY) ! ;
-\ o bloco 0 roda linha por linha a partir de uma copia (um LOAD dentro dele
-\ pode trocar o buffer). BLK continua 0: ele nao e carregado pelo LOAD.
+\ block 0 runs line by line from a copy (a LOAD inside it
+\ may replace the buffer). BLK stays 0: it is not loaded by LOAD.
 VARIABLE (BLK0-TESTING)
 VARIABLE (BLK0-LINE)
-VARIABLE (BLK0-ADDR)    \ onde esta o texto (fora da pilha: o texto pode deixar valores nela)
+VARIABLE (BLK0-ADDR)    \ where the text is (off the stack: the text may leave values on it)
 : (BLK0-RUN)  ( a -- )  (BLK0-ADDR) !
   16 0 DO I 1+ (BLK0-LINE) ! (BLK0-ADDR) @ I 64 * + 64 EVALUATE LOOP ;
-: (BLK0-ERROR)  ( codigo -- )  [MSG block_0_line] (.MSG) (BLK0-LINE) @ (.) ." : " (REPORT) ;
+: (BLK0-ERROR)  ( code -- )  [MSG block_0_line] (.MSG) (BLK0-LINE) @ (.) ." : " (REPORT) ;
 : (BLK0-BLANK?)  ( a -- flag )
   TRUE SWAP 1024 0 DO DUP I + C@ 32 > IF NIP FALSE SWAP LEAVE THEN LOOP DROP ;
-\ So grava o bloco 0 depois de testar o texto novo na RAM (aplicando os
-\ valores). Com erro, ou em branco (seria apagar a configuracao do sistema),
-\ recusa: o arquivo fica com o antigo, e o buffer com o texto editado, ainda
-\ marcado, para corrigir (EMPTY-BUFFERS desiste da edicao).
+\ Writes block 0 only after testing the new text in RAM (applying the
+\ values). With an error, or blank (that would erase the system settings),
+\ it refuses: the file keeps the old one, and the buffer the edited text, still
+\ marked, to be fixed (EMPTY-BUFFERS gives up the edit).
 : (BLK0-SAVE)  ( -- )
-  (BLK0-TESTING) @ IF 0 (BLK-DIRTY) ! EXIT THEN     \ testando: o texto esta na copia
+  (BLK0-TESTING) @ IF 0 (BLK-DIRTY) ! EXIT THEN     \ testing: the text is in the copy
   (BLK-BUF) @ (BLK0-BLANK?) IF -264 THROW THEN
   (BLK-BUF) @ (BLK0-COPY) 1024 MOVE
   TRUE (BLK0-TESTING) !  (BLK0-COPY) ['] (BLK0-RUN) CATCH  FALSE (BLK0-TESTING) !
@@ -387,11 +387,11 @@ VARIABLE (BLK0-ADDR)    \ onde esta o texto (fora da pilha: o texto pode deixar 
   (BLK-DIRTY) @ (BLK-NUM) @ 0< 0= AND IF
     (BLK-NUM) @ IF (BLK-SAVE-N) ELSE (BLK0-SAVE) THEN
   THEN ;
-: BLOCK  ( n -- a )  \ traz o bloco n para a RAM e devolve onde ele esta
+: BLOCK  ( n -- a )  \ brings block n into RAM and returns where it is
   (BLK-N?) (BLK-RESERVE)
   DUP (BLK-NUM) @ = IF DROP (BLK-BUF) @ EXIT THEN
   (BLK-SAVE) (BLK-READ) (BLK-BUF) @ ;
-: BUFFER  ( n -- a )  \ como o BLOCK, mas nao le o arquivo (vem com espacos)
+: BUFFER  ( n -- a )  \ like BLOCK, but does not read the file (comes filled with spaces)
   (BLK-N?) (BLK-RESERVE)
   DUP (BLK-NUM) @ = IF DROP (BLK-BUF) @ EXIT THEN
   (BLK-SAVE) (BLK-OPEN) (BLK-BUF) @ 1024 32 FILL DUP 1+ 1024 * (BLK-GROW) (BLK-CLOSE)
@@ -400,10 +400,10 @@ VARIABLE (BLK0-ADDR)    \ onde esta o texto (fora da pilha: o texto pode deixar 
 : SAVE-BUFFERS   ( -- )  (BLK-SAVE) ;
 : EMPTY-BUFFERS  ( -- )  -1 (BLK-NUM) !  0 (BLK-DIRTY) ! ;
 : FLUSH          ( -- )  SAVE-BUFFERS EMPTY-BUFFERS ;
-: USE  ( "arquivo" -- )  FLUSH PARSE-NAME (BLK-FILE!) ;
-\ LOAD interpreta o bloco como texto Forth, linha por linha (cada uma com 64
-\ caracteres: o \ vale ate o fim dela). Cada linha e copiada antes, porque
-\ um LOAD dentro do bloco pode trocar o buffer.
+: USE  ( "file" -- )  FLUSH PARSE-NAME (BLK-FILE!) ;
+\ LOAD interprets the block as Forth text, line by line (each one has 64
+\ characters: \ runs to the end of it). Each line is copied first, because
+\ a LOAD inside the block may replace the buffer.
 VARIABLE (BLK-LINE)
 : (LOAD-LINES)  ( -- )
   16 0 DO
@@ -412,41 +412,41 @@ VARIABLE (BLK-LINE)
     (BLK-BUF) @ 1024 + (BLK-LEVEL) @ 1- 64 * + DUP >R 64 MOVE
     R> 64 EVALUATE
   LOOP ;
-\ 0 LOAD e recusado (padrao ANS): o bloco 0 so roda pelo boot
+\ 0 LOAD is refused (ANS standard): block 0 runs only at boot
 : LOAD  ( n -- )
   DUP 1 < IF -35 THROW THEN  (BLK-LEVEL) @ 8 < 0= IF -262 THROW THEN
   BLK @ >R  BLK !  1 (BLK-LEVEL) +!
   ['] (LOAD-LINES) CATCH
   DUP IF DUP -259 <> OVER -56 <> AND IF [MSG block] (.MSG) BLK @ (.) [MSG line] (.MSG) (BLK-LINE) @ (.) ." : " THEN THEN
   -1 (BLK-LEVEL) +!  R> BLK !  THROW ;
-: THRU  ( primeiro ultimo -- )  1+ SWAP ?DO I LOAD LOOP ;
+: THRU  ( first last -- )  1+ SWAP ?DO I LOAD LOOP ;
 : -TRAILING  ( a n -- a n' )  BEGIN DUP 0> WHILE 2DUP + 1- C@ 32 = WHILE 1- REPEAT THEN ;
 : LIST  ( n -- )  DUP SCR !  [MSG block] (.MSG) DUP (.)  BLOCK
   16 0 DO CR I 1+ DUP 10 < IF SPACE THEN (.) SPACE DUP I 64 * + 64 -TRAILING TYPE LOOP DROP CR ;
 
-\ ---- modulos em cadeia (22/11/2026) ----
-\ RUN nome: carrega o modulo guardado, roda o MAIN dele e devolve a memoria (chamada:
-\ quem chamou continua). CHAIN nome: dentro de um RUN, o modulo atual sai da memoria e
-\ o proximo entra no lugar (troca, como as fases de um jogo). Servem no prompt e dentro
-\ de uma definicao: : VENCEU  ( placar -- placar )  CHAIN FASE2 ;
-\ A pilha de dados passa de um modulo para o outro.
-: RUN    ( "nome" -- )  PARSE-NAME STATE @ IF POSTPONE SLITERAL POSTPONE (RUN) ELSE (RUN) THEN ; IMMEDIATE
-: CHAIN  ( "nome" -- )  PARSE-NAME STATE @ IF POSTPONE SLITERAL POSTPONE (CHAIN) ELSE (CHAIN) THEN ; IMMEDIATE
+\ ---- chained modules (22 Nov 2026) ----
+\ RUN name: loads the stored module, runs its MAIN and gives the memory back (a call:
+\ the caller continues). CHAIN name: inside a RUN, the current module leaves memory and
+\ the next one takes its place (a swap, like the stages of a game). They work at the prompt and
+\ inside a definition: : CLEARED  ( score -- score )  CHAIN STAGE2 ;
+\ The data stack passes from one module to the next.
+: RUN    ( "name" -- )  PARSE-NAME STATE @ IF POSTPONE SLITERAL POSTPONE (RUN) ELSE (RUN) THEN ; IMMEDIATE
+: CHAIN  ( "name" -- )  PARSE-NAME STATE @ IF POSTPONE SLITERAL POSTPONE (CHAIN) ELSE (CHAIN) THEN ; IMMEDIATE
 
-\ ---- comandos compactos (a IA no mesmo canal; o receptor esta no nucleo) ----
-\ COMPACT-MAX: maior conteudo de um pacote, em bytes (1 a 255). Parametro do
-\ bloco 0: 128 TO COMPACT-MAX. Pacote maior e descartado sem resposta.
+\ ---- compact commands (the AI on the same channel; the receiver is in the core) ----
+\ COMPACT-MAX: largest packet content, in bytes (1 to 255). A block 0
+\ parameter: 128 TO COMPACT-MAX. A larger packet is dropped with no reply.
 64 VALUE COMPACT-MAX
 
-\ (BOOT): o boot chama por ultimo; executa o bloco 0 do arquivo de blocos,
-\ se ele existir. Nao cria arquivo. Um erro e mostrado e o prompt aparece.
+\ (BOOT): boot calls it last; it runs block 0 of the block file,
+\ if it exists. It creates no file. An error is shown and the prompt appears.
 : (BOOT)  ( -- )
   (BLK-FILE) COUNT R/O BIN OPEN-FILE IF DROP EXIT THEN
   DUP FILE-SIZE THROW DROP SWAP CLOSE-FILE THROW  1024 < IF EXIT THEN
   0 BLOCK (BLK0-COPY) 1024 MOVE
   (BLK0-COPY) ['] (BLK0-RUN) CATCH ?DUP IF NIP (BLK0-ERROR) -259 THROW THEN ;
 
-\ ---- 13.BE (09/12/2026): o que a placa faz quando espera (prompt, MS, PAUSE). 0 = nada. ----
-\ Guarda um xt; o modulo PEERS poe aqui o atendimento dos vizinhos. Ultima palavra da Base:
-\ nao muda o codigo AIA-BYTE de nenhuma palavra anterior.
+\ ---- 13.BE (9 Dec 2026): what the board does while it waits (prompt, MS, PAUSE). 0 = nothing. ----
+\ Holds an xt; the PEERS module puts here the service for its neighbours. Last word of the base:
+\ it does not change the AIA-BYTE code of any earlier word.
 VARIABLE IDLE-HOOK  0 IDLE-HOOK !

@@ -23,10 +23,10 @@ The `RMT` extension generates and reads pulses with exact timing, with an option
 
 | Word | What it does |
 |---|---|
-| `RMT-TX-SETUP ( hz duty% pino -- )` | prepares sending; hz = 0 without a carrier (duty% from 1 to 99 anyway: `0 50 pino`) |
+| `RMT-TX-SETUP ( hz duty% pin -- )` | prepares sending; hz = 0 without a carrier (duty% from 1 to 99 anyway: `0 50 pin`) |
 | `RMT-SEND ( a n -- )` | sends n cells: +µs high level, -µs low level |
 | `RMT-TX-OFF` | turns sending off |
-| `RMT-RX-SETUP ( fim-us pino -- )` | prepares reception |
+| `RMT-RX-SETUP ( end-us pin -- )` | prepares reception |
 | `RMT-LISTEN` | starts listening for a frame |
 | `RMT-READ ( a cap -- n flag )` | flag -1: a frame of n cells arrived |
 | `RMT-RX-OFF` | turns reception off |
