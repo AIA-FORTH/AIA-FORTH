@@ -4,6 +4,8 @@
 
 Cada exemplo daqui pode ser pedido a uma IA: entregue a ela o arquivo para IA da sua placa ([Guia para IA](guia-para-ia.md#como-pôr-a-sua-ia-para-programar)) e descreva o que quer.
 
+**O fonte destes programas:** [pasta dos fontes](../../source/README.pt-BR.md).
+
 ## NOVA: um jogo inteiro dentro do ESP32
 
 Um jogo de nave em cinco partes: abertura, cinturão de asteroides, pouso, nave-mãe e fim com recorde.

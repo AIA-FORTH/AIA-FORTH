@@ -30,6 +30,8 @@ In another comparison, with both queens programs written by us using the same me
 > also the files in the NAND memory (apps, programs, conversations and photos). The installer copies both. Step by step:
 > [backup, installation and restore](docs/en/mosaico-howto.md). The backup contains the Wi-Fi passwords: keep it somewhere safe.
 
+**Read the programs:** [Pong, the modules, the examples and the benchmarks](source/README.md), all as source code.
+
 ## What you can do
 
 - **Fix things in seconds:** send only the corrected word. Everything else stays as it was. No rebuilding, no reflashing.
@@ -81,7 +83,7 @@ AIA-FORTH is distributed in components:
 | Component | How it is distributed | License |
 |---|---|---|
 | Firmware (system core) | precompiled binary for each board | [free for personal use, study and research; commercial use with permission](LICENSE.md) |
-| Forth base, modules, examples and measurement programs | [source code in this repository](source) | [MIT](LICENSE-MIT.txt) |
+| Forth base, modules, examples and measurement programs | [source code in this repository](source/README.md) | [MIT](LICENSE-MIT.txt) |
 | Documentation | in this repository | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | AIA-BYTE protocol specification | in this repository | open: any client, AI or tool may implement it |
 

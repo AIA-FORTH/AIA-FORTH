@@ -5,6 +5,8 @@ English · [Português](../pt-BR/mosaico-ia-da-placa.md)
 The ESP-Mosaico has its own AI, from Espressif. With AIA-FORTH installed, it writes, tests on the board itself, fixes and saves Forth
 programs. This page shows how to ask so that the program comes out **right** and **fast**. Everything here was done on a real board.
 
+**The programs, as source code:** [source folder](../../source/README.md).
+
 ## The instructions it follows
 
 The AIA-FORTH firmware already gives the board's AI the instructions, the guide and the glossary: nothing to install or paste. The text it

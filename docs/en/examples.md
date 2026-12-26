@@ -4,6 +4,8 @@ English · [Português](../pt-BR/exemplos.md)
 
 Each example here can be requested from an AI: give it the AI file for your board ([AI guide](ai-guide.md#how-to-put-your-ai-to-work-programming)) and describe what you want.
 
+**The source of these programs:** [source folder](../../source/README.md).
+
 ## NOVA: a whole game inside the ESP32
 
 A spaceship game in five parts: opening, asteroid belt, landing, mothership and an ending with the high score.
