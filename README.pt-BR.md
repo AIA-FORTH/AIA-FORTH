@@ -80,14 +80,14 @@ O AIA-FORTH é distribuído em componentes:
 
 | Componente | Forma de distribuição | Licença |
 |---|---|---|
-| Firmware (núcleo do sistema) | binário pré-compilado para cada placa | gratuito para uso pessoal; uso comercial mediante licença |
-| Base em Forth, módulos, exemplos e programas de medição | código-fonte neste repositório | MIT |
-| Documentação | neste repositório | [A PREENCHER] |
+| Firmware (núcleo do sistema) | binário pré-compilado para cada placa | [grátis para uso pessoal, estudo e pesquisa; uso comercial com autorização](LICENSE.md) |
+| Base em Forth, módulos, exemplos e programas de medição | código-fonte neste repositório | [MIT](LICENSE-MIT.txt) |
+| Documentação | neste repositório | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br) |
 | Especificação do protocolo AIA-BYTE | neste repositório | aberta: qualquer cliente, IA ou ferramenta pode implementá-la |
 
 O que você escreve em Forth (palavras, módulos e aplicações) é seu e não precisa ser publicado.
 
-Licenciamento comercial: aiaforth.dev@gmail.com
+**Firmware:** grátis para uso pessoal, estudo e pesquisa. Para uso comercial, peça autorização: aiaforth.dev@gmail.com. Autorização não significa pagamento: para microempresas e projetos pequenos, ela pode ser gratuita.
 
 ## Em boa companhia
 
