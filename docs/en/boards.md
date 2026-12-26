@@ -349,7 +349,7 @@ The full presentation, with performance, apps and the board's AI: [AIA-FORTH on 
 | Feature | On the Mosaico |
 |---|---|
 | Full Forth: base, modules, `NEEDS`, `INSTALL`, `RELOAD`, `UNINSTALL` | yes |
-| `COMPILE-NATIVE`: RISC-V machine code generated on the board itself | yes, since v19 (December 23, 2026); 72 KB for the code. `COMPILE-NATIVE BASE`: not tested |
+| `COMPILE-NATIVE`: RISC-V machine code generated on the board itself | yes; 72 KB for the code. `COMPILE-NATIVE BASE`: not tested |
 | Overlay, `RUN` and `CHAIN` | not checked on this board |
 | GPIO, ADC and PWM | yes, on the side connector pins |
 | Radio between boards (`PEERS` and `PEERS-CALL`, ESP-NOW) | yes |
@@ -365,7 +365,7 @@ The full presentation, with performance, apps and the board's AI: [AIA-FORTH on 
 - With the AIA-FORTH editor on the PC.
 - With the board's own AI, which writes, tests and saves AIA-FORTH programs.
 
-**Apps:** the AIA-FORTH app in the menu lists the `.fs` files and runs each one with a tap. The **+ ICON** button puts a program in the menu as an app of its own (tap again to remove). Each app has its own icons, which the owner changes through the board's page.
+**Apps:** the AIA-FORTH app in the menu lists the `.fs` files and runs each one with a tap. The **+ ICON** button puts a program in the menu as an app of its own (tap again to remove). There are 10 places for your programs, on two screens of the menu, and each one can have its own drawing. [How to do it](mosaico.md#apps-with-icons).
 
 ### 4. Side connector pins
 

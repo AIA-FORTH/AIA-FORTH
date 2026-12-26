@@ -43,6 +43,16 @@ somewhere safe.
 | More than one board plugged in | `instalar.bat --port COM9` |
 | New ESP32, nothing to keep | `instalar.bat --no-copy` |
 
+### Choosing the modules (ESP32)
+
+Before writing, `instalar.bat` shows the modules in the package and how much memory each one takes. You choose; it does the math and tells you what fits:
+
+- **at boot:** the module is ready as soon as the board turns on;
+- **outside:** it is stored in flash and enters memory only when used (`OVERLAY`);
+- **does not fit:** it shows how much is missing, and does not write it.
+
+Whatever a module needs comes along, and you are told about any resource the board does not have. To choose later or change your mind, run `modulos.bat`. To see only the math, with no board: `modulos.bat --plan esp32`. Your own modules join the list if they are in the `meus-modulos` folder.
+
 ## First word
 
 Open the shortcut **AIA-FORTH (editor)**, choose on the bottom bar the PC (`aia-forth.exe`) or the **Board on COMx**, and type:
@@ -58,6 +68,8 @@ The answer is `5  ok`. On the Mosaico, also on the USB console: `forth 2 3 + .`,
 1. **Write** the program in the editor.
 2. **Test it on the PC, without a board:** choose the PC (`aia-forth.exe`) on the bottom bar. It is the same AIA-FORTH as on the board.
 3. **Send it to the board** when it works.
+
+Both editors, the window one and the browser one, **read back what they sent and check it**: you see a message saying the copy is the same. If you press Stop in the middle of sending, the half-sent module is discarded and the previous version remains.
 
 ## What now?
 

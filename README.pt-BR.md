@@ -12,7 +12,7 @@
 
 ## No ESP-Mosaico, da Espressif
 
-O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA da própria placa escreve, testa, corrige e salva programas em Forth, que viram aplicativos com ícone na tela.
+O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA da própria placa escreve, testa, corrige e salva programas em Forth, que viram aplicativos na tela, com ícone desenhado por ela.
 
 | 8 rainhas, 92 soluções, no Mosaico | Tempo |
 |---|---:|

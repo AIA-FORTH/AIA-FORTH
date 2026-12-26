@@ -36,6 +36,8 @@ Tempos em milissegundos; menor é melhor.
 
 Neste cálculo, o nativo é 16,7 vezes mais rápido que o Lua. Os dois programas, o que o teste não mede e a memória de cada um: [Mosaico](mosaico.md#desempenho-o-mesmo-cálculo-em-aia-forth-e-em-lua).
 
+Com programas escritos pela IA da própria placa, sem nenhuma correção nossa, a diferença é menor: 74,8 ms no nativo, 227,6 no Lua e 256,7 no interpretado. [Detalhes](mosaico.md#os-mesmos-programas-escritos-pela-ia-da-placa).
+
 ## ESP32-C3
 
 Ainda sem tabela: as medidas com o gerador de código novo, de 23/12/2026, não foram feitas nessa placa.

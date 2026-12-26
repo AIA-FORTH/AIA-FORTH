@@ -349,7 +349,7 @@ A apresentação completa, com desempenho, aplicativos e a IA da placa: [AIA-FOR
 | Recurso | No Mosaico |
 |---|---|
 | Forth completo: base, módulos, `NEEDS`, `INSTALL`, `RELOAD`, `UNINSTALL` | sim |
-| `COMPILE-NATIVE`: código de máquina RISC-V gerado na própria placa | sim, desde a v19 (23/12/2026); 72 KB para o código. `COMPILE-NATIVE BASE`: não testado |
+| `COMPILE-NATIVE`: código de máquina RISC-V gerado na própria placa | sim; 72 KB para o código. `COMPILE-NATIVE BASE`: não testado |
 | Overlay, `RUN` e `CHAIN` | não conferidos nesta placa |
 | GPIO, ADC e PWM | sim, nos pinos dos encaixes laterais |
 | Rádio entre placas (`PEERS` e `PEERS-CALL`, ESP-NOW) | sim |
@@ -365,7 +365,7 @@ A apresentação completa, com desempenho, aplicativos e a IA da placa: [AIA-FOR
 - Pelo editor AIA-FORTH no PC.
 - Pela IA da própria placa, que escreve, testa e salva programas em AIA-FORTH.
 
-**Aplicativos:** o aplicativo AIA-FORTH no menu lista os `.fs` e roda cada um com um toque. O botão **+ ÍCONE** põe um programa como aplicativo próprio no menu (tocar de novo tira). Cada aplicativo tem os próprios ícones, que o dono troca pela página da placa.
+**Aplicativos:** o aplicativo AIA-FORTH no menu lista os `.fs` e roda cada um com um toque. O botão **+ ÍCONE** põe um programa como aplicativo próprio no menu (tocar de novo tira). São 10 lugares para os seus programas, em duas telas do menu, e cada um pode ter o próprio desenho. [Como fazer](mosaico.md#aplicativos-com-ícone).
 
 ### 4. Pinos dos encaixes laterais
 

@@ -42,6 +42,16 @@ a chave da IA, os aplicativos e as conversas ficam. A cópia da flash tem as sen
 | Mais de uma placa ligada | `instalar.bat --port COM9` |
 | ESP32 nova, sem nada a guardar | `instalar.bat --no-copy` |
 
+### Escolher os módulos (ESP32)
+
+Antes de gravar, o `instalar.bat` mostra os módulos do pacote e quanto da memória cada um ocupa. Você escolhe; ele faz a conta e diz o que cabe:
+
+- **no boot:** o módulo já está pronto quando a placa liga;
+- **de fora:** fica guardado na flash e entra na memória só quando for usado (`OVERLAY`);
+- **não cabe:** mostra quanto falta, e não grava.
+
+O que um módulo precisa entra junto, e recurso que a placa não tem é avisado. Para escolher depois ou mudar, rode o `modulos.bat`. Para ver só a conta, sem placa: `modulos.bat --plan esp32`. Os seus módulos entram na lista se estiverem na pasta `meus-modulos`.
+
 ## Primeira palavra
 
 Abra o atalho **AIA-FORTH (editor)**, escolha na barra de baixo o PC (`aia-forth.exe`) ou a **Placa na COMx**, e digite:
@@ -57,6 +67,8 @@ A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou
 1. **Escreva** o programa no editor.
 2. **Teste no PC, sem placa:** escolha o PC (`aia-forth.exe`) na barra de baixo. É o mesmo AIA-FORTH da placa.
 3. **Mande para a placa** quando funcionar.
+
+Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e conferem**: aparece `Lido de volta e conferido: igual`. Se você apertar Parar no meio do envio, o módulo pela metade é descartado e vale a versão anterior.
 
 ## E agora?
 

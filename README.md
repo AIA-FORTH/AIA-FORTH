@@ -12,7 +12,7 @@ English · [Português](README.pt-BR.md)
 
 ## On Espressif's ESP-Mosaico
 
-AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's own AI writes, tests, fixes and saves programs in Forth, which become apps with icons on the screen.
+AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's own AI writes, tests, fixes and saves programs in Forth, which become apps on the screen, with an icon it draws itself.
 
 | 8 queens, 92 solutions, on the Mosaico | Time |
 |---|---:|

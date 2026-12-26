@@ -7,7 +7,7 @@ O AIA-FORTH roda **dentro do firmware de fábrica** do ESP-Mosaico (ESP32-S31, R
 | | |
 |---|---|
 | Firmware da Espressif | 0.6.0 |
-| Firmware do AIA-FORTH medido aqui | v19, gravado em 23/12/2026 |
+| Firmware do AIA-FORTH | v21, gravado e testado na placa em 23/12/2026 |
 | Memória do Forth | 128 KB, na PSRAM |
 | Espaço para código de máquina | 72 KB |
 | Onde ficam os programas | na memória NAND, pasta `/aia` |
@@ -25,6 +25,8 @@ As 8 rainhas, com as 92 soluções, pelo mesmo método nas duas linguagens. Só 
 | Lua do firmware de fábrica | 12 | 306,5 ms | 306,2 e 334,6 |
 
 Neste cálculo, o código nativo é **16,7 vezes mais rápido que o Lua** e 9,9 vezes mais rápido que o AIA-FORTH interpretado. É um teste só, de contas e laços: não diz nada sobre desenho na tela, rede ou som. Na versão anterior (v17), sem código nativo, o Lua ganhava: 325 ms contra 485 ms.
+
+Repetido no mesmo dia com a v21: 19,25 ms no nativo e 305,2 ms no Lua.
 
 O programa em AIA-FORTH:
 
@@ -85,6 +87,20 @@ forth 20 BENCH
 
 `BENCH` mostra o tempo total e o número de soluções (92). Divida o tempo pelo número de voltas.
 
+### Os mesmos programas, escritos pela IA da placa
+
+Os números acima são de programas feitos com cuidado para a comparação. E quando quem escreve é a IA do Mosaico? Em 23/12/2026, com a v20, ela recebeu o mesmo pedido para as duas linguagens. Os programas foram medidos sem nenhuma mudança e sem pedido de correção:
+
+| 8 rainhas, programas da IA | Mediana (12 medidas) | Menor e maior |
+|---|---:|---:|
+| **AIA-FORTH nativo** | **74,8 ms** | 74,0 e 77,8 |
+| Lua | 227,6 ms | 222,2 e 229,8 |
+| AIA-FORTH interpretado | 256,7 ms | 256,0 e 259,0 |
+
+- **Rodando,** o nativo ganha do Lua por 3 vezes. Sem o `COMPILE-NATIVE`, o Lua ganha por pouco.
+- **Para escrever,** o Lua foi mais fácil para ela: 15,5 s, contra 50,8 s do AIA-FORTH, em que errou duas vezes e corrigiu sozinha.
+- **Tamanho:** o arquivo em Lua é menor (456 contra 555 bytes); carregado, o AIA-FORTH ocupa menos RAM (668 contra 1.509 bytes). O código nativo gasta mais 1.216 bytes de flash, medidos no emulador.
+
 ### Memória
 
 Os dois sistemas gastam memória de jeitos diferentes, e no total o Lua gasta menos no Mosaico. Medido em 23/12/2026, com o firmware v17:
@@ -102,6 +118,7 @@ Os dois sistemas gastam memória de jeitos diferentes, e no total o Lua gasta me
 - **Uma palavra solta** (`COMPILE-NATIVE SOLVE`) fica nativa até o Forth recomeçar.
 - **Um módulo** (`COMPILE-NATIVE nome`) fica gravado e volta nativo depois de desligar. Conferido na placa: 19,0 ms nas 8 rainhas, antes e depois de reiniciar.
 - **Os erros continuam erros.** Uma palavra nativa com a pilha vazia dá -4, e o Forth segue vivo.
+- **Recursão sem saída também para.** Desde a v21, `: F RECURSE ;` dá -5 em nativo, como no interpretado; antes, travava a placa.
 - **Um laço sem fim para** com a ferramenta `aia_forth_stop`, também em código nativo.
 - Se a placa cair por um erro grave, os módulos rodam interpretados na partida seguinte.
 
@@ -115,7 +132,7 @@ O gerador de código é o da família RISC-V, o mesmo da ESP32-C3. Como usar: [G
 
 ### A IA da placa programa em Forth
 
-O firmware entrega à IA do Mosaico o guia, o glossário e quatro ferramentas:
+O firmware entrega à IA do Mosaico o guia, o glossário e cinco ferramentas:
 
 | Ferramenta | O que faz |
 |---|---|
@@ -123,6 +140,7 @@ O firmware entrega à IA do Mosaico o guia, o glossário e quatro ferramentas:
 | `aia_forth_stop` | para um programa que ainda está rodando |
 | `aia_forth_restart` | recomeça o Forth |
 | `aia_forth_app_save` | salva o programa como aplicativo com ícone |
+| `aia_forth_app_menu` | mostra os aplicativos salvos e põe ou tira cada um do menu |
 
 Assim ela escreve, testa na própria placa, lê o erro, corrige e só então salva. O pedido abaixo foi colado no Web Chat do Mosaico em 22/12/2026:
 
@@ -164,16 +182,38 @@ MAIN
 
 ## Aplicativos com ícone
 
-Um programa em Forth vira aplicativo de dois jeitos: o botão **+ ÍCONE**, ao lado do arquivo na lista do AIA-FORTH (tocar de novo tira), ou a ferramenta `aia_forth_app_save` da IA.
+Um programa em Forth vira aplicativo de três jeitos:
 
-- **Onde aparecem:** na terceira página da tela principal, que tem cinco lugares, ao lado do Interaction. Os que passam de cinco ficam na tela **Works**, aba *Installed*, junto com os aplicativos em Lua.
-- **Ícone:** cada aplicativo tem a própria cópia, que o dono troca pela página da placa.
+1. **Na tela:** o botão **+ ÍCONE**, ao lado do arquivo na lista do AIA-FORTH (tocar de novo tira).
+2. **Pela IA da placa:** a ferramenta `aia_forth_app_save`.
+3. **Em Forth:** `S" game.fs" S" game.icon" SAVE-APP`. O primeiro nome é o programa, na pasta `/aia`; o segundo, o desenho do ícone. No editor do PC, é o comando *Pôr este programa no menu do Mosaico*.
+
+### O menu: 11 lugares
+
+O menu tem **quatro telas**; arraste para o lado. Os programas em Forth começam na terceira, ao lado do Interaction, e seguem para a quarta. São 11 lugares: um do aplicativo AIA-FORTH e 10 dos seus programas.
+
+- **Menu cheio não perde programa.** Um programa novo da IA fica salvo, fora do menu, e a resposta avisa. Tire um do menu para pôr outro.
+- **Salvar de novo** o mesmo programa não gasta outro lugar.
+- **Todos os salvos**, dentro ou fora do menu, aparecem na lista do aplicativo AIA-FORTH.
+- **Ao abrir**, o programa começa com a pilha vazia: o que ficou esquecido no console não atrapalha.
 - **Sair:** arraste para cima a partir da barrinha de baixo, como nos aplicativos de fábrica.
 - **Remover:** `remove_app`, o caminho normal do Mosaico.
 
+### Desenhar o ícone
+
+O desenho é um arquivo de texto, com as mesmas palavras da tela, numa área de 96 × 96 pontos:
+
+```forth
+1 SCREEN-CLEAR
+20 20 56 56 14 SCREEN-RECT
+36 36 24 24 4 SCREEN-RECT
+```
+
+Guarde como `game.icon`, ao lado do `game.fs`. A IA da placa também desenha. Sem desenho, ou com defeito nele, vale o logo do AIA-FORTH. Só `SCREEN-CLEAR` e `SCREEN-RECT` são lidas: o arquivo não roda como programa, então um desenho errado não trava a placa.
+
 ## Tela e toque
 
-A tela do Forth tem 320 × 240 pontos e 16 cores; a placa amplia para a tela de verdade. São as mesmas palavras da [tela virtual](glossario.md) das outras placas, mais `SCREEN-TOUCH`.
+A tela do Forth tem 320 × 240 pontos e 16 cores; a placa amplia para a tela de verdade. São as mesmas palavras da [tela virtual](glossario.md#29-tela-e-toque) das outras placas, mais `SCREEN-TOUCH`.
 
 | Palavra | O que faz |
 |---|---|
@@ -237,15 +277,17 @@ O instalador confere a versão do firmware, copia a flash inteira duas vezes, co
 - **Voltar ao que era antes:** `restaurar.bat`, a partir da cópia.
 - **Tirar só o ícone e as instruções da IA:** `forth --uninstall`. Para trazer de volta: `forth --reinstall`.
 
-**Copie os seus arquivos antes de gravar.** Em 23/12/2026, depois de uma gravação de firmware, a memória dos aplicativos e das conversas (NAND) voltou vazia, e os arquivos vieram de volta da cópia feita antes. Baixe os seus pela página da placa.
+**Os seus arquivos.** Aplicativos, programas, conversas e fotos ficam em outra memória, a NAND, fora da cópia da flash. O instalador copia esses arquivos pelo Wi-Fi antes de gravar, confere depois e devolve se faltar algum. Por isso, ligue o Mosaico na mesma rede do computador antes de começar.
+
+Por que tanto cuidado: o firmware de fábrica formata a NAND quando não consegue abri-la, e isso acontece depois de uns 128 MB gravados, com ou sem o AIA-FORTH. Reproduzimos a causa no PC, com o mesmo código, e o firmware do AIA-FORTH a corrige desde a v20. Quem voltar a um firmware anterior perde a correção: copie os arquivos antes.
 
 ## O que ainda falta
 
-| Assunto | Situação em 23/12/2026 |
+| Assunto | Situação em 26/12/2026 |
 |---|---|
-| `COMPILE-NATIVE` no pacote do instalador | funciona na placa com a v19; o pacote ainda leva a versão anterior |
+| pacote do instalador com a v21 | pronto e testado no PC, com placa simulada; falta instalar por ele numa placa de verdade |
+| mensagens da placa em português | o firmware do Mosaico só existe com mensagens em inglês |
 | `COMPILE-NATIVE BASE` | não testado na placa |
-| código nativo em programa com tela e rádio, ou feito pela IA da placa | não testado |
 | overlay, `RUN` e `CHAIN` | não conferidos no Mosaico |
-| ícone desenhado pela IA | feito, mas não testado na placa; fora da v19 |
+| editor do navegador, pelo cabo | testado só com o Mosaico imitado no PC |
 | I2C, Wi-Fi, MQTT e BLE pelo Forth | as palavras existem e dão -310 |

@@ -7,7 +7,7 @@ AIA-FORTH runs **inside the factory firmware** of the ESP-Mosaico (ESP32-S31, RI
 | | |
 |---|---|
 | Espressif firmware | 0.6.0 |
-| AIA-FORTH firmware measured here | v19, installed on December 23, 2026 |
+| AIA-FORTH firmware | v21, installed and tested on the board on December 23, 2026 |
 | Forth memory | 128 KB, in PSRAM |
 | Room for machine code | 72 KB |
 | Where programs live | in the NAND memory, `/aia` folder |
@@ -25,6 +25,8 @@ The 8 queens, all 92 solutions, with the same method in both languages. Calculat
 | Lua from the factory firmware | 12 | 306.5 ms | 306.2 and 334.6 |
 
 In this calculation, native code is **16.7 times faster than Lua** and 9.9 times faster than interpreted AIA-FORTH. It is a single test, of arithmetic and loops: it says nothing about drawing on the screen, networking or sound. In the previous version (v17), without native code, Lua won: 325 ms against 485 ms.
+
+Repeated on the same day with v21: 19.25 ms native and 305.2 ms in Lua.
 
 The program in AIA-FORTH:
 
@@ -85,6 +87,20 @@ forth 20 BENCH
 
 `BENCH` shows the total time and the number of solutions (92). Divide the time by the number of rounds.
 
+### The same programs, written by the board's AI
+
+The numbers above come from programs written carefully for the comparison. What if the Mosaico's own AI writes them? On December 23, 2026, with v20, it was given the same request for both languages. The programs were measured with no change at all and no request for fixes:
+
+| 8 queens, programs by the AI | Median (12 measurements) | Lowest and highest |
+|---|---:|---:|
+| **AIA-FORTH native** | **74.8 ms** | 74.0 and 77.8 |
+| Lua | 227.6 ms | 222.2 and 229.8 |
+| AIA-FORTH interpreted | 256.7 ms | 256.0 and 259.0 |
+
+- **Running,** native code beats Lua by 3 times. Without `COMPILE-NATIVE`, Lua wins by a little.
+- **Writing it** was easier for the AI in Lua: 15.5 s, against 50.8 s in AIA-FORTH, where it made two mistakes and fixed them by itself.
+- **Size:** the Lua file is smaller (456 against 555 bytes); once loaded, AIA-FORTH takes less RAM (668 against 1,509 bytes). Native code uses another 1,216 bytes of flash, measured in the emulator.
+
 ### Memory
 
 The two systems use memory in different ways, and overall Lua uses less on the Mosaico. Measured on December 23, 2026, with firmware v17:
@@ -102,6 +118,7 @@ The two systems use memory in different ways, and overall Lua uses less on the M
 - **A loose word** (`COMPILE-NATIVE SOLVE`) stays native until Forth restarts.
 - **A module** (`COMPILE-NATIVE name`) is stored and comes back native after power-off. Checked on the board: 19.0 ms for the 8 queens, before and after restarting.
 - **Errors are still errors.** A native word with an empty stack gives -4, and Forth stays alive.
+- **Endless recursion stops too.** Since v21, `: F RECURSE ;` gives -5 in native code, just as when interpreted; before, it froze the board.
 - **An endless loop stops** with the `aia_forth_stop` tool, in native code too.
 - If the board goes down because of a serious error, modules run interpreted on the next start.
 
@@ -115,7 +132,7 @@ The code generator is the RISC-V family one, the same as on the ESP32-C3. How to
 
 ### The board's AI programs in Forth
 
-The firmware gives the Mosaico's AI the guide, the glossary and four tools:
+The firmware gives the Mosaico's AI the guide, the glossary and five tools:
 
 | Tool | What it does |
 |---|---|
@@ -123,6 +140,7 @@ The firmware gives the Mosaico's AI the guide, the glossary and four tools:
 | `aia_forth_stop` | stops a program that is still running |
 | `aia_forth_restart` | restarts Forth |
 | `aia_forth_app_save` | saves the program as an app with an icon |
+| `aia_forth_app_menu` | lists the saved apps and puts each one on the menu or takes it off |
 
 So it writes, tests on the board itself, reads the error, fixes it and only then saves. The request below was pasted into the Mosaico's Web Chat on December 22, 2026:
 
@@ -164,16 +182,38 @@ MAIN
 
 ## Apps with icons
 
-A Forth program becomes an app in two ways: the **+ ICON** button next to the file in the AIA-FORTH list (tap again to remove), or the AI's `aia_forth_app_save` tool.
+A Forth program becomes an app in three ways:
 
-- **Where they appear:** on the third page of the main screen, which has five places, next to Interaction. Beyond five, they go to the **Works** screen, *Installed* tab, together with the Lua apps.
-- **Icon:** each app has its own copy, which the owner changes through the board's page.
-- **Leaving:** drag up from the small bar at the bottom, as in the factory apps.
-- **Removing:** `remove_app`, the Mosaico's normal way.
+1. **On the screen:** the **+ ICON** button, next to the file in the AIA-FORTH list (tap again to remove).
+2. **Through the board's AI:** the `aia_forth_app_save` tool.
+3. **In Forth:** `S" game.fs" S" game.icon" SAVE-APP`. The first name is the program, in the `/aia` folder; the second is the icon drawing. In the PC editor, it is the command *Put this program in the Mosaico menu*.
+
+### The menu: 11 places
+
+The menu has **four screens**; swipe sideways. Forth programs start on the third one, next to Interaction, and continue on the fourth. There are 11 places: one for the AIA-FORTH app and 10 for your programs.
+
+- **A full menu does not lose programs.** A new program from the AI is saved, off the menu, and the answer says so. Take one off the menu to make room.
+- **Saving the same program again** does not use another place.
+- **Every saved program**, on or off the menu, appears in the list of the AIA-FORTH app.
+- **When opened**, the program starts with an empty stack: whatever was left behind in the console does not get in the way.
+- **Leaving:** swipe up from the small bar at the bottom, as in the factory apps.
+- **Removing:** `remove_app`, the normal Mosaico way.
+
+### Drawing the icon
+
+The drawing is a text file that uses the same words as the screen, in an area of 96 × 96 points:
+
+```forth
+1 SCREEN-CLEAR
+20 20 56 56 14 SCREEN-RECT
+36 36 24 24 4 SCREEN-RECT
+```
+
+Save it as `game.icon`, next to `game.fs`. The board's AI can draw too. With no drawing, or a faulty one, the AIA-FORTH logo is used. Only `SCREEN-CLEAR` and `SCREEN-RECT` are read: the file does not run as a program, so a bad drawing cannot freeze the board.
 
 ## Screen and touch
 
-The Forth screen has 320 × 240 points and 16 colors; the board scales it to the real screen. These are the same words as the [virtual screen](glossary.md) of the other boards, plus `SCREEN-TOUCH`.
+The Forth screen has 320 × 240 points and 16 colors; the board scales it to the real screen. These are the same words as the [virtual screen](glossary.md#29-screen-and-touch) of the other boards, plus `SCREEN-TOUCH`.
 
 | Word | What it does |
 |---|---|
@@ -237,15 +277,17 @@ The installer checks the firmware version, copies the whole flash twice, compare
 - **Going back to what it was:** `restaurar.bat`, from the copy.
 - **Removing only the icon and the AI instructions:** `forth --uninstall`. To bring them back: `forth --reinstall`.
 
-**Copy your files before writing firmware.** On December 23, 2026, after a firmware write, the memory that holds the apps and conversations (NAND) came back empty, and the files were restored from the copy made beforehand. Download yours through the board's page.
+**Your files.** Apps, programs, conversations and photos live in another memory, the NAND, outside the flash copy. The installer copies these files over Wi-Fi before writing, checks them afterwards and puts them back if any is missing. So connect the Mosaico to the same network as the computer before you start.
+
+Why so careful: the factory firmware formats the NAND when it cannot open it, and that happens after about 128 MB have been written, with or without AIA-FORTH. We reproduced the cause on the PC, with the same code, and the AIA-FORTH firmware has fixed it since v20. Going back to an earlier firmware loses the fix: copy your files first.
 
 ## What is still missing
 
-| Subject | Status on December 23, 2026 |
+| Subject | Status on December 26, 2026 |
 |---|---|
-| `COMPILE-NATIVE` in the installer package | works on the board with v19; the package still carries the previous version |
+| installer package with v21 | ready and tested on the PC, with a simulated board; installing through it on a real board is still to be done |
+| board messages in Portuguese | the Mosaico firmware only exists with messages in English |
 | `COMPILE-NATIVE BASE` | not tested on the board |
-| native code in programs with screen and radio, or made by the board's AI | not tested |
 | overlay, `RUN` and `CHAIN` | not checked on the Mosaico |
-| icon drawn by the AI | made, but not tested on the board; not in v19 |
+| browser editor, over the cable | tested only with a simulated Mosaico on the PC |
 | I2C, Wi-Fi, MQTT and BLE from Forth | the words exist and give -310 |
