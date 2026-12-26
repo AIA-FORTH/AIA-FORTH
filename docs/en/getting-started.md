@@ -5,6 +5,12 @@ English · [Português](../pt-BR/comece.md)
 Version 1.0 installs on **Windows** (10 or newer, 64-bit), on two boards: **ESP32** and **ESP-Mosaico**
 (ESP32-S31). Each has its own package. ESP32-C3, Arduino Nano RP2040 Connect and Linux come later.
 
+> [!WARNING]
+> **The ESP-Mosaico installer has not been tested on a real board yet**, only on the computer, with a simulated board.
+> If you want to use it anyway, **back up your ESP-Mosaico first**: the whole flash (16 MB) and also your files in the
+> NAND memory (apps, programs, conversations and photos), which are not part of the flash copy.
+> The flash copy contains the Wi-Fi passwords: keep it somewhere safe.
+
 ## What you need
 
 - A USB **data** cable (some cables only charge).

@@ -22,6 +22,12 @@ O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA
 
 Só o cálculo, mesmo método, mediana; firmware v19, 23/12/2026. [Os dois programas, a memória e os limites](docs/pt-BR/mosaico.md).
 
+> [!WARNING]
+> **O instalador do ESP-Mosaico ainda não foi testado numa placa de verdade**, só no computador, com placa simulada.
+> Se quiser usar assim mesmo, **faça antes um backup do seu ESP-Mosaico**: a flash inteira (16 MB) e também os seus
+> arquivos da memória NAND (aplicativos, programas, conversas e fotos), que não entram na cópia da flash.
+> A cópia da flash contém as senhas de Wi-Fi: guarde em lugar seguro.
+
 ## O que você consegue fazer
 
 - **Corrigir em segundos:** mande só a palavra corrigida. O resto continua como estava. Sem recompilar, sem regravar.

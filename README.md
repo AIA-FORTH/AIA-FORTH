@@ -22,6 +22,12 @@ AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's o
 
 Calculation only, same method, median; firmware v19, December 23, 2026. [Both programs, the memory and the limits](docs/en/mosaico.md).
 
+> [!WARNING]
+> **The ESP-Mosaico installer has not been tested on a real board yet**, only on the computer, with a simulated board.
+> If you want to use it anyway, **back up your ESP-Mosaico first**: the whole flash (16 MB) and also your files in the
+> NAND memory (apps, programs, conversations and photos), which are not part of the flash copy.
+> The flash copy contains the Wi-Fi passwords: keep it somewhere safe.
+
 ## What you can do
 
 - **Fix things in seconds:** send only the corrected word. Everything else stays as it was. No rebuilding, no reflashing.

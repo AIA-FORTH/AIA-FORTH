@@ -5,6 +5,12 @@
 A versão 1.0 instala no **Windows** (10 ou mais novo, 64 bits), em duas placas: **ESP32** e **ESP-Mosaico**
 (ESP32-S31). Cada uma tem o seu pacote. ESP32-C3, Arduino Nano RP2040 Connect e Linux vêm depois.
 
+> [!WARNING]
+> **O instalador do ESP-Mosaico ainda não foi testado numa placa de verdade**, só no computador, com placa simulada.
+> Se quiser usar assim mesmo, **faça antes um backup do seu ESP-Mosaico**: a flash inteira (16 MB) e também os seus
+> arquivos da memória NAND (aplicativos, programas, conversas e fotos), que não entram na cópia da flash.
+> A cópia da flash contém as senhas de Wi-Fi: guarde em lugar seguro.
+
 ## Do que você precisa
 
 - Um cabo USB **de dados** (alguns cabos só carregam).

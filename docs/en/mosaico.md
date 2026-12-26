@@ -4,6 +4,12 @@ English · [Português](../pt-BR/mosaico.md)
 
 AIA-FORTH runs **inside the factory firmware** of the ESP-Mosaico (ESP32-S31, RISC-V), next to Lua. The screen, the camera, Lua, the apps and the board's AI keep working. What comes in is a language that you test word by word, that becomes machine code on the board itself, and that the Mosaico's AI already knows how to use.
 
+> [!WARNING]
+> **The ESP-Mosaico installer has not been tested on a real board yet**, only on the computer, with a simulated board.
+> If you want to use it anyway, **back up your ESP-Mosaico first**: the whole flash (16 MB) and also your files in the
+> NAND memory (apps, programs, conversations and photos), which are not part of the flash copy.
+> The flash copy contains the Wi-Fi passwords: keep it somewhere safe.
+
 | | |
 |---|---|
 | Espressif firmware | 0.6.0 |

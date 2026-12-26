@@ -4,6 +4,12 @@
 
 O AIA-FORTH roda **dentro do firmware de fábrica** do ESP-Mosaico (ESP32-S31, RISC-V), ao lado do Lua. A tela, a câmera, o Lua, os aplicativos e a IA da placa continuam funcionando. O que entra de novo é uma linguagem que se testa palavra por palavra, vira código de máquina na própria placa e que a IA do Mosaico já sabe usar.
 
+> [!WARNING]
+> **O instalador do ESP-Mosaico ainda não foi testado numa placa de verdade**, só no computador, com placa simulada.
+> Se quiser usar assim mesmo, **faça antes um backup do seu ESP-Mosaico**: a flash inteira (16 MB) e também os seus
+> arquivos da memória NAND (aplicativos, programas, conversas e fotos), que não entram na cópia da flash.
+> A cópia da flash contém as senhas de Wi-Fi: guarde em lugar seguro.
+
 | | |
 |---|---|
 | Firmware da Espressif | 0.6.0 |
