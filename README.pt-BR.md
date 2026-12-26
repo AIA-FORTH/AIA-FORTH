@@ -6,21 +6,23 @@
 
 [English](README.md) · Português
 
-<!-- GIF real: editor + placa, uma palavra testada, corrigida e guardada; troca de uma fase do NOVA para a próxima. [A PREENCHER] -->
-
 **Você não precisa conhecer Forth. Com o arquivo para IA, a sua IA conhece.**
 
 ## No ESP-Mosaico, da Espressif
 
 O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA da própria placa escreve, testa, corrige e salva programas em Forth, que viram aplicativos na tela, com ícone desenhado por ela.
 
-| 8 rainhas, 92 soluções, no Mosaico | Tempo |
-|---|---:|
-| **AIA-FORTH nativo** | **18,4 ms** |
-| AIA-FORTH interpretado | 181,7 ms |
-| Lua | 306,5 ms |
+Pedimos à IA da placa o mesmo programa nas duas linguagens e medimos, sem corrigir nada:
 
-Só o cálculo, mesmo método, mediana; firmware v19, 23/12/2026. [Os dois programas, a memória e os limites](docs/pt-BR/mosaico.md).
+| Programa escrito pela IA da placa | Lua | AIA-FORTH nativo | Diferença |
+|---|---:|---:|---:|
+| 8 rainhas, 92 soluções | 229 ms | **20 ms** | **11 vezes mais rápido** |
+| ordenar 200 números | 26 ms | **2 ms** | **13 vezes** |
+| Collatz até 2999 | 765 ms | **27 ms** | **28 vezes** |
+
+Só o cálculo, mediana, na placa, em 26/12/2026, com as instruções novas da IA, que vêm na próxima versão do firmware. [Como foi medido, os programas e os limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
+
+Em outra comparação, com os dois programas das rainhas escritos por nós com o mesmo método, em 23/12: 18,4 ms no AIA-FORTH nativo, 181,7 ms no interpretado e 306,5 ms no Lua. [Os dois programas](docs/pt-BR/mosaico.md).
 
 > [!IMPORTANT]
 > **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
@@ -45,7 +47,7 @@ Só o cálculo, mesmo método, mediana; firmware v19, 23/12/2026. [Os dois progr
 ## Comece
 
 1. Instale os pacotes do Python: `python -m pip install esptool pyserial`
-2. Baixe e descompacte o pacote do AIA-FORTH. [A PREENCHER: link da página de Releases]
+2. Baixe e descompacte o pacote do AIA-FORTH. Ele fica na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases).
 3. Ligue a placa na USB e rode `instalar.bat`.
 4. Rode `abrir_editor.bat`, escolha a placa e digite `2 3 + .` → `5  ok`
 
@@ -91,10 +93,10 @@ Licenciamento comercial: aiaforth.dev@gmail.com
 
 O Forth existe há mais de 50 anos porque muita gente não deixou a ideia morrer. Agradeço a esses projetos, em especial ao **ESP32forth**, ao **Mecrisp** e ao **zeptoforth**, que me serviram de inspiração.
 
-Segue o padrão Forth 2012, com as diferenças documentadas em [compatibilidade](docs/pt-BR/compatibilidade.md). <!-- [A PREENCHER] -->
+Segue o padrão Forth 2012, com as diferenças documentadas em [compatibilidade](docs/pt-BR/compatibilidade.md).
 
 ## Autor
 
-Criado por Fernando, de Curitiba, Brasil, que conheceu o Forth num Atari nos anos 1980 e voltou a ele décadas depois para construir um robô. Desenvolvido com a ajuda do Claude e do ChatGPT. [A história completa](docs/pt-BR/sobre.md) <!-- [A PREENCHER] -->
+Criado por Fernando, de Curitiba, Brasil, que conheceu o Forth num Atari nos anos 1980 e voltou a ele décadas depois para construir um robô. Desenvolvido com a ajuda do Claude e do ChatGPT. [A história completa](docs/pt-BR/sobre.md)
 
 Contato: aiaforth.dev@gmail.com

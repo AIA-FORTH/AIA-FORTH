@@ -6,21 +6,23 @@
 
 English · [Português](README.pt-BR.md)
 
-<!-- Real GIF: editor + board, one word tested, fixed and stored; switch from one NOVA stage to the next. [A PREENCHER] -->
-
 **You don't need to know Forth. With the AI file, your AI does.**
 
 ## On Espressif's ESP-Mosaico
 
 AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's own AI writes, tests, fixes and saves programs in Forth, which become apps on the screen, with an icon it draws itself.
 
-| 8 queens, 92 solutions, on the Mosaico | Time |
-|---|---:|
-| **AIA-FORTH native** | **18.4 ms** |
-| AIA-FORTH interpreted | 181.7 ms |
-| Lua | 306.5 ms |
+We asked the board's AI for the same program in both languages and measured them, with no corrections:
 
-Calculation only, same method, median; firmware v19, December 23, 2026. [Both programs, the memory and the limits](docs/en/mosaico.md).
+| Program written by the board's AI | Lua | AIA-FORTH native | Difference |
+|---|---:|---:|---:|
+| 8 queens, 92 solutions | 229 ms | **20 ms** | **11 times faster** |
+| sorting 200 numbers | 26 ms | **2 ms** | **13 times** |
+| Collatz up to 2999 | 765 ms | **27 ms** | **28 times** |
+
+Calculation only, median, on the board, December 26, 2026, with the AI's new instructions, which come in the next firmware version. [How it was measured, the programs and the limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
+
+In another comparison, with both queens programs written by us using the same method, on December 23: 18.4 ms in native AIA-FORTH, 181.7 ms interpreted and 306.5 ms in Lua. [Both programs](docs/en/mosaico.md).
 
 > [!IMPORTANT]
 > **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
@@ -45,7 +47,7 @@ Calculation only, same method, median; firmware v19, December 23, 2026. [Both pr
 ## Getting started
 
 1. Install the Python packages: `python -m pip install esptool pyserial`
-2. Download and unpack the AIA-FORTH package. [A PREENCHER: link da página de Releases]
+2. Download and unpack the AIA-FORTH package. It is on the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page.
 3. Plug the board into USB and run `instalar.bat`.
 4. Run `abrir_editor.bat`, choose the board and type `2 3 + .` → `5  ok`
 
@@ -91,10 +93,10 @@ Commercial licensing: aiaforth.dev@gmail.com
 
 Forth has been around for more than 50 years because many people did not let the idea die. I thank those projects, especially **ESP32forth**, **Mecrisp** and **zeptoforth**, which inspired me.
 
-It follows the Forth 2012 standard, with the differences documented in [compatibility](docs/en/compatibility.md). <!-- [A PREENCHER] -->
+It follows the Forth 2012 standard, with the differences documented in [compatibility](docs/en/compatibility.md).
 
 ## Author
 
-Created by Fernando, from Curitiba, Brazil, who met Forth on an Atari in the 1980s and came back to it decades later to build a robot. Developed with the help of Claude and ChatGPT. [The full story](docs/en/about.md) <!-- [A PREENCHER] -->
+Created by Fernando, from Curitiba, Brazil, who met Forth on an Atari in the 1980s and came back to it decades later to build a robot. Developed with the help of Claude and ChatGPT. [The full story](docs/en/about.md)
 
 Contact: aiaforth.dev@gmail.com
