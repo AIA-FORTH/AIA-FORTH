@@ -8,7 +8,7 @@ English · [Português](../pt-BR/placas.md)
 | Architecture | Xtensa | RISC-V | ARM Cortex-M0+ | RISC-V | Xtensa |
 | Full Forth: base, modules, blocks, `INSTALL`, `RELOAD`, `UNINSTALL` | ✔ | ✔ | ✔ | ✔ | |
 | `COMPILE-NATIVE`: machine code generated on the board itself | ✔ | ✔ | ✔ | ✔ | |
-| Overlay, `RUN` and `CHAIN` | ✔ | ✔ | ✔ | not checked | |
+| Overlay, `RUN` and `CHAIN` | ✔ | ✔ | ✔ | only `RUN` checked | |
 | Module catalog over the network | ✔ | ✔ | | | |
 | Wi-Fi and MQTT | ✔ | ✔ | ✔ | | |
 | Forth console over the network | ✔ | ✔ | | | |
@@ -350,7 +350,7 @@ The full presentation, with performance, apps and the board's AI: [AIA-FORTH on 
 |---|---|
 | Full Forth: base, modules, `NEEDS`, `INSTALL`, `RELOAD`, `UNINSTALL` | yes |
 | `COMPILE-NATIVE`: RISC-V machine code generated on the board itself | yes; 72 KB for the code. `COMPILE-NATIVE BASE`: not tested |
-| Overlay, `RUN` and `CHAIN` | not checked on this board |
+| Overlay, `RUN` and `CHAIN` | `RUN`: yes; overlay and `CHAIN`: not checked on this board |
 | GPIO, ADC and PWM | yes, on the side connector pins |
 | Radio between boards (`PEERS` and `PEERS-CALL`, ESP-NOW) | yes |
 | Screen and touch (`SCREEN-*`: drawing at 320 × 240, touch and keys) | yes |

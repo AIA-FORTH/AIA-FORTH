@@ -11,8 +11,35 @@ Give the AI the **AI file** for your board, together with your request. It is a 
 | Board | AI file |
 |---|---|
 | ESP32 | [aia-forth-for-ai-esp32.md](ai/aia-forth-for-ai-esp32.md) |
+| ESP-Mosaico (ESP32-S31) | [aia-forth-for-ai-mosaico.md](ai/aia-forth-for-ai-mosaico.md) |
 | ESP32-C3 SuperMini | in preparation |
 | Arduino Nano RP2040 Connect | in preparation |
+
+The file also comes in the installation package, in the `ia` folder.
+
+### Text ready to give your AI
+
+Attach the AI file (or say which folder it is in), copy the text below and change only the first line:
+
+```
+What I want: a game where I tap a square that runs away, with the score on the screen.
+
+Write it in AIA-FORTH for my board. I am not a programmer.
+1. Before writing, read the whole AI file I gave you. It says which words exist, which do not and how to test.
+   Do not use what you know from other Forths.
+2. Work in this order: write, test on the PC with aia-forth.exe and the simulator in the file, fix, deliver.
+3. You may: read the AIA-FORTH files, create files in this project's folder and run aia-forth.exe.
+4. You may not, without my "go ahead": send a program to the board, open the serial port, flash firmware, delete files.
+5. Never write a password in a file and never invent one.
+6. If a word is missing or the board does not have what I asked for, stop and tell me. Do not improvise.
+7. At the end, say what you tested on the PC, what I need to check on the board and the steps to put the program on it.
+Answer in plain English, without technical terms.
+```
+
+A program always takes this path: **the AI writes → tests on the PC → you put it on the board and check → only then store it for good.**
+
+**On the ESP-Mosaico there are two possible AIs.** The board's own AI writes and tests right on it, and is good for small programs
+([how to ask](mosaico-board-ai.md)). For a larger program, use the AI on your computer with the file above.
 
 ### Recommended: an AI with access to your computer
 

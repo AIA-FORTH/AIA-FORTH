@@ -4,11 +4,11 @@
 
 O AIA-FORTH roda **dentro do firmware de fábrica** do ESP-Mosaico (ESP32-S31, RISC-V), ao lado do Lua. A tela, a câmera, o Lua, os aplicativos e a IA da placa continuam funcionando. O que entra de novo é uma linguagem que se testa palavra por palavra, vira código de máquina na própria placa e que a IA do Mosaico já sabe usar.
 
-> [!WARNING]
-> **O instalador do ESP-Mosaico ainda não foi testado numa placa de verdade**, só no computador, com placa simulada.
-> Se quiser usar assim mesmo, **faça antes um backup do seu ESP-Mosaico**: a flash inteira (16 MB) e também os seus
-> arquivos da memória NAND (aplicativos, programas, conversas e fotos), que não entram na cópia da flash.
-> A cópia da flash contém as senhas de Wi-Fi: guarde em lugar seguro.
+> [!IMPORTANT]
+> **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
+> era antes. Foi uma placa só: **faça antes um backup do seu ESP-Mosaico**, a flash inteira (16 MB) e também os arquivos da
+> memória NAND (aplicativos, programas, conversas e fotos). O instalador copia os dois. Passo a passo:
+> [backup, instalação e restauração](mosaico-roteiros.md). O backup contém as senhas de Wi-Fi: guarde em lugar seguro.
 
 | | |
 |---|---|
@@ -103,7 +103,7 @@ Os números acima são de programas feitos com cuidado para a comparação. E qu
 | Lua | 227,6 ms | 222,2 e 229,8 |
 | AIA-FORTH interpretado | 256,7 ms | 256,0 e 259,0 |
 
-- **Rodando,** o nativo ganha do Lua por 3 vezes. Sem o `COMPILE-NATIVE`, o Lua ganha por pouco.
+- **Rodando,** o nativo ganha do Lua por 3 vezes. Com as instruções novas da IA, medidas em 26/12, ganha por [11 vezes](mosaico-ia-da-placa.md#para-o-programa-ficar-rápido). Sem o `COMPILE-NATIVE`, o Lua ganha por pouco.
 - **Para escrever,** o Lua foi mais fácil para ela: 15,5 s, contra 50,8 s do AIA-FORTH, em que errou duas vezes e corrigiu sozinha.
 - **Tamanho:** o arquivo em Lua é menor (456 contra 555 bytes); carregado, o AIA-FORTH ocupa menos RAM (668 contra 1.509 bytes). O código nativo gasta mais 1.216 bytes de flash, medidos no emulador.
 
@@ -134,9 +134,12 @@ O gerador de código é o da família RISC-V, o mesmo da ESP32-C3. Como usar: [G
 
 1. **Pelo console USB:** `forth 2 3 + .` → `5  ok`. Cada linha aceita até 31 palavras; programa maior vai em arquivo.
 2. **Por arquivo:** escreva no editor do PC, teste no `aia-forth.exe` e mande o `.fs` para a pasta `/aia` pela página da placa no navegador. Na tela, o ícone **AIA-FORTH** lista os arquivos e roda cada um com um toque.
-3. **Pela IA da própria placa:** veja a seguir.
+3. **Pela IA do seu computador:** entregue a ela o [arquivo para IA do Mosaico](ia/aia-forth-para-ia-mosaico.md). Ela escreve e testa no PC antes de você pôr na placa. [Texto pronto para o pedido](guia-para-ia.md#texto-pronto-para-entregar-à-sua-ia).
+4. **Pela IA da própria placa:** veja a seguir.
 
 ### A IA da placa programa em Forth
+
+Como pedir para sair certo e rápido, com os pedidos exatos e as medidas: [A IA do ESP-Mosaico programando em AIA-FORTH](mosaico-ia-da-placa.md).
 
 O firmware entrega à IA do Mosaico o guia, o glossário e cinco ferramentas:
 
@@ -184,7 +187,7 @@ MAIN
 
 **O que ajuda:** pedir um programa pequeno, com número máximo de linhas; dizer a primeira linha (`NEEDS SCREEN`) e a última (`MAIN`); avisar que `IF`, `DO` e `LOOP` só valem dentro de uma definição.
 
-**O limite:** um jogo inteiro num pedido só falha. Peça em partes. A IA usa o serviço gratuito da Espressif, que tem cota por dia.
+**O limite:** um jogo inteiro num pedido só falha. Peça em partes. A IA usa o serviço gratuito da Espressif, que tem cota por semana.
 
 ## Aplicativos com ícone
 
@@ -291,9 +294,9 @@ Por que tanto cuidado: o firmware de fábrica formata a NAND quando não consegu
 
 | Assunto | Situação em 26/12/2026 |
 |---|---|
-| pacote do instalador com a v21 | pronto e testado no PC, com placa simulada; falta instalar por ele numa placa de verdade |
+| pacote do instalador com a v21 | instalado numa placa de verdade em 26/12/2026; escolher módulos durante a instalação e o `devolver.bat` só foram testados no PC, com placa simulada |
 | mensagens da placa em português | o firmware do Mosaico só existe com mensagens em inglês |
 | `COMPILE-NATIVE BASE` | não testado na placa |
-| overlay, `RUN` e `CHAIN` | não conferidos no Mosaico |
+| overlay e `CHAIN` | não conferidos no Mosaico; `RUN` foi testado na placa em 26/12/2026 |
 | editor do navegador, pelo cabo | testado só com o Mosaico imitado no PC |
 | I2C, Wi-Fi, MQTT e BLE pelo Forth | as palavras existem e dão -310 |
