@@ -1,0 +1,49 @@
+\ LEDS: seis botoes na tela do Mosaico ligam e desligam os tres LEDs da ESP32 pelo radio (13.BE), 10/12/2026.
+\ Precisa do modulo LEDS instalado nas duas placas (exemplos leds-esp32.fs e leds-modulo.fs).
+\ Em cima, tres lampadas mostram o que foi mandado; no meio, os botoes ON; embaixo, os OFF.
+NEEDS SCREEN
+NEEDS PEER
+CREATE LAMPS 3 ALLOT
+VARIABLE DOWN  VARIABLE BI  VARIABLE BX  VARIABLE BY  VARIABLE BON
+: COLOR-ON   ( i -- cor )  DUP 0= IF DROP 12 EXIT THEN  1 = IF 14 ELSE 10 THEN ;
+: COLOR-OFF  ( i -- cor )  DUP 0= IF DROP 4 EXIT THEN  1 = IF 6 ELSE 2 THEN ;
+: COL-X  ( i -- x )  105 * 10 + ;
+: NAME  ( i -- a n )
+  DUP 0= IF DROP S" RED" EXIT THEN  1 = IF S" YELLOW" ELSE S" GREEN" THEN ;
+: STATUS  ( a n cor -- )  >R 196 0 124 20 1 SCREEN-RECT  200 6 2SWAP R> SCREEN-TEXT ;
+: LAMP  ( i -- )
+  BI !  BI @ COL-X 28 90 44  LAMPS BI @ + C@ IF BI @ COLOR-ON ELSE 8 THEN  SCREEN-RECT ;
+: BUTTON  ( i y on? -- )
+  BON ! BY ! BI !  BI @ COL-X BX !
+  BX @ BY @ 90 70  BON @ IF BI @ COLOR-ON ELSE BI @ COLOR-OFF THEN  SCREEN-RECT
+  BON @ IF 0 ELSE 15 THEN >R
+  BX @ 10 + BY @ 22 +  BI @ NAME  R@ SCREEN-TEXT
+  BX @ 10 + BY @ 40 +  BON @ IF S" ON" ELSE S" OFF" THEN  R> SCREEN-TEXT ;
+: SCREEN-ALL  ( -- )
+  0 SCREEN-CLEAR  0 0 320 20 1 SCREEN-RECT  6 6 S" AIA-FORTH  ESP32 LEDS" 15 SCREEN-TEXT
+  3 0 DO I LAMP  I 82 -1 BUTTON  I 160 0 BUTTON LOOP ;
+: ACT  ( n -- )
+  CASE 0 OF RED-ON ENDOF 1 OF YELLOW-ON ENDOF 2 OF GREEN-ON ENDOF
+       3 OF RED-OFF ENDOF 4 OF YELLOW-OFF ENDOF 5 OF GREEN-OFF ENDOF ENDCASE ;
+: PRESS  ( n -- )
+  DUP ['] ACT CATCH
+  ?DUP IF NIP  -312 -313 2 PICK = >R = R> OR
+          IF S" ESP32 SILENT" ELSE S" ERROR" THEN 12 STATUS  DROP EXIT THEN
+  DUP 3 < IF -1 ELSE 0 THEN  OVER 3 MOD LAMPS + C!  3 MOD LAMP
+  S" RADIO OK" 10 STATUS ;
+\ o botao no ponto x y (tela de 320 x 240), ou -1
+: WHICH  ( x y -- n )
+  DUP 82 < IF 2DROP -1 EXIT THEN
+  156 < IF 0 ELSE 3 THEN  SWAP 105 / 2 MIN + ;
+: LEDS  ( -- )
+  LAMPS 3 0 FILL  SCREEN-ALL  SCREEN-SHOW
+  3 0 DO I 3 + PRESS LOOP  SCREEN-SHOW
+  0 DOWN !
+  BEGIN
+    BEGIN SCREEN-KEY 0= UNTIL
+    SCREEN-TOUCH IF
+      DOWN @ IF 2DROP ELSE WHICH DUP 0< IF DROP ELSE PRESS SCREEN-SHOW THEN THEN  -1 DOWN !
+    ELSE 0 DOWN ! THEN
+    20 MS
+  AGAIN ;
+LEDS

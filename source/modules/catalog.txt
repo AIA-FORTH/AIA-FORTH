@@ -1,0 +1,18 @@
+\ Catalogo de modulos do AIA-FORTH: em cada linha, o nome do modulo e a descricao.
+\ O arquivo do modulo tem o mesmo nome, em minusculas, com .fs (FASE1 -> fase1.fs).
+FASE1   Demonstracao: contador e soma de um milhao
+FASE2   Demonstracao: tabela de quadrados
+PRIMOS  Ferramenta: conta primos e mede o tempo
+BOLA    Tela virtual: uma bolinha que quica (precisa do SCREEN)
+BREAKOUT Jogo: rebater e quebrar tijolos, a e d movem, q sai (precisa do SCREEN)
+FOGUETE  Jogo: a nave atira nos meteoros (precisa do SCREEN)
+CORRIDA  Jogo: troque de pista e desvie (precisa do SCREEN)
+NOVA      Jogo NOVA: abertura (precisa do SCREEN; RUN NOVA). Baixe tambem as 4 partes abaixo
+NOVA-BELT Jogo NOVA, fase 1: o cinturao de asteroides
+NOVA-LAND Jogo NOVA, fase 2: o pouso
+NOVA-CORE Jogo NOVA, fase 3: a nave-mae
+NOVA-END  Jogo NOVA: o fim e o recorde
+IMU      Sensor: movimento e giro (LSM6DSOX, ja vem na Nano RP2040 Connect) pelo I2C
+IR       Infravermelho: envia NEC e RC5, aprende controles remotos (precisa da extensao RMT)
+PEERS    Rede entre placas, a parte que atende: a placa roda palavras que outras pedem (precisa da extensao PEER)
+PEERS-CALL Rede entre placas, a parte que chama: REMOTE e PEERS (carregar depois do PEERS)
