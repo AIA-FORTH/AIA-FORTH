@@ -11,8 +11,35 @@ Entregue à IA o **arquivo para IA** da sua placa, junto com o pedido. É um arq
 | Placa | Arquivo para IA |
 |---|---|
 | ESP32 | [aia-forth-para-ia-esp32.md](ia/aia-forth-para-ia-esp32.md) |
+| ESP-Mosaico (ESP32-S31) | [aia-forth-para-ia-mosaico.md](ia/aia-forth-para-ia-mosaico.md) |
 | ESP32-C3 SuperMini | em preparação |
 | Arduino Nano RP2040 Connect | em preparação |
+
+O arquivo também vem no pacote de instalação, na pasta `ia`.
+
+### Texto pronto para entregar à sua IA
+
+Anexe o arquivo para IA (ou diga em que pasta ele está), copie o texto abaixo e troque só a primeira linha:
+
+```
+O que eu quero: um jogo em que eu toco num quadrado que foge, e a pontuação aparece na tela.
+
+Escreva isso em AIA-FORTH para a minha placa. Eu não programo.
+1. Antes de escrever, leia inteiro o arquivo para IA que eu entreguei. Ele diz quais palavras existem, quais não existem e como testar.
+   Não use o que você sabe de outros Forth.
+2. Trabalhe nesta ordem: escrever, testar no PC com o aia-forth.exe e o simulador do arquivo, corrigir, entregar.
+3. Você pode: ler os arquivos do AIA-FORTH, criar arquivos na pasta deste projeto e rodar o aia-forth.exe.
+4. Você não pode, sem o meu "pode": mandar programa para a placa, abrir a porta serial, gravar firmware, apagar arquivos.
+5. Nunca escreva senha em arquivo e nunca invente uma.
+6. Se faltar uma palavra ou a placa não tiver o que eu pedi, pare e me diga. Não improvise.
+7. No fim, diga o que você testou no PC, o que eu preciso conferir na placa e os passos para pôr o programa nela.
+Responda em português do Brasil, sem termos técnicos.
+```
+
+O caminho do programa é sempre este: **a IA escreve → testa no PC → você põe na placa e confere → só então grava para ficar.**
+
+**No ESP-Mosaico há duas IAs possíveis.** A da própria placa escreve e testa direto nela, e é boa para programas pequenos
+([como pedir](mosaico-ia-da-placa.md)). Para um programa maior, use a IA do seu computador com o arquivo acima.
 
 ### Recomendado: uma IA com acesso ao seu computador
 

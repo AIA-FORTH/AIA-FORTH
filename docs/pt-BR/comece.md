@@ -5,11 +5,11 @@
 A versão 1.0 instala no **Windows** (10 ou mais novo, 64 bits), em duas placas: **ESP32** e **ESP-Mosaico**
 (ESP32-S31). Cada uma tem o seu pacote. ESP32-C3, Arduino Nano RP2040 Connect e Linux vêm depois.
 
-> [!WARNING]
-> **O instalador do ESP-Mosaico ainda não foi testado numa placa de verdade**, só no computador, com placa simulada.
-> Se quiser usar assim mesmo, **faça antes um backup do seu ESP-Mosaico**: a flash inteira (16 MB) e também os seus
-> arquivos da memória NAND (aplicativos, programas, conversas e fotos), que não entram na cópia da flash.
-> A cópia da flash contém as senhas de Wi-Fi: guarde em lugar seguro.
+> [!IMPORTANT]
+> **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
+> era antes. Foi uma placa só: **faça antes um backup do seu ESP-Mosaico**, a flash inteira (16 MB) e também os arquivos da
+> memória NAND (aplicativos, programas, conversas e fotos). O instalador copia os dois. Passo a passo:
+> [backup, instalação e restauração](mosaico-roteiros.md). O backup contém as senhas de Wi-Fi: guarde em lugar seguro.
 
 ## Do que você precisa
 
@@ -78,9 +78,9 @@ Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e
 
 ## E agora?
 
-- **Com a sua IA:** entregue a ela o arquivo para IA (no pacote, `ia\aia-forth-para-ia-esp32.md`) e peça o módulo
+- **Com a sua IA:** entregue a ela o arquivo para IA (no pacote, pasta `ia`: o da ESP32 ou o do ESP-Mosaico) e peça o módulo
   que você quer. Recomendado: uma IA com acesso ao seu computador, que testa no PC antes de entregar.
-  [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa já sabe AIA-FORTH.
+  [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa também já sabe AIA-FORTH.
 - **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o
   [Glossário](glossario.md).
 - **Aprender passo a passo:** [Programar em Forth](programar.md), com exemplos para digitar no PC ou na placa.

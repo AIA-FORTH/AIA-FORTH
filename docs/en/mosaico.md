@@ -4,11 +4,11 @@ English · [Português](../pt-BR/mosaico.md)
 
 AIA-FORTH runs **inside the factory firmware** of the ESP-Mosaico (ESP32-S31, RISC-V), next to Lua. The screen, the camera, Lua, the apps and the board's AI keep working. What comes in is a language that you test word by word, that becomes machine code on the board itself, and that the Mosaico's AI already knows how to use.
 
-> [!WARNING]
-> **The ESP-Mosaico installer has not been tested on a real board yet**, only on the computer, with a simulated board.
-> If you want to use it anyway, **back up your ESP-Mosaico first**: the whole flash (16 MB) and also your files in the
-> NAND memory (apps, programs, conversations and photos), which are not part of the flash copy.
-> The flash copy contains the Wi-Fi passwords: keep it somewhere safe.
+> [!IMPORTANT]
+> **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
+> including going back to how it was. It was one board only: **back up your ESP-Mosaico first**, the whole flash (16 MB) and
+> also the files in the NAND memory (apps, programs, conversations and photos). The installer copies both. Step by step:
+> [backup, installation and restore](mosaico-howto.md). The backup contains the Wi-Fi passwords: keep it somewhere safe.
 
 | | |
 |---|---|
@@ -103,7 +103,7 @@ The numbers above come from programs written carefully for the comparison. What 
 | Lua | 227.6 ms | 222.2 and 229.8 |
 | AIA-FORTH interpreted | 256.7 ms | 256.0 and 259.0 |
 
-- **Running,** native code beats Lua by 3 times. Without `COMPILE-NATIVE`, Lua wins by a little.
+- **Running,** native code beats Lua by 3 times. With the AI's new instructions, measured on December 26, it wins by [11 times](mosaico-board-ai.md#to-make-the-program-fast). Without `COMPILE-NATIVE`, Lua wins by a little.
 - **Writing it** was easier for the AI in Lua: 15.5 s, against 50.8 s in AIA-FORTH, where it made two mistakes and fixed them by itself.
 - **Size:** the Lua file is smaller (456 against 555 bytes); once loaded, AIA-FORTH takes less RAM (668 against 1,509 bytes). Native code uses another 1,216 bytes of flash, measured in the emulator.
 
@@ -134,9 +134,12 @@ The code generator is the RISC-V family one, the same as on the ESP32-C3. How to
 
 1. **On the USB console:** `forth 2 3 + .` → `5  ok`. Each line takes up to 31 words; a longer program goes in a file.
 2. **With a file:** write in the editor on the PC, test in `aia-forth.exe` and send the `.fs` to the `/aia` folder through the board's page in the browser. On the screen, the **AIA-FORTH** icon lists the files and runs each one with a tap.
-3. **With the board's own AI:** see below.
+3. **With the AI on your computer:** give it the [AI file for the Mosaico](ai/aia-forth-for-ai-mosaico.md). It writes and tests on the PC before you put the program on the board. [Text ready for the request](ai-guide.md#text-ready-to-give-your-ai).
+4. **With the board's own AI:** see below.
 
 ### The board's AI programs in Forth
+
+How to ask for a program that is right and fast, with the exact requests and the measurements: [The ESP-Mosaico's AI programming in AIA-FORTH](mosaico-board-ai.md).
 
 The firmware gives the Mosaico's AI the guide, the glossary and five tools:
 
@@ -184,7 +187,7 @@ MAIN
 
 **What helps:** ask for a small program, with a maximum number of lines; give the first line (`NEEDS SCREEN`) and the last (`MAIN`); say that `IF`, `DO` and `LOOP` only work inside a definition.
 
-**The limit:** a whole game in a single request fails. Ask for it in parts. The AI uses Espressif's free service, which has a daily quota.
+**The limit:** a whole game in a single request fails. Ask for it in parts. The AI uses Espressif's free service, which has a weekly quota.
 
 ## Apps with icons
 
@@ -291,9 +294,9 @@ Why so careful: the factory firmware formats the NAND when it cannot open it, an
 
 | Subject | Status on December 26, 2026 |
 |---|---|
-| installer package with v21 | ready and tested on the PC, with a simulated board; installing through it on a real board is still to be done |
+| installer package with v21 | installed on a real board on December 26, 2026; choosing modules during the installation and `devolver.bat` were tested only on the PC, with a simulated board |
 | board messages in Portuguese | the Mosaico firmware only exists with messages in English |
 | `COMPILE-NATIVE BASE` | not tested on the board |
-| overlay, `RUN` and `CHAIN` | not checked on the Mosaico |
+| overlay and `CHAIN` | not checked on the Mosaico; `RUN` was tested on the board on December 26, 2026 |
 | browser editor, over the cable | tested only with a simulated Mosaico on the PC |
 | I2C, Wi-Fi, MQTT and BLE from Forth | the words exist and give -310 |

@@ -36,7 +36,7 @@ Times in milliseconds; lower is better.
 
 In this calculation, native code is 16.7 times faster than Lua. Both programs, what the test does not measure and the memory of each one: [Mosaico](mosaico.md#performance-the-same-calculation-in-aia-forth-and-in-lua).
 
-With programs written by the board's own AI, with no fixes from us, the gap is smaller: 74.8 ms native, 227.6 in Lua and 256.7 interpreted. [Details](mosaico.md#the-same-programs-written-by-the-boards-ai).
+With programs written by the board's own AI, with no fixes from us, the gap was smaller on December 23: 74.8 ms native, 227.6 in Lua and 256.7 interpreted. With the AI's new instructions, on December 26, its native time dropped to [20.1 ms](mosaico-board-ai.md#to-make-the-program-fast). [Details](mosaico.md#the-same-programs-written-by-the-boards-ai).
 
 ## ESP32-C3
 

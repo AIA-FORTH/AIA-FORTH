@@ -8,7 +8,7 @@
 | Arquitetura | Xtensa | RISC-V | ARM Cortex-M0+ | RISC-V | Xtensa |
 | Forth completo: base, módulos, blocos, `INSTALL`, `RELOAD`, `UNINSTALL` | ✔ | ✔ | ✔ | ✔ | |
 | `COMPILE-NATIVE`: código de máquina gerado na própria placa | ✔ | ✔ | ✔ | ✔ | |
-| Overlay, `RUN` e `CHAIN` | ✔ | ✔ | ✔ | não conferido | |
+| Overlay, `RUN` e `CHAIN` | ✔ | ✔ | ✔ | só `RUN` conferido | |
 | Catálogo de módulos pela rede | ✔ | ✔ | | | |
 | Wi-Fi e MQTT | ✔ | ✔ | ✔ | | |
 | Console Forth pela rede | ✔ | ✔ | | | |
@@ -350,7 +350,7 @@ A apresentação completa, com desempenho, aplicativos e a IA da placa: [AIA-FOR
 |---|---|
 | Forth completo: base, módulos, `NEEDS`, `INSTALL`, `RELOAD`, `UNINSTALL` | sim |
 | `COMPILE-NATIVE`: código de máquina RISC-V gerado na própria placa | sim; 72 KB para o código. `COMPILE-NATIVE BASE`: não testado |
-| Overlay, `RUN` e `CHAIN` | não conferidos nesta placa |
+| Overlay, `RUN` e `CHAIN` | `RUN`: sim; overlay e `CHAIN`: não conferidos nesta placa |
 | GPIO, ADC e PWM | sim, nos pinos dos encaixes laterais |
 | Rádio entre placas (`PEERS` e `PEERS-CALL`, ESP-NOW) | sim |
 | Tela e toque (`SCREEN-*`: desenho em 320 × 240, toque e teclas) | sim |

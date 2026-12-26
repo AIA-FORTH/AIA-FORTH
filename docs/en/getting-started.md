@@ -5,11 +5,11 @@ English · [Português](../pt-BR/comece.md)
 Version 1.0 installs on **Windows** (10 or newer, 64-bit), on two boards: **ESP32** and **ESP-Mosaico**
 (ESP32-S31). Each has its own package. ESP32-C3, Arduino Nano RP2040 Connect and Linux come later.
 
-> [!WARNING]
-> **The ESP-Mosaico installer has not been tested on a real board yet**, only on the computer, with a simulated board.
-> If you want to use it anyway, **back up your ESP-Mosaico first**: the whole flash (16 MB) and also your files in the
-> NAND memory (apps, programs, conversations and photos), which are not part of the flash copy.
-> The flash copy contains the Wi-Fi passwords: keep it somewhere safe.
+> [!IMPORTANT]
+> **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
+> including going back to how it was. It was one board only: **back up your ESP-Mosaico first**, the whole flash (16 MB) and
+> also the files in the NAND memory (apps, programs, conversations and photos). The installer copies both. Step by step:
+> [backup, installation and restore](mosaico-howto.md). The backup contains the Wi-Fi passwords: keep it somewhere safe.
 
 ## What you need
 
@@ -79,9 +79,9 @@ Both editors, the window one and the browser one, **read back what they sent and
 
 ## What now?
 
-- **With your AI:** give it the AI file (in the package, `ia\aia-forth-for-ai-esp32.md`) and ask for the module you
+- **With your AI:** give it the AI file (in the package, folder `ia`: the one for the ESP32 or for the ESP-Mosaico) and ask for the module you
   want. Recommended: an AI with access to your computer, which tests on the PC before handing over.
-  [How to do it](ai-guide.md#how-to-put-your-ai-to-work-programming). On the Mosaico, the board's own AI already knows AIA-FORTH.
+  [How to do it](ai-guide.md#how-to-put-your-ai-to-work-programming). On the Mosaico, the board's own AI already knows AIA-FORTH too.
 - **On your own:** build the [first module](modules.md#the-first-module-blinking-the-led), a blinking LED, and then
   follow the [Glossary](glossary.md).
 - **Learn step by step:** [Programming in Forth](programming.md), with examples to type on the PC or on the board.
