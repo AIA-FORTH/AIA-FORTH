@@ -19,6 +19,13 @@ O painel de controle das luzes da sala é de 2011: não tem rede e só obedece a
 - Uma placa ESP32-C3 com AIA-FORTH fica na frente dele, fazendo o papel do controle remoto.
 - O Home Assistant manda a ordem pelo Wi-Fi (MQTT), por exemplo "liga" ou "cena 3", e a placa envia o sinal infravermelho ao painel.
 - O programa é todo em Forth, e a placa funciona sozinha, sem computador.
+- Homologado na placa definitiva em 22/12/2026.
+
+O circuito, o programa e a configuração do Home Assistant: [ILLUMINARE](illuminare.md).
+
+## Catch: um jogo feito pela IA do Mosaico
+
+A IA da própria placa recebeu o pedido em texto, escreveu o jogo em Forth, testou, corrigiu e salvou como aplicativo com ícone, em 70 segundos. O pedido e o programa, sem mudança: [Mosaico](mosaico.md#a-ia-da-placa-programa-em-forth).
 
 ## Um programa que se adapta à placa
 

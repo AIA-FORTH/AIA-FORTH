@@ -24,8 +24,9 @@ The rules came from the experience of someone who had given up before:
 
 ## Where it got to
 
-- AIA-FORTH runs on the ESP32 and the ESP32-C3, generates machine code on the board itself and beats MicroPython in every [benchmark](benchmarks.md).
-- The first real application, [ILLUMINARE](examples.md#illuminare-a-2011-panel-run-by-home-assistant), controls the lights of the house through Home Assistant.
+- AIA-FORTH runs on the ESP32, the ESP32-C3, the Arduino Nano RP2040 Connect and the ESP-Mosaico, and generates machine code on the board itself. On the ESP32, it beats MicroPython in every [performance](benchmarks.md) test.
+- On the [ESP-Mosaico](mosaico.md), it runs inside Espressif's firmware, and the board's AI programs in Forth on its own.
+- The first real application, [ILLUMINARE](illuminare.md), controls the lights of the house through Home Assistant.
 - The [NOVA](examples.md#nova-a-whole-game-inside-the-esp32) game shows a large program running on a small board.
 
 And the robot, which started it all, is still on the horizon: now in Forth.

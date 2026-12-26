@@ -23,7 +23,7 @@ Para testar sem placa: no editor, escolha o alvo **PC** (`aia-forth.exe` do paco
 | [6. Criar palavras](#6-criar-palavras-e-o-compilador) | [16. Aplicativos e catálogo](#16-aplicativos-cadeia-e-catálogo) | [22. Microfone](#22-microfone-só-na-arduino-nano-rp2040-connect) |
 | [7. Texto, entrada e saída](#7-texto-entrada-e-saída) | [25. Extensões C/C++](#25-extensões-cc) | [23. Wi-Fi e MQTT](#23-rede-wi-fi-e-mqtt) |
 | [8. Números e leitura do texto](#8-números-e-a-leitura-do-texto) | [26. AIA-BYTE](#26-aia-byte-comandos-compactos-para-a-ia) | [24. BLE e console pela rede](#24-ble-e-console-pela-rede) |
-| [9 e 10. Mais palavras do padrão](#9-mais-palavras-do-padrão) | [27. Palavras internas](#27-palavras-internas) · [28. Regras finais](#28-factory-reset-e-a-pilha-de-retorno) | |
+| [9 e 10. Mais palavras do padrão](#9-mais-palavras-do-padrão) | [27. Palavras internas](#27-palavras-internas) · [28. Regras finais](#28-factory-reset-e-a-pilha-de-retorno) | [29. Tela e toque](#29-tela-e-toque) |
 
 ## Como ler
 
@@ -88,8 +88,10 @@ Comparações devolvem **-1** (verdadeiro: todos os bits ligados) ou **0** (fals
 | ■ `=` `( a b -- flag )` | são iguais? | `4 4 = .` → `-1` |
 | □ `<>` `( a b -- flag )` | são diferentes? | `3 4 <> .` → `-1` |
 | ■ `<` `( a b -- flag )` | a é menor que b? | `3 5 < .` → `-1` |
+| ■ `<=` `( a b -- flag )` · `>=` | menor ou igual; maior ou igual | `3 3 <= .` → `-1`; `2 3 >= .` → `0` |
 | □ `>` `( a b -- flag )` | a é maior que b? | `5 3 > .` → `-1` |
 | ■ `U<` `( a b -- flag )` | a é menor que b, sem sinal | `-1 1 U< .` → `0` (o -1 sem sinal é enorme) |
+| ■ `U<=` `( a b -- flag )` · `U>=` | o mesmo, sem sinal | `-1 1 U>= .` → `-1` |
 | □ `TRUE` `( -- -1 )` | o valor verdadeiro | `TRUE .` → `-1` |
 | □ `FALSE` `( -- 0 )` | o valor falso | `FALSE .` → `0` |
 | □ `CELLS` `( n -- n*4 )` | bytes de n células (4 bytes cada) | `3 CELLS .` → `12` |
@@ -421,7 +423,7 @@ Depois de testado, o módulo vira código de máquina **na própria placa**, sem
 | texto que não confere com o nativo | roda interpretado e avisa |
 | módulo em overlay | recusado (-288) |
 
-Uma palavra nativa chama outra nativa direto. Recursão funda dá -5 (pilha de retorno cheia) e não trava a placa.
+Uma palavra nativa chama outra nativa direto. Recursão funda dá -5 (pilha de retorno cheia) e não trava a placa. Isso vale também para `RECURSE` como última palavra da definição, que cabe até uns 60 níveis: para repetir mais que isso, use `BEGIN`.
 
 ## 16. Aplicativos, cadeia e catálogo
 
@@ -449,7 +451,7 @@ Detalhes e casos em [Módulos](modulos.md). Exemplos conferidos na Arduino Nano 
 | ■ `HAS?` `( a n -- flag )` | a placa tem o recurso? | `S" RMT" HAS? .` → `-1`; no PC → `0` |
 | ■ `NEEDS` `nome` | no começo de um módulo ou bloco: sem o recurso, para ali com **-311** e nada do módulo fica | `NEEDS ADC` na 2ª linha do módulo |
 
-Recursos de cada placa: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT I2C RMT`; PC `PC`.
+Recursos de cada placa: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP-Mosaico `MOSAICO SCREEN GPIO ADC PWM` e as extensões `PEER RGB RMT TOUCH`; PC `PC`.
 
 ## 18. Tempo e sistema
 
@@ -496,7 +498,7 @@ Ninguém respondeu: **-297**. Sem `I2C-OPEN`: **-296**. Exemplos completos: `mod
 
 ## 21. RMT: pulsos com tempo exato
 
-Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`, que entra de fábrica no firmware do C3, do ESP32 e da Nano. Sem a extensão (ou no PC): as palavras existem e dão **-310**.
+Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`, que entra de fábrica no firmware do C3, do ESP32, da Nano e do ESP-Mosaico (nele, só o envio foi testado). Sem a extensão (ou no PC): as palavras existem e dão **-310**.
 
 | Palavra | O que faz | Efeito ao usar (Nano RP2040 Connect) |
 |---|---|---|
@@ -511,6 +513,19 @@ Base do infravermelho (módulo `IR`) e do ultrassônico. Vem da extensão `RMT`,
 Envio sem `RMT-TX-SETUP` → **-296**; pino ou valor inválido (célula 0 ou fora de ±32767) → **-295**; n fora de 1 a 512, ou quadro maior que o espaço → **-298**.
 
 O módulo `IR` (envio e aprendizado de controle remoto) é feito em Forth em cima destas palavras: veja [Exemplos](exemplos.md#infravermelho).
+
+### LEDs coloridos e teclas de toque: RGB e TOUCH (ESP-Mosaico)
+
+Nas outras placas, dão **-310**.
+
+| Palavra | O que faz | Efeito ao usar (placa de interação do Mosaico) |
+|---|---|---|
+| ◆ `RGB-SETUP` `( n pino -- )` | prepara n LEDs coloridos (1 a 64), apagados | `6 38 RGB-SETUP` |
+| ◆ `RGB!` `( r g b i -- )` | cor do LED i, de 0 a 255 cada; só aparece no `RGB-SHOW` | `255 0 0 0 RGB!` |
+| ◆ `RGB-SHOW` | manda as cores para os LEDs | o LED 0 acende em vermelho |
+| ◆ `RGB-OFF` | desliga os LEDs | — |
+| ◆ `TOUCH@` `( pino -- flag )` | -1 enquanto o dedo está na tecla; a primeira chamada prepara a tecla e dá 0 | `11 TOUCH@ .` |
+| ◆ `TOUCH-OFF` | solta as teclas | — |
 
 ## 22. Microfone (só na Arduino Nano RP2040 Connect)
 
@@ -543,6 +558,7 @@ Nas outras placas: **-310**.
 | ◆ `MQTT-STATUS` `( -- n )` · `MQTT-ERROR` · `MQTT-COUNTS` `( -- fila perdas )` | situação |
 | ◆ `MQTT-SAVE` · `MQTT-LOAD` · `MQTT-FORGET` | gravar, carregar e apagar o broker guardado |
 | ◆ `BOOT-WIFI` `( flag -- )` · `BOOT-MQTT` `( flag -- )` · `BOOT-BLE` `( flag -- )` · `BOOT-CONFIG` | o que liga sozinho no boot |
+| ◆ `BOOT-BLE-CONFIG` `( flag -- )` | se a placa sem rede gravada abre a configuração pelo Bluetooth ao ligar. De fábrica: sim no C3, não na ESP32 |
 
 Sem Wi-Fi habilitado: **-300**; MQTT sem Wi-Fi: **-302**.
 
@@ -560,6 +576,18 @@ Uma placa roda palavras em outra pelo rádio (ESP-NOW), sem roteador. Dois módu
 | ◆ `REMOTE-N` `( x1..xn n "placa" "palavra" -- ... )` | o mesmo, levando n números da pilha (só `PEERS-CALL`) |
 | ◆ `PEER-LOOKUP` `( a n -- peer# )` · `PEER-TIMEOUT` | achar um vizinho pelo nome; o tempo de espera da resposta |
 | ■ `IDLE-HOOK` | variável com a palavra que roda quando a placa espera (prompt, `MS`, `PAUSE`); o `PEERS-ON` usa |
+
+**O rádio direto.** Os dois módulos usam as palavras abaixo; só precisa delas quem for escrever o próprio protocolo. Primeiro a senha (`PEER-KEY`), depois o rádio.
+
+| Palavra | O que faz |
+|---|---|
+| ◆ `PEER-START` `( canal -- )` · `PEER-STOP` | liga e desliga o rádio (0 = o canal atual) |
+| ◆ `PEER-SEND` `( a n peer# tipo -- )` | manda até 78 bytes; tipo 1 = anúncio a todos, 2 = pedido, 3 = resposta |
+| ◆ `PEER-RECV` `( a cap -- n peer# tipo )` | pega a próxima mensagem que chegou; tipo 0 = nenhuma |
+| ◆ `PEER-KEY?` `( -- flag )` | a placa já tem a senha do grupo? |
+| ◆ `PEER-MAC` `( peer# a -- )` | grava em `a` os 6 bytes do MAC do vizinho (-1 = esta placa) |
+| ◆ `PEER-BOARD` `( a cap -- n )` | o nome técnico desta placa, como `ESP32-C3` |
+| ◆ `PEER-FORGET` `( peer# -- )` | esquece o vizinho; ele volta quando falar de novo |
 
 Exemplo real (ESP32 chamando uma C3 chamada `c3`, com `MEDE` definida nela):
 
@@ -619,3 +647,18 @@ Palavras entre parênteses, como `(LIT)`, `(BRANCH)`, `(DO)` e `(S")`, são peç
 `FACTORY-RESET` volta a placa ao estado de fábrica **sem apagar o AIA-FORTH**: pede `YES` (`SIM` no firmware em português) com alerta em vermelho, apaga os módulos instalados, a lista do boot, o nativo dos módulos e os blocos (o bloco 0 volta ao padrão), e reinicia. Ficam o núcleo, a base e a base nativa. Qualquer resposta diferente de `SIM` cancela sem apagar nada.
 
 **Pilha de retorno (regra do manual):** dentro de uma palavra, o que entra com `>R` sai com `R>` antes do `;`, por todos os caminhos. O AIA-FORTH confere isso ao compilar (-291, -292, -293) e ao rodar: a placa nunca pula nem executa lixo por causa do R. Entre linhas, no terminal, pode deixar valor no R.
+
+## 29. Tela e toque
+
+No ESP-Mosaico, estas palavras já vêm no firmware. Nas outras placas e no PC, o módulo `SCREEN` do catálogo desenha a mesma tela no editor. São 320 × 240 pontos e 16 cores, de 0 (preto) a 15 (branco); [a lista das cores](mosaico.md#tela-e-toque).
+
+| Palavra | O que faz |
+|---|---|
+| ◆ `SCREEN-CLEAR` `( cor -- )` | pinta a tela inteira |
+| ◆ `SCREEN-RECT` `( x y larg alt cor -- )` | retângulo cheio |
+| ◆ `SCREEN-TEXT` `( x y a n cor -- )` | escreve um texto |
+| ◆ `SCREEN-SHOW` `( -- )` | mostra o que foi desenhado; uma vez por quadro |
+| ◆ `SCREEN-KEY` `( -- c )` | a tecla apertada, ou 0. No Mosaico, o toque vira tecla: `a` esquerda, `d` direita, `w` em cima, `s` embaixo, espaço no centro |
+| ◆ `SCREEN-TOUCH` `( -- x y true \| false )` | onde está o dedo (só no Mosaico) |
+| ◆ `SCREEN-BEEP` `( hz ms -- )` | som; no Mosaico é aceita, mas ainda não toca |
+| ◆ `SAVE-APP` `( a1 n1 a2 n2 -- )` | põe o programa `a1 n1` no menu do Mosaico, com o ícone `a2 n2`: `S" game.fs" S" game.icon" SAVE-APP`. Segundo nome vazio (`S" "`): usa `game.icon`, se houver, ou o logo. Sem o arquivo do programa: -38 |

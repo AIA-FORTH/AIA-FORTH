@@ -23,7 +23,7 @@ To test without a board: in the editor, choose the **PC** target (the package's 
 | [6. Creating words](#6-creating-words-and-the-compiler) | [16. Applications and catalog](#16-applications-chain-and-catalog) | [22. Microphone](#22-microphone-only-on-the-arduino-nano-rp2040-connect) |
 | [7. Text, input and output](#7-text-input-and-output) | [25. C/C++ extensions](#25-cc-extensions) | [23. Wi-Fi and MQTT](#23-network-wi-fi-and-mqtt) |
 | [8. Numbers and reading the text](#8-numbers-and-reading-the-text) | [26. AIA-BYTE](#26-aia-byte-compact-commands-for-the-ai) | [24. BLE and network console](#24-ble-and-network-console) |
-| [9 and 10. More standard words](#9-more-standard-words) | [27. Internal words](#27-internal-words) · [28. Final rules](#28-factory-reset-and-the-return-stack) | |
+| [9 and 10. More standard words](#9-more-standard-words) | [27. Internal words](#27-internal-words) · [28. Final rules](#28-factory-reset-and-the-return-stack) | [29. Screen and touch](#29-screen-and-touch) |
 
 ## How to read
 
@@ -88,8 +88,10 @@ Comparisons return **-1** (true: all bits set) or **0** (false).
 | ■ `=` `( a b -- flag )` | are they equal? | `4 4 = .` → `-1` |
 | □ `<>` `( a b -- flag )` | are they different? | `3 4 <> .` → `-1` |
 | ■ `<` `( a b -- flag )` | is a less than b? | `3 5 < .` → `-1` |
+| ■ `<=` `( a b -- flag )` · `>=` | less than or equal; greater than or equal | `3 3 <= .` → `-1`; `2 3 >= .` → `0` |
 | □ `>` `( a b -- flag )` | is a greater than b? | `5 3 > .` → `-1` |
 | ■ `U<` `( a b -- flag )` | is a less than b, unsigned | `-1 1 U< .` → `0` (the unsigned -1 is huge) |
+| ■ `U<=` `( a b -- flag )` · `U>=` | the same, unsigned | `-1 1 U>= .` → `-1` |
 | □ `TRUE` `( -- -1 )` | the true value | `TRUE .` → `-1` |
 | □ `FALSE` `( -- 0 )` | the false value | `FALSE .` → `0` |
 | □ `CELLS` `( n -- n*4 )` | bytes in n cells (4 bytes each) | `3 CELLS .` → `12` |
@@ -421,7 +423,7 @@ After testing, the module becomes machine code **on the board itself**, with no 
 | text that does not match the native code | runs interpreted and warns |
 | module in overlay | refused (-288) |
 
-A native word calls another native one directly. Deep recursion gives -5 (return stack full) and does not hang the board.
+A native word calls another native one directly. Deep recursion gives -5 (return stack full) and does not hang the board. That includes `RECURSE` as the last word of a definition, which goes down to about 60 levels: to repeat more than that, use `BEGIN`.
 
 ## 16. Applications, CHAIN and catalog
 
@@ -449,7 +451,7 @@ Details and cases in [Modules](modules.md). Examples checked on the Arduino Nano
 | ■ `HAS?` `( a n -- flag )` | does the board have the resource? | `S" RMT" HAS? .` → `-1`; on the PC → `0` |
 | ■ `NEEDS` `name` | at the start of a module or block: without the resource, it stops there with **-311** and nothing of the module stays | `NEEDS ADC` on the module's 2nd line |
 
-Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT I2C RMT`; PC `PC`.
+Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP-Mosaico `MOSAICO SCREEN GPIO ADC PWM` and the extensions `PEER RGB RMT TOUCH`; PC `PC`.
 
 ## 18. Time and system
 
@@ -496,7 +498,7 @@ Nobody answered: **-297**. Without `I2C-OPEN`: **-296**. Complete examples: `mod
 
 ## 21. RMT: pulses with exact timing
 
-The basis of infrared (the `IR` module) and ultrasound. It comes from the `RMT` extension, which is built into the firmware of the C3, the ESP32 and the Nano. Without the extension (or on the PC): the words exist and give **-310**.
+The basis of infrared (the `IR` module) and ultrasound. It comes from the `RMT` extension, which is built into the firmware of the C3, the ESP32, the Nano and the ESP-Mosaico (there, only sending was tested). Without the extension (or on the PC): the words exist and give **-310**.
 
 | Word | What it does | Effect when used (Nano RP2040 Connect) |
 |---|---|---|
@@ -511,6 +513,19 @@ The basis of infrared (the `IR` module) and ultrasound. It comes from the `RMT` 
 Sending without `RMT-TX-SETUP` → **-296**; invalid pin or value (cell 0 or outside ±32767) → **-295**; n outside 1 to 512, or a frame larger than the space → **-298**.
 
 The `IR` module (sending and learning remote control) is made in Forth on top of these words: see [Examples](examples.md#infrared).
+
+### Colored LEDs and touch keys: RGB and TOUCH (ESP-Mosaico)
+
+On the other boards, they give **-310**.
+
+| Word | What it does | Effect when used (Mosaico interaction board) |
+|---|---|---|
+| ◆ `RGB-SETUP` `( n pin -- )` | prepares n colored LEDs (1 to 64), all off | `6 38 RGB-SETUP` |
+| ◆ `RGB!` `( r g b i -- )` | color of LED i, 0 to 255 each; only appears at `RGB-SHOW` | `255 0 0 0 RGB!` |
+| ◆ `RGB-SHOW` | sends the colors to the LEDs | LED 0 lights up in red |
+| ◆ `RGB-OFF` | turns the LEDs off | — |
+| ◆ `TOUCH@` `( pin -- flag )` | -1 while the finger is on the key; the first call prepares the key and gives 0 | `11 TOUCH@ .` |
+| ◆ `TOUCH-OFF` | releases the keys | — |
 
 ## 22. Microphone (only on the Arduino Nano RP2040 Connect)
 
@@ -543,6 +558,7 @@ On the other boards: **-310**.
 | ◆ `MQTT-STATUS` `( -- n )` · `MQTT-ERROR` · `MQTT-COUNTS` `( -- queue losses )` | state |
 | ◆ `MQTT-SAVE` · `MQTT-LOAD` · `MQTT-FORGET` | store, load and delete the stored broker |
 | ◆ `BOOT-WIFI` `( flag -- )` · `BOOT-MQTT` `( flag -- )` · `BOOT-BLE` `( flag -- )` · `BOOT-CONFIG` | what turns on by itself at boot |
+| ◆ `BOOT-BLE-CONFIG` `( flag -- )` | whether a board with no saved network opens Bluetooth setup when it turns on. From the factory: yes on the C3, no on the ESP32 |
 
 Without Wi-Fi enabled: **-300**; MQTT without Wi-Fi: **-302**.
 
@@ -560,6 +576,18 @@ One board runs words on another over radio (ESP-NOW), with no router. Two Forth 
 | ◆ `REMOTE-N` `( x1..xn n "board" "word" -- ... )` | the same, carrying n numbers from the stack (only `PEERS-CALL`) |
 | ◆ `PEER-LOOKUP` `( a n -- peer# )` · `PEER-TIMEOUT` | find a neighbor by name; the time to wait for the answer |
 | ■ `IDLE-HOOK` | variable with the word that runs when the board waits (prompt, `MS`, `PAUSE`); `PEERS-ON` uses it |
+
+**The radio itself.** Both modules use the words below; you only need them to write your own protocol. First the password (`PEER-KEY`), then the radio.
+
+| Word | What it does |
+|---|---|
+| ◆ `PEER-START` `( channel -- )` · `PEER-STOP` | turns the radio on and off (0 = the current channel) |
+| ◆ `PEER-SEND` `( a n peer# type -- )` | sends up to 78 bytes; type 1 = announcement to all, 2 = request, 3 = answer |
+| ◆ `PEER-RECV` `( a cap -- n peer# type )` | takes the next message that arrived; type 0 = none |
+| ◆ `PEER-KEY?` `( -- flag )` | does the board already have the group password? |
+| ◆ `PEER-MAC` `( peer# a -- )` | stores at `a` the 6 bytes of the neighbor's MAC (-1 = this board) |
+| ◆ `PEER-BOARD` `( a cap -- n )` | the technical name of this board, such as `ESP32-C3` |
+| ◆ `PEER-FORGET` `( peer# -- )` | forgets the neighbor; it comes back when it speaks again |
 
 Real example (an ESP32 calling a C3 named `c3`, with `MEDE` defined on it):
 
@@ -619,3 +647,18 @@ Words in parentheses, such as `(LIT)`, `(BRANCH)`, `(DO)` and `(S")`, are pieces
 `FACTORY-RESET` takes the board back to the factory state **without erasing AIA-FORTH**: it asks for `YES` (`SIM` in the Portuguese firmware) with a red warning, erases the installed modules, the boot list, the modules' native code and the blocks (block 0 goes back to the default), and restarts. The core, the base and the native base stay. Any answer other than `YES` cancels without erasing anything.
 
 **Return stack (the manual's rule):** inside a word, what goes in with `>R` comes out with `R>` before the `;`, on every path. AIA-FORTH checks this at compile time (-291, -292, -293) and at run time: the board never jumps or executes garbage because of the R. Between lines, at the terminal, a value may be left on the R.
+
+## 29. Screen and touch
+
+On the ESP-Mosaico these words come with the firmware. On the other boards and on the PC, the `SCREEN` module from the catalog draws the same screen in the editor. It has 320 × 240 points and 16 colors, from 0 (black) to 15 (white); [the list of colors](mosaico.md#screen-and-touch).
+
+| Word | What it does |
+|---|---|
+| ◆ `SCREEN-CLEAR` `( color -- )` | paints the whole screen |
+| ◆ `SCREEN-RECT` `( x y width height color -- )` | filled rectangle |
+| ◆ `SCREEN-TEXT` `( x y a n color -- )` | writes a text |
+| ◆ `SCREEN-SHOW` `( -- )` | shows what was drawn; once per frame |
+| ◆ `SCREEN-KEY` `( -- c )` | the key pressed, or 0. On the Mosaico, touch becomes a key: `a` left, `d` right, `w` top, `s` bottom, space in the center |
+| ◆ `SCREEN-TOUCH` `( -- x y true \| false )` | where the finger is (Mosaico only) |
+| ◆ `SCREEN-BEEP` `( hz ms -- )` | sound; the Mosaico accepts it but makes no sound yet |
+| ◆ `SAVE-APP` `( a1 n1 a2 n2 -- )` | puts the program `a1 n1` on the Mosaico menu, with the icon `a2 n2`: `S" game.fs" S" game.icon" SAVE-APP`. Empty second name (`S" "`): uses `game.icon`, if there is one, or the logo. Without the program file: -38 |

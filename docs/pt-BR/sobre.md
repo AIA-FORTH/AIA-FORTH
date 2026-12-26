@@ -24,8 +24,9 @@ As regras vieram da experiência de quem desistiu antes:
 
 ## Onde chegou
 
-- O AIA-FORTH roda no ESP32 e no ESP32-C3, gera código de máquina na própria placa e ganha do MicroPython em todos os testes de [desempenho](desempenho.md).
-- O primeiro aplicativo real, o [ILLUMINARE](exemplos.md#illuminare-um-painel-de-2011-comandado-pelo-home-assistant), controla as luzes da casa pelo Home Assistant.
+- O AIA-FORTH roda no ESP32, no ESP32-C3, na Arduino Nano RP2040 Connect e no ESP-Mosaico, e gera código de máquina na própria placa. No ESP32, ganha do MicroPython em todos os testes de [desempenho](desempenho.md).
+- No [ESP-Mosaico](mosaico.md), roda dentro do firmware da Espressif, e a IA da placa programa em Forth sozinha.
+- O primeiro aplicativo real, o [ILLUMINARE](illuminare.md), controla as luzes da casa pelo Home Assistant.
 - O jogo [NOVA](exemplos.md#nova-um-jogo-inteiro-dentro-do-esp32) mostra um programa grande rodando numa placa pequena.
 
 E o robô, que começou tudo, continua no horizonte: agora em Forth.

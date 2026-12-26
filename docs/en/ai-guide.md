@@ -124,6 +124,12 @@ Pins by the **chip number** (GPIO). Board without the resource: the word exists 
 | `RMT-SEND` | `( a n -- )` | n cells: +µs high, -µs low; waits until finished |
 | `RMT-RX-SETUP` `RMT-LISTEN` `RMT-READ` | `( end-us pin -- )` `( -- )` `( a cap -- n flag )` | receiving a frame |
 | `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
+| `RGB-SETUP` `RGB!` `RGB-SHOW` `RGB-OFF` | `( n pin -- )` `( r g b i -- )` `( -- )` `( -- )` | colored LEDs; only on the ESP-Mosaico |
+| `TOUCH@` `TOUCH-OFF` | `( pin -- flag )` `( -- )` | touch keys; only on the ESP-Mosaico |
+| `SCREEN-CLEAR` `SCREEN-RECT` `SCREEN-TEXT` `SCREEN-SHOW` | `( color -- )` `( x y width height color -- )` `( x y a n color -- )` `( -- )` | 320 × 240 screen, 16 colors; `SCREEN-SHOW` once per frame. On the Mosaico, `NEEDS SCREEN`; on the other boards, the `SCREEN` module |
+| `SCREEN-TOUCH` | `( -- x y true \| false )` | finger on the screen; ESP-Mosaico only |
+| `SAVE-APP` | `( a1 n1 a2 n2 -- )` | puts a `.fs` file on the menu, with its icon; ESP-Mosaico only |
+| `RECURSE` | inside a definition | the word calls itself; using its own name gives -13. As the last word, down to about 60 levels; for more, `BEGIN` |
 | `WIFI-JOIN` `.WIFI` `MQTT-JOIN` `MQTT-PUB` `MQTT-SUB` `MQTT-READ` | see the glossary | network |
 
 ## 5. Forth examples (all tested on the board)

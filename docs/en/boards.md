@@ -7,15 +7,15 @@ English · [Português](../pt-BR/placas.md)
 | **Status** | supported | supported | supported | supported | planned |
 | Architecture | Xtensa | RISC-V | ARM Cortex-M0+ | RISC-V | Xtensa |
 | Full Forth: base, modules, blocks, `INSTALL`, `RELOAD`, `UNINSTALL` | ✔ | ✔ | ✔ | ✔ | |
-<!-- Mosaico: RELOAD, COMPILE-NATIVE and overlay/RUN/CHAIN not checked on the board (code-2, 021). -->
-| `COMPILE-NATIVE`: machine code generated on the board itself | ✔ | ✔ | ✔ | | |
-| Overlay, `RUN` and `CHAIN` | ✔ | ✔ | ✔ | | |
+| `COMPILE-NATIVE`: machine code generated on the board itself | ✔ | ✔ | ✔ | ✔ | |
+| Overlay, `RUN` and `CHAIN` | ✔ | ✔ | ✔ | not checked | |
 | Module catalog over the network | ✔ | ✔ | | | |
 | Wi-Fi and MQTT | ✔ | ✔ | ✔ | | |
 | Forth console over the network | ✔ | ✔ | | | |
 | GPIO, ADC and PWM | ✔ | ✔ | ✔ | ✔ (on the side connectors) | |
 | I2C | ✔ | ✔ | ✔ | | |
-| Exact-timing pulses: infrared, ultrasound (`RMT` extension) | ✔ | ✔ | ✔ | | |
+| Exact-timing pulses: infrared, ultrasound (`RMT` extension) | ✔ | ✔ | ✔ | ✔ (sending) | |
+| Colored LEDs and touch keys (`RGB`, `TOUCH`) | | | | ✔ | |
 <!-- RMT: sending tested on the three boards (12/02); reception of a real signal not yet tested (code-2, 016). -->
 | Radio between boards (`PEERS`) | ✔ | ✔ | | ✔ | |
 | Bluetooth (BLE) | ✔ | ✔ | | | |
@@ -23,7 +23,7 @@ English · [Português](../pt-BR/placas.md)
 | Touch screen, apps with icons and the board's own AI that programs in Forth | | | | ✔ | |
 | Real application | games with a virtual screen (NOVA) | ILLUMINARE (Home Assistant → MQTT → board → infrared) | | the Mosaico turns the LEDs of an ESP32 on and off with buttons on the screen (`PEERS`) | |
 
-The same package and the same installer serve all supported boards: `instalar.bat` recognizes the board by itself. See [Getting started](getting-started.md).
+The version 1.0 installer covers the ESP32 and the ESP-Mosaico. The one for the ESP32-C3 and the Nano RP2040 Connect comes after 1.0. See [Getting started](getting-started.md).
 
 ## One AIA-FORTH for all boards
 
@@ -50,7 +50,7 @@ Each board's resources:
 | ESP32 | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | ESP32-C3 SuperMini | `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT` |
 | Arduino Nano RP2040 Connect | `GPIO ADC PWM WIFI MQTT I2C MIC RMT` |
-| ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM PEER` |
+| ESP-Mosaico (ESP32-S31) | `MOSAICO SCREEN GPIO ADC PWM` and the extensions `PEER RGB RMT TOUCH` |
 
 ---
 
@@ -162,7 +162,7 @@ The **NOVA** game runs entirely on the ESP32, in five modules (opening, asteroid
 | Architecture | RISC-V, 32-bit, one core |
 | Chip RAM | 400 KB |
 | Flash | 4 MB |
-| Forth memory (dictionary) | 32 KB |
+| Forth memory (dictionary) | 48 KB (32 KB in firmware before December 22, 2026) |
 | Flash layout | program 1.25 MB · machine code 512 KB · files (modules, blocks) about 2.1 MB |
 | Connection to the PC | the chip's own USB (needs no driver) |
 | Radio | Wi-Fi 2.4 GHz and Bluetooth LE |
@@ -184,7 +184,9 @@ The **NOVA** game runs entirely on the ESP32, in five modules (opening, asteroid
 | Bluetooth LE: configure Wi-Fi from the phone and use in the program | yes |
 | Messages in Portuguese or English, chosen at installation | yes |
 
-With 32 KB of Forth, overlay is the natural path for large programs: each part stays stored in flash and enters memory only when it runs.
+Measured on the board on December 22, 2026, with 48 KB: 21,980 bytes free without modules (it was 6,488 with 32 KB). With the `IR` module loaded by overlay, 19,224 remain, and 60 loads and unloads in a row did not lose a single byte. Overlay is still the path for large programs: each part stays stored in flash and enters memory only when it runs.
+
+Also on December 22, 2026, with MQTT without TLS: 50 round-trip messages, all correct (QoS 0 and 1); wrong password refused; reconnection on its own 11.7 s after the broker went down and 27 s after the Wi-Fi went down. MQTT with TLS: not tested.
 
 ### 3. Configuring Wi-Fi from the phone (Bluetooth)
 
@@ -228,14 +230,16 @@ There is no PIN during configuration mode: use it at home, with no strangers nea
 | Characteristic | How to deal with it |
 |---|---|
 | Wi-Fi and Bluetooth are not on at the same time (the chip's RAM cannot hold both) | the board picks one at a time: `BOOT-WIFI` or `BOOT-BLE`; the configuration Bluetooth leaves memory by itself after configuring |
-| 32 KB of Forth memory | large modules stay stored and enter through overlay, `RUN` or `CHAIN` |
+| 48 KB of Forth memory | large modules stay stored and enter through overlay, `RUN` or `CHAIN` |
 | Small antenna on the SuperMini | the firmware already uses the transmit power that works best on this board |
 | Network console: one user at a time, unencrypted | use only on the local network |
 | Firmware update only over USB | `instalar.bat` |
 
-Free RAM measured on the board: 152 KB with nothing on; 95 KB with Wi-Fi; about 74 KB with Wi-Fi and MQTT; 75 KB with Bluetooth.
+Free system RAM, measured on the board on December 22, 2026 with the 48 KB of Forth: about 131,900 bytes with the radio off; 71,300 with Wi-Fi; 53,036 with Wi-Fi and MQTT; 53,872 with Bluetooth.
 
 ### 6. Installation: what changes compared with the ESP32
+
+The C3 is not in the version 1.0 installer yet. When it is:
 
 The same package and the same `instalar.bat`: it recognizes the board by itself. The differences:
 - The C3 uses the chip's own USB: it needs no driver.
@@ -244,7 +248,7 @@ The same package and the same `instalar.bat`: it recognizes the board by itself.
 
 ### 7. Real application: ILLUMINARE
 
-ILLUMINARE is the first application made entirely in AIA-FORTH. A C3 board controls a 2011 light panel that only obeys an infrared remote control. Home Assistant sends the command over MQTT (`POWER`, `3 SCENE`), the board runs the Forth words and sends the infrared signal to the panel. It has a button on the board and an LED that shows the network state, and it works on its own, plugged into a USB power supply, with no computer. It has been in use since 11/08/2026.
+ILLUMINARE is the first application made entirely in AIA-FORTH. A C3 board controls a 2011 light panel that only obeys an infrared remote control. Home Assistant sends the command over MQTT (`POWER`, `3 SCENE`), the board runs the Forth words and sends the infrared signal to the panel. It has a button on the board and an LED that shows the network state, and it works on its own, plugged into a USB power supply, with no computer. It was approved on November 8, 2026 on the breadboard and on December 22, 2026 on the final board. How it was made: [ILLUMINARE](illuminare.md).
 
 ---
 
@@ -310,6 +314,8 @@ The number used in the words is the RP2040 GPIO, as on the other boards.
 
 ### 6. Installation: what changes
 
+The Nano is not in the version 1.0 installer yet. When it is:
+
 The same package and the same `instalar.bat`: it recognizes the board by itself.
 - The Nano uses the chip's own USB: it needs no driver.
 - If the board does not respond: connect a wire between the **REC** and **GND** pins, press and release **RESET**, remove the wire and run again.
@@ -338,14 +344,19 @@ MIC-START 500 MIC-LEVEL . .  MIC-STOP   \ peak and average of the sound
 
 AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua, as one more capability of the board. Nothing of the original firmware is removed. The core is the same as on the other boards.
 
+The full presentation, with performance, apps and the board's AI: [AIA-FORTH on the ESP-Mosaico](mosaico.md).
+
 | Feature | On the Mosaico |
 |---|---|
-| Full Forth: base, modules, `NEEDS`, `INSTALL`, `UNINSTALL` | yes |
+| Full Forth: base, modules, `NEEDS`, `INSTALL`, `RELOAD`, `UNINSTALL` | yes |
+| `COMPILE-NATIVE`: RISC-V machine code generated on the board itself | yes; 72 KB for the code. `COMPILE-NATIVE BASE`: not tested |
+| Overlay, `RUN` and `CHAIN` | not checked on this board |
 | GPIO, ADC and PWM | yes, on the side connector pins |
 | Radio between boards (`PEERS` and `PEERS-CALL`, ESP-NOW) | yes |
 | Screen and touch (`SCREEN-*`: drawing at 320 × 240, touch and keys) | yes |
 | Apps in the board's menu | yes |
 | The board's own AI writing, testing and saving Forth programs | yes |
+| Colored LEDs (`RGB`), touch keys (`TOUCH`) and infrared (`RMT`, sending) | yes, with the interaction board |
 | I2C, Wi-Fi, MQTT and BLE from Forth | no: the words exist and give -310 |
 
 ### 3. Programming
@@ -354,7 +365,7 @@ AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua, as one more c
 - With the AIA-FORTH editor on the PC.
 - With the board's own AI, which writes, tests and saves AIA-FORTH programs.
 
-**Apps:** the AIA-FORTH app in the menu lists the `.fs` files and runs each one with a tap. The **+ ICONE** button puts a program in the menu as an app of its own (tap again to remove). Each app has its own icons, which the owner changes through the board's page.
+**Apps:** the AIA-FORTH app in the menu lists the `.fs` files and runs each one with a tap. The **+ ICON** button puts a program in the menu as an app of its own (tap again to remove). There are 10 places for your programs, on two screens of the menu, and each one can have its own drawing. [How to do it](mosaico.md#apps-with-icons).
 
 ### 4. Side connector pins
 
@@ -386,15 +397,15 @@ Any other pin gives **-295**. The ones the Mosaico uses are left out:
 | Empty connector, with jumper wires | the pin is used directly |
 | PWM | up to 2 pins at the same time (the firmware uses the other timers) |
 | ADC | a single range, up to about 1 V |
-| Interaction board: the 6 colored LEDs (WS2812, pin 38) and the infrared LED (pin 47) | are not commanded by Forth |
+| Interaction board: the keys are touch keys | use `TOUCH@`; `GPIO@` does not see them |
 
 ### 6. Example: interaction board on the right connector
 
 ```forth
 46 ADC@ .   46 ADC-MV@ .        \ light: reading and millivolts
 5 GPIO@ .                       \ presence: -1 = movement
-11 GPIO-PULLUP  10 GPIO-PULLUP  \ keys
-11 GPIO@ .  10 GPIO@ .          \ 0 = pressed
+11 TOUCH@ .  10 TOUCH@ .        \ keys: -1 = finger on the key
+6 38 RGB-SETUP  255 0 0 0 RGB!  RGB-SHOW   \ first LED in red
 ```
 
 ### 7. Example: the Mosaico commands an ESP32 over radio

@@ -32,7 +32,7 @@ O instalador:
 Termina com `Instalado e testado`. Na ESP32 leva poucos minutos; no Mosaico, uns 20 (quase tudo na cópia de 16 MB).
 
 **Na ESP32, a instalação apaga a placa.** No Mosaico, não: o instalador grava só o programa e as telas, e o Wi-Fi,
-a chave da IA, os apps e as conversas ficam. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
+a chave da IA, os aplicativos e as conversas ficam. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
 
 ### Opções do instalador
 
@@ -41,6 +41,16 @@ a chave da IA, os apps e as conversas ficam. A cópia da flash tem as senhas de 
 | Escolher a língua sem a pergunta | `instalar.bat --language pt` (ou `en`) |
 | Mais de uma placa ligada | `instalar.bat --port COM9` |
 | ESP32 nova, sem nada a guardar | `instalar.bat --no-copy` |
+
+### Escolher os módulos (ESP32)
+
+Antes de gravar, o `instalar.bat` mostra os módulos do pacote e quanto da memória cada um ocupa. Você escolhe; ele faz a conta e diz o que cabe:
+
+- **no boot:** o módulo já está pronto quando a placa liga;
+- **de fora:** fica guardado na flash e entra na memória só quando for usado (`OVERLAY`);
+- **não cabe:** mostra quanto falta, e não grava.
+
+O que um módulo precisa entra junto, e recurso que a placa não tem é avisado. Para escolher depois ou mudar, rode o `modulos.bat`. Para ver só a conta, sem placa: `modulos.bat --plan esp32`. Os seus módulos entram na lista se estiverem na pasta `meus-modulos`.
 
 ## Primeira palavra
 
@@ -58,6 +68,8 @@ A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou
 2. **Teste no PC, sem placa:** escolha o PC (`aia-forth.exe`) na barra de baixo. É o mesmo AIA-FORTH da placa.
 3. **Mande para a placa** quando funcionar.
 
+Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e conferem**: aparece `Lido de volta e conferido: igual`. Se você apertar Parar no meio do envio, o módulo pela metade é descartado e vale a versão anterior.
+
 ## E agora?
 
 - **Com a sua IA:** entregue a ela o arquivo para IA (no pacote, `ia\aia-forth-para-ia-esp32.md`) e peça o módulo
@@ -65,6 +77,7 @@ A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou
   [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa já sabe AIA-FORTH.
 - **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o
   [Glossário](glossario.md).
+- **Aprender passo a passo:** [Programar em Forth](programar.md), com exemplos para digitar no PC ou na placa.
 
 ## Ligar o Wi-Fi
 

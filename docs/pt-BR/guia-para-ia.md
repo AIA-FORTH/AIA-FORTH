@@ -124,6 +124,12 @@ Pinos pelo **número do chip** (GPIO). Placa sem o recurso: a palavra existe e d
 | `RMT-SEND` | `( a n -- )` | n células: +µs alto, -µs baixo; espera acabar |
 | `RMT-RX-SETUP` `RMT-LISTEN` `RMT-READ` | `( fim-us pino -- )` `( -- )` `( a cap -- n flag )` | recepção de um quadro |
 | `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
+| `RGB-SETUP` `RGB!` `RGB-SHOW` `RGB-OFF` | `( n pino -- )` `( r g b i -- )` `( -- )` `( -- )` | LEDs coloridos; só no ESP-Mosaico |
+| `TOUCH@` `TOUCH-OFF` | `( pino -- flag )` `( -- )` | teclas de toque; só no ESP-Mosaico |
+| `SCREEN-CLEAR` `SCREEN-RECT` `SCREEN-TEXT` `SCREEN-SHOW` | `( cor -- )` `( x y larg alt cor -- )` `( x y a n cor -- )` `( -- )` | tela de 320 × 240, 16 cores; `SCREEN-SHOW` uma vez por quadro. No Mosaico, `NEEDS SCREEN`; nas outras placas, o módulo `SCREEN` |
+| `SCREEN-TOUCH` | `( -- x y true \| false )` | dedo na tela; só no ESP-Mosaico |
+| `SAVE-APP` | `( a1 n1 a2 n2 -- )` | põe um `.fs` no menu, com o ícone; só no ESP-Mosaico |
+| `RECURSE` | dentro de uma definição | a palavra chama a si mesma; pelo próprio nome dá -13. Como última palavra, até uns 60 níveis; para mais, `BEGIN` |
 | `WIFI-JOIN` `.WIFI` `MQTT-JOIN` `MQTT-PUB` `MQTT-SUB` `MQTT-READ` | ver o glossário | rede |
 
 ## 5. Exemplos em Forth (todos testados na placa)

@@ -31,7 +31,22 @@ A extensão `RMT` gera e lê pulsos com tempo exato, com portadora opcional para
 | `RMT-READ ( a cap -- n flag )` | flag -1: chegou um quadro de n células |
 | `RMT-RX-OFF` | desliga a recepção |
 
+No ESP-Mosaico, o envio foi testado com o LED infravermelho da placa de interação; a recepção não.
+
 Em cima dela, o módulo `IR`, em Forth, fala os protocolos de controle remoto. Veja [Exemplos](exemplos.md#infravermelho).
+
+## As extensões `RGB` e `TOUCH` (ESP-Mosaico)
+
+| Palavra | O que faz |
+|---|---|
+| `RGB-SETUP ( n pino -- )` | prepara uma fita de n LEDs coloridos (1 a 64), apagados |
+| `RGB! ( r g b i -- )` | escolhe a cor do LED i, de 0 a 255 cada |
+| `RGB-SHOW` | manda as cores para os LEDs |
+| `RGB-OFF` | desliga |
+| `TOUCH@ ( pino -- flag )` | -1 enquanto o dedo está na tecla; a primeira chamada prepara a tecla e dá 0 |
+| `TOUCH-OFF` | solta as teclas |
+
+Exemplo completo: [placa de interação](mosaico.md#placa-de-interação).
 
 ## Como escrever uma extensão
 

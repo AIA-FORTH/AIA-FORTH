@@ -2,13 +2,25 @@
 
 **Makes the board understand you and your AI in real time.**
 
-*Artificial Intelligence Assisted Forth*: a Forth system that runs inside microcontrollers (ESP32, ESP32-C3 and Arduino Nano RP2040 Connect), with an editor on your computer, so that you and your AI can program the board together. Write, test, fix and [compile to machine code](docs/en/benchmarks.md) **on the board itself**, without rebuilding or reflashing the firmware.
+*Artificial Intelligence Assisted Forth*: a Forth system that runs inside microcontrollers (ESP32, ESP32-C3, ESP-Mosaico and Arduino Nano RP2040 Connect), with an editor on your computer, so that you and your AI can program the board together. Write, test, fix and [compile to machine code](docs/en/benchmarks.md) **on the board itself**, without rebuilding or reflashing the firmware.
 
 English · [Português](README.pt-BR.md)
 
 <!-- Real GIF: editor + board, one word tested, fixed and stored; switch from one NOVA stage to the next. [A PREENCHER] -->
 
 **You don't need to know Forth. With the AI file, your AI does.**
+
+## On Espressif's ESP-Mosaico
+
+AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's own AI writes, tests, fixes and saves programs in Forth, which become apps on the screen, with an icon it draws itself.
+
+| 8 queens, 92 solutions, on the Mosaico | Time |
+|---|---:|
+| **AIA-FORTH native** | **18.4 ms** |
+| AIA-FORTH interpreted | 181.7 ms |
+| Lua | 306.5 ms |
+
+Calculation only, same method, median; firmware v19, December 23, 2026. [Both programs, the memory and the limits](docs/en/mosaico.md).
 
 ## What you can do
 
@@ -17,7 +29,7 @@ English · [Português](README.pt-BR.md)
 - **Big program, small board:** parts of the program are loaded into memory, run, and leave, giving back every byte. [See the NOVA game](docs/en/examples.md#nova-a-whole-game-inside-the-esp32).
 - **The AI talks to the board:** in text, with ordinary Forth words, or in compact packets checked by the open [AIA-BYTE](docs/en/aia-byte.md) protocol. Also over MCP, through Wi-Fi.
 - **No cable:** over Wi-Fi, `RUN` followed by the name of a program stored on the board loads the program and starts it.
-- **Connected home:** Wi-Fi, Bluetooth, MQTT and Home Assistant. [See ILLUMINARE](docs/en/examples.md#illuminare-a-2011-panel-run-by-home-assistant).
+- **Connected home:** Wi-Fi, Bluetooth, MQTT and Home Assistant. [See ILLUMINARE](docs/en/illuminare.md).
 
 ## Two ways to program
 
@@ -45,9 +57,10 @@ Forth works with a **stack** and with **words**. Values come first, the action a
 
 ## More details
 
-- **Performance:** faster than MicroPython in every test, including viper mode. [Full table and how to repeat it](docs/en/benchmarks.md).
+- **Learning:** from zero to a module stored on the board. [Programming in Forth](docs/en/programming.md).
+- **Performance:** on the ESP32, faster than MicroPython in every test, including viper mode. [Full table and how to repeat it](docs/en/benchmarks.md).
 - **Boards:** ESP32, ESP32-C3, Arduino Nano RP2040 Connect and ESP-Mosaico supported. [Features, pins and setup](docs/en/boards.md).
-- **Examples:** the NOVA game and ILLUMINARE. [How they work](docs/en/examples.md).
+- **Examples:** the NOVA game, [ILLUMINARE](docs/en/illuminare.md) and Catch. [How they work](docs/en/examples.md).
 - **Glossary:** every word, with an example and its result. [Glossary](docs/en/glossary.md).
 - **Modules:** writing, testing, storing, overlay, `RUN`, `CHAIN` and catalog. [Modules](docs/en/modules.md).
 - **AI protocol:** [AIA-BYTE](docs/en/aia-byte.md).
