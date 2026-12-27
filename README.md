@@ -8,28 +8,25 @@ English · [Português](README.pt-BR.md)
 
 **You don't need to know Forth. With the AI file, your AI does.**
 
-## On Espressif's ESP-Mosaico
+## Choose your board
 
-AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's own AI writes, tests, fixes and saves programs in Forth, which become apps on the screen, with an icon it draws itself.
+| Board | Status | Download | Good for |
+|---|---|---|---|
+| **[ESP-Mosaico (ESP32-S31)](docs/en/boards/esp-mosaico.md)** | **ready to download** | [English](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) · [Portuguese](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) | touch screen, apps with icons and AI on the board itself |
+| **[ESP32](docs/en/boards/esp32.md)** | **in testing** | — | large programs, games on the computer screen, Wi-Fi |
+| **[ESP32-C3 SuperMini](docs/en/boards/esp32-c3.md)** | **in testing** | — | small and cheap, for home automation |
+| **[Arduino Nano RP2040 Connect](docs/en/boards/nano-rp2040.md)** | **in testing** | — | motion sensor and microphone on the board |
+| ESP32-S3 | planned | — |  |
 
-We asked the board's AI for the same programs in both languages and measured them, with no corrections:
+**Ready to download:** package published and tested on the board. **In testing:** AIA-FORTH already runs on the board, but the package has not been published yet. **Planned:** not started yet.
 
-| Program written by the board's AI | Lua | AIA-FORTH native | Difference |
-|---|---:|---:|---:|
-| 8 queens, 92 solutions | 228 ms | **18.5 ms** | **12 times faster** |
-| sorting 200 numbers | 26 ms | **7.4 ms** | **3.5 times** |
-| Collatz up to 2999 | 763 ms | **26 ms** | **29 times** |
-| primes up to 8192 | 31 ms | **1.8 ms** | **17 times** |
+The Forth program is the same on all of them. [Compare the boards' features](docs/en/boards.md#what-each-board-has).
 
-Calculation only, firmware v22, December 26 and 27, 2026. For AIA-FORTH, three programs written by the AI for each task; the table shows the one in the middle. The result changes with what the AI writes: in sorting, from 1.9 to 7.4 ms. [How it was measured, the programs and the limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
+## What has been measured
 
-In another comparison, with both queens programs written by us using the same method, on December 23: 18.4 ms in native AIA-FORTH, 181.7 ms interpreted and 306.5 ms in Lua. [Both programs](docs/en/mosaico.md).
-
-> [!IMPORTANT]
-> **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
-> including going back to how it was. It was one board only: **back up your ESP-Mosaico first**, the whole flash (16 MB) and
-> also the files in the NAND memory (apps, programs, conversations and photos). The installer copies both. Step by step:
-> [backup, installation and restore](docs/en/mosaico-howto.md). The backup contains the Wi-Fi passwords: keep it somewhere safe.
+- **On the ESP-Mosaico,** we asked the board's AI for the same programs in Lua and in AIA-FORTH. As machine code, AIA-FORTH was **3.5 to 29 times faster**, in four programs. [Table, programs and limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
+- **On the ESP32,** it was faster than MicroPython in every test, including viper mode. [Full table and how to repeat it](docs/en/benchmarks.md).
+- **On the ESP32-C3,** [ILLUMINARE](docs/en/illuminare.md) controls the lights of a real home, with no computer.
 
 **Read the programs:** [Pong, the modules, the examples and the benchmarks](source/README.md), all as source code.
 
@@ -49,13 +46,11 @@ In another comparison, with both queens programs written by us using the same me
 
 ## Getting started
 
-1. Download the ESP-Mosaico package from the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page. There are two: `en` is all in English, `pt` is all in Portuguese.
+1. [Choose your board](#choose-your-board) and download its package. There are two per board: `en` is all in English, `pt` is all in Portuguese.
 2. Extract the whole zip, plug the board into USB and run `install.bat`. It installs by itself everything the PC needs.
 3. Open the shortcut **AIA-FORTH (editor)**, choose the board and type `2 3 + .` → `5  ok`
 
-The package available now is for the ESP-Mosaico. The one for the ESP32 comes next.
-
-Requirements, Wi-Fi and troubleshooting: [Getting started](docs/en/getting-started.md).
+Requirements, safety copy and troubleshooting: [Getting started](docs/en/getting-started.md).
 
 ## Forth in four lines
 
@@ -70,8 +65,9 @@ Forth works with a **stack** and with **words**. Values come first, the action a
 ## More details
 
 - **Learning:** from zero to a module stored on the board. [Programming in Forth](docs/en/programming.md).
-- **Performance:** on the ESP32, faster than MicroPython in every test, including viper mode. [Full table and how to repeat it](docs/en/benchmarks.md).
-- **Boards:** ESP32, ESP32-C3, Arduino Nano RP2040 Connect and ESP-Mosaico supported. [Features, pins and setup](docs/en/boards.md).
+- **Boards:** a page for each one, with pins and limits. [Boards](docs/en/boards.md).
+- **Wi-Fi:** over the cable or from the phone. [Connecting the board to Wi-Fi](docs/en/wifi.md).
+- **ESP-Mosaico in detail:** performance, apps and the board's AI. [AIA-FORTH on the ESP-Mosaico](docs/en/mosaico.md).
 - **Examples:** the NOVA game, [ILLUMINARE](docs/en/illuminare.md) and Catch. [How they work](docs/en/examples.md).
 - **Glossary:** every word, with an example and its result. [Glossary](docs/en/glossary.md).
 - **Modules:** writing, testing, storing, overlay, `RUN`, `CHAIN` and catalog. [Modules](docs/en/modules.md).

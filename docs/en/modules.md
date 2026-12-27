@@ -170,7 +170,7 @@ The package's `modulos` folder is already in this format. To serve it from your 
 python -m http.server 8377
 ```
 
-On the board, with Wi-Fi on (see [Getting started](getting-started.md)):
+On the board, with Wi-Fi on (see [Connecting the board to Wi-Fi](wifi.md)):
 
 ```forth
 S" http://address-of-your-pc:8377" CATALOG-SERVER

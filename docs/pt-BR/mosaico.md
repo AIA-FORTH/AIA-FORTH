@@ -4,11 +4,7 @@
 
 O AIA-FORTH roda **dentro do firmware de fábrica** do ESP-Mosaico (ESP32-S31, RISC-V), ao lado do Lua. A tela, a câmera, o Lua, os aplicativos e a IA da placa continuam funcionando. O que entra de novo é uma linguagem que se testa palavra por palavra, vira código de máquina na própria placa e que a IA do Mosaico já sabe usar.
 
-> [!IMPORTANT]
-> **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
-> era antes. Foi uma placa só: **faça antes um backup do seu ESP-Mosaico**, a flash inteira (16 MB) e também os arquivos da
-> memória NAND (aplicativos, programas, conversas e fotos). O instalador copia os dois. Passo a passo:
-> [backup, instalação e restauração](mosaico-roteiros.md). O backup contém as senhas de Wi-Fi: guarde em lugar seguro.
+**Para baixar e instalar:** [página da placa ESP-Mosaico](placas/esp-mosaico.md). Esta página é o detalhe: desempenho, aplicativos, tela e IA da placa.
 
 | | |
 |---|---|
@@ -17,8 +13,6 @@ O AIA-FORTH roda **dentro do firmware de fábrica** do ESP-Mosaico (ESP32-S31, R
 | Memória do Forth | 128 KB, na PSRAM |
 | Espaço para código de máquina | 72 KB |
 | Onde ficam os programas | na memória NAND, pasta `/aia` |
-
-Pinos, limites e recursos: [Placas](placas.md#esp-mosaico-esp32-s31).
 
 ## Desempenho: o mesmo cálculo em AIA-FORTH e em Lua
 
@@ -279,23 +273,6 @@ REMOTE esp32 MS-TICKS .      \ há quantos ms a outra placa está ligada
 
 Medido: 20 chamadas em 655 ms do Mosaico para a ESP32. Como preparar: [Placas que conversam](modulos.md#placas-que-conversam-peers-e-peers-call).
 
-## Instalar, voltar atrás e tirar
+## Baixar e instalar
 
-O instalador confere a versão do firmware, copia a flash inteira duas vezes, compara as cópias e só então pergunta se pode gravar. Grava o programa e as telas; o Wi-Fi e a chave da IA ficam como estão. Passo a passo: [Comece aqui](comece.md).
-
-- **Voltar ao que era antes:** `restaurar.bat`, a partir da cópia.
-- **Tirar só o ícone e as instruções da IA:** `forth --uninstall`. Para trazer de volta: `forth --reinstall`.
-
-**Os seus arquivos.** Aplicativos, programas, conversas e fotos ficam em outra memória, a NAND, fora da cópia da flash. O instalador copia esses arquivos pelo Wi-Fi antes de gravar, confere depois e devolve se faltar algum. Por isso, ligue o Mosaico na mesma rede do computador antes de começar.
-
-Por que tanto cuidado: o firmware de fábrica formata a NAND quando não consegue abri-la, e isso acontece depois de uns 128 MB gravados, com ou sem o AIA-FORTH. Reproduzimos a causa no PC, com o mesmo código, e o firmware do AIA-FORTH a corrige desde a v20. Quem voltar a um firmware anterior perde a correção: copie os arquivos antes.
-
-## O que ainda falta
-
-| Assunto | Situação em 27/12/2026 |
-|---|---|
-| pacotes do instalador | os dois pacotes da v22 (inglês e português) foram instalados numa placa de verdade em 27/12/2026, por cima de um AIA-FORTH que já estava nela, com escolha de módulos. A partida da fábrica foi testada na placa com a v21. Foi uma placa só |
-| `devolver.bat` | testado só no PC, com placa simulada |
-| overlay e `CHAIN` | não conferidos no Mosaico; `RUN` foi testado na placa em 26/12/2026 |
-| editor do navegador, pelo cabo | testado só com o Mosaico imitado no PC |
-| I2C, Wi-Fi, MQTT e BLE pelo Forth | as palavras existem e dão -310 |
+Download, instalação, Wi-Fi, pinos, limites e o que ainda falta: [página da placa ESP-Mosaico](placas/esp-mosaico.md).

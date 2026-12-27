@@ -468,7 +468,7 @@ Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC 
 
 **◆ = board word** (in C, in each board's firmware; same names and stack effects on all). Pins by the **chip number** (GPIO). A pin busy with another use (PWM, ADC, an extension): **-296**; a pin that does not exist or cannot be used: **-295**.
 
-**On the ESP-Mosaico:** only the side connector pins (left: 4 12 13 15 16 17 18 19 48 53 55; right: 5 10 11 38 46 47); with an attached board in use by another program, **-296**; PWM on up to 2 pins at the same time; ADC up to about 1 V. Details in [Boards](boards.md#esp-mosaico-esp32-s31).
+**On the ESP-Mosaico:** only the side connector pins (left: 4 12 13 15 16 17 18 19 48 53 55; right: 5 10 11 38 46 47); with an attached board in use by another program, **-296**; PWM on up to 2 pins at the same time; ADC up to about 1 V. Details in [Boards](boards/esp-mosaico.md#pins).
 
 | Word | What it does | Effect when used (Nano RP2040 Connect) |
 |---|---|---|
@@ -548,7 +548,7 @@ On the other boards: **-310**.
 | ◆ `WIFI-STATUS` `( -- n )` | 0 off, 1 trying, 2 connected |
 | ◆ `WIFI-IP` `( a cap -- n )` · `WIFI-RSSI` `( -- dBm )` · `WIFI-REASON` `( -- n )` · `WIFI-DROPS` `( -- n )` | address, signal, failure reason, drops |
 | ◆ `WIFI-SCAN` `( -- n )` · `WIFI-NET` `( i a cap -- n rssi type )` · `WIFI-SCAN-FREE` | look for networks and read each one |
-| ◆ `WIFI-SETUP` · `WIFI-SETUP-OFF` | open and close the board's own network, to connect the board to Wi-Fi from a phone (the same as holding the BOOT button for 5 s; ESP32 only; without the board password, **-296**) |
+| ◆ `WIFI-SETUP` · `WIFI-SETUP-OFF` | open and close the board's own network, to connect the board to Wi-Fi from a phone (the same as holding the BOOT button for 5 s; on the ESP32 and the ESP32-C3; without the board password, **-296**) |
 | ◆ `MQTT-JOIN` `( user@server n password n -- )` | connects to the broker (the easy way): `S" aia@server" S" password" MQTT-JOIN` |
 | ◆ `.MQTT` | shows the MQTT state |
 | ◆ `MQTT-CONFIG` `( uri n id n -- )` · `MQTT-AUTH` · `MQTT-CA` · `MQTT-ON` · `MQTT-OFF` · `MQTT-CLEAR` | detailed configuration |
@@ -558,7 +558,7 @@ On the other boards: **-310**.
 | ◆ `MQTT-STATUS` `( -- n )` · `MQTT-ERROR` · `MQTT-COUNTS` `( -- queue losses )` | state |
 | ◆ `MQTT-SAVE` · `MQTT-LOAD` · `MQTT-FORGET` | store, load and delete the stored broker |
 | ◆ `BOOT-WIFI` `( flag -- )` · `BOOT-MQTT` `( flag -- )` · `BOOT-BLE` `( flag -- )` · `BOOT-CONFIG` | what turns on by itself at boot |
-| ◆ `BOOT-BLE-CONFIG` `( flag -- )` | whether a board with no saved network opens Bluetooth setup when it turns on. From the factory: yes on the C3, no on the ESP32 |
+| ◆ `BOOT-BLE-CONFIG` `( flag -- )` | whether a board with no saved network opens Bluetooth setup when it turns on. From the factory: no |
 
 Without Wi-Fi enabled: **-300**; MQTT without Wi-Fi: **-302**.
 

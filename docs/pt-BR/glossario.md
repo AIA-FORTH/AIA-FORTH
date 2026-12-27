@@ -468,7 +468,7 @@ Recursos de cada placa: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC 
 
 **◆ = palavra da placa** (em C, no firmware de cada placa; mesmos nomes e pilhas em todas). Pinos pelo **número do chip** (GPIO). Pino ocupado por outro uso (PWM, ADC, uma extensão): **-296**; pino que não existe ou não pode ser usado: **-295**.
 
-**No ESP-Mosaico:** só os pinos dos encaixes laterais (esquerda: 4 12 13 15 16 17 18 19 48 53 55; direita: 5 10 11 38 46 47); com uma placa encaixada em uso por outro programa, **-296**; PWM em até 2 pinos ao mesmo tempo; ADC até cerca de 1 V. Detalhes em [Placas](placas.md#esp-mosaico-esp32-s31).
+**No ESP-Mosaico:** só os pinos dos encaixes laterais (esquerda: 4 12 13 15 16 17 18 19 48 53 55; direita: 5 10 11 38 46 47); com uma placa encaixada em uso por outro programa, **-296**; PWM em até 2 pinos ao mesmo tempo; ADC até cerca de 1 V. Detalhes em [Placas](placas/esp-mosaico.md#pinos).
 
 | Palavra | O que faz | Efeito ao usar (Nano RP2040 Connect) |
 |---|---|---|
@@ -548,7 +548,7 @@ Nas outras placas: **-310**.
 | ◆ `WIFI-STATUS` `( -- n )` | 0 desligado, 1 tentando, 2 conectado |
 | ◆ `WIFI-IP` `( a cap -- n )` · `WIFI-RSSI` `( -- dBm )` · `WIFI-REASON` `( -- n )` · `WIFI-DROPS` `( -- n )` | endereço, sinal, motivo da falha, quedas |
 | ◆ `WIFI-SCAN` `( -- n )` · `WIFI-NET` `( i a cap -- n rssi tipo )` · `WIFI-SCAN-FREE` | procurar redes e ler cada uma |
-| ◆ `WIFI-SETUP` · `WIFI-SETUP-OFF` | abrir e fechar a rede própria da placa, para ligar a placa no Wi-Fi pelo celular (o mesmo que o botão BOOT segurado 5 s; só no ESP32; sem a senha da placa, **-296**) |
+| ◆ `WIFI-SETUP` · `WIFI-SETUP-OFF` | abrir e fechar a rede própria da placa, para ligar a placa no Wi-Fi pelo celular (o mesmo que o botão BOOT segurado 5 s; na ESP32 e no ESP32-C3; sem a senha da placa, **-296**) |
 | ◆ `MQTT-JOIN` `( usuario@servidor n senha n -- )` | conecta ao broker (o jeito fácil): `S" aia@servidor" S" senha" MQTT-JOIN` |
 | ◆ `.MQTT` | mostra a situação do MQTT |
 | ◆ `MQTT-CONFIG` `( uri n id n -- )` · `MQTT-AUTH` · `MQTT-CA` · `MQTT-ON` · `MQTT-OFF` · `MQTT-CLEAR` | configuração detalhada |
@@ -558,7 +558,7 @@ Nas outras placas: **-310**.
 | ◆ `MQTT-STATUS` `( -- n )` · `MQTT-ERROR` · `MQTT-COUNTS` `( -- fila perdas )` | situação |
 | ◆ `MQTT-SAVE` · `MQTT-LOAD` · `MQTT-FORGET` | gravar, carregar e apagar o broker guardado |
 | ◆ `BOOT-WIFI` `( flag -- )` · `BOOT-MQTT` `( flag -- )` · `BOOT-BLE` `( flag -- )` · `BOOT-CONFIG` | o que liga sozinho no boot |
-| ◆ `BOOT-BLE-CONFIG` `( flag -- )` | se a placa sem rede gravada abre a configuração pelo Bluetooth ao ligar. De fábrica: sim no C3, não na ESP32 |
+| ◆ `BOOT-BLE-CONFIG` `( flag -- )` | se a placa sem rede gravada abre a configuração pelo Bluetooth ao ligar. De fábrica: não |
 
 Sem Wi-Fi habilitado: **-300**; MQTT sem Wi-Fi: **-302**.
 

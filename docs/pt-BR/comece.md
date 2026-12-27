@@ -2,29 +2,21 @@
 
 [English](../en/getting-started.md) · Português
 
-O AIA-FORTH instala no **Windows** (10 ou mais novo, 64 bits). O pacote disponível agora é o do **ESP-Mosaico** (ESP32-S31), na página de
-[Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases). O da **ESP32** vem em seguida; o que esta página diz da ESP32 vale para ele. ESP32-C3,
-Arduino Nano RP2040 Connect e Linux vêm depois.
+O que está aqui vale para **todas as placas**. O que é só da sua está na página dela.
 
-**São dois pacotes do Mosaico, um por língua.** O nome termina em `pt` (português) ou `en` (inglês). O instalador, o editor, os programas e as
-mensagens do AIA-FORTH na placa saem todos na língua do pacote. Os menus do próprio Mosaico são da Espressif e ficam em inglês nos dois.
-Esta página usa os nomes de arquivo do pacote em português.
-
-> [!IMPORTANT]
-> **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
-> era antes. Foi uma placa só: **faça antes um backup do seu ESP-Mosaico**, a flash inteira (16 MB) e também os arquivos da
-> memória NAND (aplicativos, programas, conversas e fotos). O instalador copia os dois. Passo a passo:
-> [backup, instalação e restauração](mosaico-roteiros.md). O backup contém as senhas de Wi-Fi: guarde em lugar seguro.
+**1.** [Escolha a sua placa](placas.md) e baixe o pacote. **2.** Instale. **3.** Digite a primeira palavra.
 
 ## Do que você precisa
 
+- **Windows** 10 ou mais novo, 64 bits. A versão para Linux vem depois.
+- Uma [placa com pacote pronto para baixar](placas.md). Hoje é o ESP-Mosaico; as outras estão em testes. Sem placa, dá para instalar só no PC e já programar.
 - Um cabo USB **de dados** (alguns cabos só carregam).
-- Na ESP32 com o chip CP2102: o driver CP210x da Silicon Labs. O Mosaico não precisa de driver.
-- No Mosaico: o firmware de fábrica da Espressif, versão 0.6.0 (o instalador confere).
 
 Só isso. O pacote traz o resto e o `instalar.bat` instala sozinho, sem internet: o **Python 3.13** oficial (só se o
 PC não tiver; sem senha de administrador), o **esptool** e o **pyserial**, e o **editor**, em Python e no navegador.
 Não é preciso Arduino nem compilador.
+
+**Cada placa tem dois pacotes, um por língua.** O nome do arquivo traz a placa, a versão e a língua: `pt` (português) ou `en` (inglês). Esta página usa os nomes de arquivo do pacote em português.
 
 ## Instalar
 
@@ -40,21 +32,20 @@ O instalador:
 - grava, **confere cada byte gravado** e testa `2 3 + .` na placa;
 - se algo falhar depois de começar a gravar, oferece voltar a placa ao que era, pela cópia.
 
-Termina com `Instalado e testado`. Na ESP32 leva poucos minutos; no Mosaico, uns 20 (quase tudo na cópia de 16 MB).
+Termina com `Instalado e testado`. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
 
-**Na ESP32, a instalação apaga a placa.** No Mosaico, não: o instalador grava só o programa e as telas, e o Wi-Fi,
-a chave da IA, os aplicativos e as conversas ficam. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
+**Veja antes a página da sua placa.** Em algumas, a instalação apaga a placa; no Mosaico, não.
 
-### Opções do instalador
+| Placa | O que muda na instalação | Wi-Fi |
+|---|---|---|
+| [ESP-Mosaico (ESP32-S31)](placas/esp-mosaico.md) | [Instalar](placas/esp-mosaico.md#instalar) | [Wi-Fi](placas/esp-mosaico.md#wi-fi) |
+| [ESP32](placas/esp32.md) | [Instalar](placas/esp32.md#instalar) | [Wi-Fi](placas/esp32.md#wi-fi) |
+| [ESP32-C3 SuperMini](placas/esp32-c3.md) | [Instalar](placas/esp32-c3.md#instalar) | [Wi-Fi](placas/esp32-c3.md#wi-fi) |
+| [Arduino Nano RP2040 Connect](placas/nano-rp2040.md) | [Instalar](placas/nano-rp2040.md#instalar) | [Wi-Fi](placas/nano-rp2040.md#wi-fi) |
 
-| Situação | Comando |
-|---|---|
-| Mais de uma placa ligada | `instalar.bat --port COM9` |
-| ESP32 nova, sem nada a guardar | `instalar.bat --no-copy` |
+Mais de uma placa ligada: `instalar.bat --port COM9`.
 
 ### Escolher os módulos
-
-No Mosaico, a escolha está no [Roteiro 2](mosaico-roteiros.md#roteiro-2-instalação). Na ESP32:
 
 Antes de gravar, o `instalar.bat` mostra os módulos do pacote e quanto da memória cada um ocupa. Você escolhe; ele faz a conta e diz o que cabe:
 
@@ -62,7 +53,9 @@ Antes de gravar, o `instalar.bat` mostra os módulos do pacote e quanto da memó
 - **de fora:** fica guardado na flash e entra na memória só quando for usado (`OVERLAY`);
 - **não cabe:** mostra quanto falta, e não grava.
 
-O que um módulo precisa entra junto, e recurso que a placa não tem é avisado. Para escolher depois ou mudar, rode o `modulos.bat`. Para ver só a conta, sem placa: `modulos.bat --plan esp32`. Os seus módulos entram na lista se estiverem na pasta `meus-modulos`.
+O que um módulo precisa entra junto, e recurso que a placa não tem é avisado. Para escolher depois ou mudar, rode o `modulos.bat`. Para ver só a conta, sem placa: `modulos.bat --plan c3`. Os seus módulos entram na lista se estiverem na pasta `meus-modulos`.
+
+No Mosaico, a escolha está no [Roteiro 2](mosaico-roteiros.md#roteiro-2-instalação).
 
 ## Primeira palavra
 
@@ -91,31 +84,6 @@ Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e
   [Glossário](glossario.md).
 - **Aprender passo a passo:** [Programar em Forth](programar.md), com exemplos para digitar no PC ou na placa.
 
-## Ligar o Wi-Fi
-
-**ESP32, sem digitar Forth:** no fim da instalação o instalador pergunta se quer ligar a placa no Wi-Fi; depois, o
-`wifi.bat` faz o mesmo. A placa procura as redes, você escolhe pelo número e digita a senha, que vai pelo cabo
-direto para a placa e fica só nela. Em seguida vem a **senha da placa** (8 a 32 letras), que protege a rede própria
-da placa e o console pela rede.
-
-**ESP32 pelo celular, sem cabo:** a placa abre a rede própria **AIA-FORTH-XXXXXX**, protegida pela senha da placa,
-quando não tem rede gravada ou a rede some por 3 minutos (ou com o botão BOOT segurado 5 segundos, ou `WIFI-SETUP`).
-No celular, entre nela e abra `http://192.168.4.1`. Detalhes em [Placas](placas.md).
-
-**Em Forth:**
-
-```forth
-S" minha-rede" S" minha-senha" WIFI-JOIN
-S" usuario@broker.local" S" senha" MQTT-JOIN
-```
-
-A placa conecta, guarda sozinha e responde na língua instalada. `.WIFI` e `.MQTT` mostram o estado. No `MQTT-JOIN`,
-o usuário vai no endereço (`usuario@servidor`); broker sem login: `S" broker.local" S" " MQTT-JOIN`.
-**No máximo dois `S"` digitados na mesma linha** (o padrão Forth 2012 dá duas áreas ao `S"` digitado; o terceiro
-escreve por cima do primeiro).
-
-**Mosaico:** o Wi-Fi é na tela dele, *Settings > Network*. O instalador não pede nem grava senha nenhuma.
-
 ## Atualizar
 
 Descompacte o pacote novo e rode o `atualizar.bat` dele. Ele faz a mesma cópia dupla, troca só o programa e as
@@ -137,10 +105,9 @@ O `restaurar.bat` confere o sha256 da cópia e o MAC da placa, pergunta e confer
 
 | Problema | O que fazer |
 |---|---|
-| A ESP32 não responde ao instalador | segure BOOT, aperte e solte RESET, solte BOOT e rode de novo |
-| A porta não aparece (ESP32) | instale o driver CP210x |
+| A porta não aparece | use um cabo USB de dados, não só de carga; na ESP32, instale o driver CP210x |
+| A placa não responde ao instalador | siga os botões da [página da sua placa](placas.md), na parte Instalar |
 | A USB do Mosaico travou na leitura ("Write timeout") | nada foi gravado: aperte POWER, espere a tela acender e rode de novo |
 | O Mosaico não liga | desligado, segure BOOT e toque POWER (tela preta = modo de gravação) e rode o `restaurar.bat` |
-| Cabo não reconhecido | use um cabo USB de dados, não só de carga |
 
 O LEIA-ME de cada pacote tem tudo isso em detalhe.

@@ -1,0 +1,55 @@
+# Connecting the board to Wi-Fi
+
+[← All boards](boards.md) · English · [Português](../pt-BR/wifi.md)
+
+For the [ESP32](boards/esp32.md) and the [ESP32-C3](boards/esp32-c3.md). On the C3, the phone method is still being tested.
+
+- On the **ESP-Mosaico**, Wi-Fi is set on its own screen: *Settings > Network*.
+- On the **Nano RP2040 Connect**, use the Forth line, [further down](#in-forth).
+
+The board only sees **2.4 GHz** networks. Once connected, it reconnects by itself at every start and when the network comes back.
+
+## There are two different passwords
+
+| Password | What it is |
+|---|---|
+| **home Wi-Fi** | the one of your router |
+| **board** | you make it up, 8 to 32 letters, no spaces; it protects the board's own network and the console over the network |
+
+The passwords go straight to the board and stay only there. They are not kept in any file on the computer.
+
+## Over the cable, with `wifi.bat`
+
+1. Plug the board into USB and run `wifi.bat`. At the end of the installation, the installer also offers this.
+2. Pick your network by number.
+3. Type the home Wi-Fi password. The board answers that it connected or gives the reason it failed.
+4. Create the board password.
+
+## From the phone, with no cable and no app
+
+You need the board password, created once with `wifi.bat`. Without it, the board's own network does not open.
+
+1. The board opens the network **AIA-FORTH-XXXXXX** when it has no stored network or when the network is gone for 3 minutes. To open it right away, hold the **BOOT** button for 5 seconds with the board powered, or type `WIFI-SETUP`.
+2. On the phone, join that network with the board password.
+3. The board's page opens by itself. If it does not, type in the phone's browser the address that `wifi.bat` shows.
+4. Pick your network, type its password and tap **Connect**.
+
+The board tests before switching: if it does not connect, it keeps the network it had. It does not restart, and the program keeps running. Once connected, its own network closes by itself in 30 seconds. It also closes if a program turns on the radio between boards (`PEERS`).
+
+## From the browser editor
+
+In the menu **Board > Connect the board to Wi-Fi...**, pick the network from the list and type the password in the hidden field.
+
+## In Forth
+
+```forth
+S" my-network" S" my-password" WIFI-JOIN
+S" user@broker.local" S" password" MQTT-JOIN
+```
+
+The board connects, stores the settings by itself and answers in the installed language. `.WIFI` and `.MQTT` show
+the state. In `MQTT-JOIN`, the user goes in the address (`user@server`); broker without login:
+`S" broker.local" S" " MQTT-JOIN`. **At most two typed `S"` on the same line** (the Forth 2012 standard gives the
+typed `S"` two areas; the third writes over the first).
+
+`WIFI-STATUS .` shows `2` when connected. `WIFI-FORGET` makes the board forget the network. Never write the password in a `.fs` file or in a module.

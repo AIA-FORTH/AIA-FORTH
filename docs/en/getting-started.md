@@ -2,29 +2,21 @@
 
 English · [Português](../pt-BR/comece.md)
 
-AIA-FORTH installs on **Windows** (10 or newer, 64-bit). The package available now is for the **ESP-Mosaico** (ESP32-S31), on the
-[Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page. The **ESP32** package comes next; what this page says about the ESP32 is for
-that package. ESP32-C3, Arduino Nano RP2040 Connect and Linux come later.
+What is here applies to **every board**. What belongs only to yours is on its own page.
 
-**There are two Mosaico packages, one per language.** The name ends in `en` (English) or `pt` (Portuguese). The installer, the editor, the
-programs and the AIA-FORTH messages on the board all come in the language of the package. The Mosaico's own menus are Espressif's and stay
-in English in both. This page uses the file names of the English package.
-
-> [!IMPORTANT]
-> **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
-> including going back to how it was. It was one board only: **back up your ESP-Mosaico first**, the whole flash (16 MB) and
-> also the files in the NAND memory (apps, programs, conversations and photos). The installer copies both. Step by step:
-> [backup, installation and restore](mosaico-howto.md). The backup contains the Wi-Fi passwords: keep it somewhere safe.
+**1.** [Choose your board](boards.md) and download the package. **2.** Install. **3.** Type the first word.
 
 ## What you need
 
+- **Windows** 10 or newer, 64-bit. The Linux version comes later.
+- A [board with a package ready to download](boards.md). Today that is the ESP-Mosaico; the others are in testing. Without a board, you can install on the PC only and start programming.
 - A USB **data** cable (some cables only charge).
-- On an ESP32 with the CP2102 chip: the Silicon Labs CP210x driver. The Mosaico needs no driver.
-- On the Mosaico: the Espressif factory firmware, version 0.6.0 (the installer checks).
 
 That is all. The package brings the rest and `install.bat` installs it by itself, with no internet: the official
 **Python 3.13** (only if the PC does not have it; no administrator password), **esptool** and **pyserial**, and the
 **editor**, in Python and in the browser. No Arduino and no compiler.
+
+**Each board has two packages, one per language.** The file name gives the board, the version and the language: `en` (English) or `pt` (Portuguese). This page uses the file names of the English package.
 
 ## Install
 
@@ -40,22 +32,20 @@ The installer:
 - writes, **checks every byte written** and tests `2 3 + .` on the board;
 - if something fails after writing has started, it offers to put the board back as it was, from the copy.
 
-It ends with `Installed and tested`. On the ESP32 it takes a few minutes; on the Mosaico, about 20 (mostly the 16 MB copy).
+It ends with `Installed and tested`. The flash copy holds the Wi-Fi passwords: keep it somewhere safe.
 
-**On the ESP32, installing erases the board.** On the Mosaico it does not: the installer writes only the program and
-the screens, and Wi-Fi, the AI key, apps and conversations stay. The flash copy holds the Wi-Fi passwords: keep it
-somewhere safe.
+**Check your board's page first.** On some boards, installing erases the board; on the Mosaico it does not.
 
-### Installer options
+| Board | What changes in the installation | Wi-Fi |
+|---|---|---|
+| [ESP-Mosaico (ESP32-S31)](boards/esp-mosaico.md) | [Install](boards/esp-mosaico.md#install) | [Wi-Fi](boards/esp-mosaico.md#wi-fi) |
+| [ESP32](boards/esp32.md) | [Install](boards/esp32.md#install) | [Wi-Fi](boards/esp32.md#wi-fi) |
+| [ESP32-C3 SuperMini](boards/esp32-c3.md) | [Install](boards/esp32-c3.md#install) | [Wi-Fi](boards/esp32-c3.md#wi-fi) |
+| [Arduino Nano RP2040 Connect](boards/nano-rp2040.md) | [Install](boards/nano-rp2040.md#install) | [Wi-Fi](boards/nano-rp2040.md#wi-fi) |
 
-| Situation | Command |
-|---|---|
-| More than one board plugged in | `install.bat --port COM9` |
-| New ESP32, nothing to keep | `install.bat --no-copy` |
+More than one board plugged in: `install.bat --port COM9`.
 
 ### Choosing the modules
-
-On the Mosaico, the choice is in [Procedure 2](mosaico-howto.md#procedure-2-installation). On the ESP32:
 
 Before writing, `install.bat` shows the modules in the package and how much memory each one takes. You choose; it does the math and tells you what fits:
 
@@ -63,7 +53,9 @@ Before writing, `install.bat` shows the modules in the package and how much memo
 - **outside:** it is stored in flash and enters memory only when used (`OVERLAY`);
 - **does not fit:** it shows how much is missing, and does not write it.
 
-Whatever a module needs comes along, and you are told about any resource the board does not have. To choose later or change your mind, run `modules.bat`. To see only the math, with no board: `modules.bat --plan esp32`. Your own modules join the list if they are in the `meus-modulos` folder.
+Whatever a module needs comes along, and you are told about any resource the board does not have. To choose later or change your mind, run `modules.bat`. To see only the math, with no board: `modules.bat --plan c3`. Your own modules join the list if they are in the `meus-modulos` folder.
+
+On the Mosaico, the choice is in [Procedure 2](mosaico-howto.md#procedure-2-installation).
 
 ## First word
 
@@ -92,31 +84,6 @@ Both editors, the window one and the browser one, **read back what they sent and
   follow the [Glossary](glossary.md).
 - **Learn step by step:** [Programming in Forth](programming.md), with examples to type on the PC or on the board.
 
-## Turning on Wi-Fi
-
-**ESP32, with no Forth typing:** at the end of the install, the installer asks whether to connect the board to
-Wi-Fi; later, `wifi.bat` does the same. The board scans the networks, you pick yours by number and type the
-password, which goes over the cable straight to the board and stays only there. Then comes the **board password**
-(8 to 32 letters), which protects the board's own network and the console over the network.
-
-**ESP32 from the phone, with no cable:** the board opens its own network **AIA-FORTH-XXXXXX**, protected by the board
-password, when it has no saved network or the network is gone for 3 minutes (or with the BOOT button held for 5
-seconds, or `WIFI-SETUP`). On the phone, join it and open `http://192.168.4.1`. Details in [Boards](boards.md).
-
-**In Forth:**
-
-```forth
-S" my-network" S" my-password" WIFI-JOIN
-S" user@broker.local" S" password" MQTT-JOIN
-```
-
-The board connects, stores the settings by itself and answers in the installed language. `.WIFI` and `.MQTT` show
-the state. In `MQTT-JOIN`, the user goes in the address (`user@server`); broker without login:
-`S" broker.local" S" " MQTT-JOIN`. **At most two typed `S"` on the same line** (the Forth 2012 standard gives the
-typed `S"` two areas; the third writes over the first).
-
-**Mosaico:** Wi-Fi is set on its own screen, *Settings > Network*. The installer never asks for or writes a password.
-
 ## Updating
 
 Unzip the new package and run its `update.bat` (update). It makes the same double copy, replaces only the program
@@ -138,10 +105,9 @@ Each copy goes in `Documents\AIA-FORTH\copias-flash\`, in its own folder with th
 
 | Problem | What to do |
 |---|---|
-| The ESP32 does not respond to the installer | hold BOOT, press and release RESET, release BOOT and run again |
-| The port does not appear (ESP32) | install the CP210x driver |
+| The port does not appear | use a USB data cable, not a charge-only one; on the ESP32, install the CP210x driver |
+| The board does not respond to the installer | use the buttons as described on [your board's page](boards.md), under Install |
 | The Mosaico's USB got stuck while reading ("Write timeout") | nothing was written: press POWER, wait for the screen and run again |
 | The Mosaico does not start | while off, hold BOOT and tap POWER (black screen = download mode) and run `restore.bat` |
-| Cable not recognized | use a USB data cable, not a charge-only one |
 
 The README of each package has all of this in detail.

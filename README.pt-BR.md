@@ -8,28 +8,25 @@
 
 **Você não precisa conhecer Forth. Com o arquivo para IA, a sua IA conhece.**
 
-## No ESP-Mosaico, da Espressif
+## Escolha a sua placa
 
-O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA da própria placa escreve, testa, corrige e salva programas em Forth, que viram aplicativos na tela, com ícone desenhado por ela.
+| Placa | Situação | Baixar | Boa para |
+|---|---|---|---|
+| **[ESP-Mosaico (ESP32-S31)](docs/pt-BR/placas/esp-mosaico.md)** | **pronta para baixar** | [português](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) · [inglês](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) | tela de toque, aplicativos com ícone e IA na própria placa |
+| **[ESP32](docs/pt-BR/placas/esp32.md)** | **em testes** | — | programas grandes, jogos com tela no computador, Wi-Fi |
+| **[ESP32-C3 SuperMini](docs/pt-BR/placas/esp32-c3.md)** | **em testes** | — | pequena e barata, para automação da casa |
+| **[Arduino Nano RP2040 Connect](docs/pt-BR/placas/nano-rp2040.md)** | **em testes** | — | sensor de movimento e microfone na placa |
+| ESP32-S3 | prevista | — |  |
 
-Pedimos à IA da placa os mesmos programas nas duas linguagens e medimos, sem corrigir nada:
+**Pronta para baixar:** pacote publicado e testado na placa. **Em testes:** o AIA-FORTH já roda na placa, mas o pacote ainda não foi publicado. **Prevista:** ainda não começou.
 
-| Programa escrito pela IA da placa | Lua | AIA-FORTH nativo | Diferença |
-|---|---:|---:|---:|
-| 8 rainhas, 92 soluções | 228 ms | **18,5 ms** | **12 vezes mais rápido** |
-| ordenar 200 números | 26 ms | **7,4 ms** | **3,5 vezes** |
-| Collatz até 2999 | 763 ms | **26 ms** | **29 vezes** |
-| primos até 8192 | 31 ms | **1,8 ms** | **17 vezes** |
+O programa em Forth é o mesmo em todas. [Compare os recursos das placas](docs/pt-BR/placas.md#o-que-cada-placa-tem).
 
-Só o cálculo, firmware v22, em 26 e 27/12/2026. No AIA-FORTH, três programas escritos pela IA para cada tarefa; a tabela mostra o do meio. O resultado muda com o que a IA escreve: na ordenação, de 1,9 a 7,4 ms. [Como foi medido, os programas e os limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
+## O que já foi medido
 
-Em outra comparação, com os dois programas das rainhas escritos por nós com o mesmo método, em 23/12: 18,4 ms no AIA-FORTH nativo, 181,7 ms no interpretado e 306,5 ms no Lua. [Os dois programas](docs/pt-BR/mosaico.md).
-
-> [!IMPORTANT]
-> **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
-> era antes. Foi uma placa só: **faça antes um backup do seu ESP-Mosaico**, a flash inteira (16 MB) e também os arquivos da
-> memória NAND (aplicativos, programas, conversas e fotos). O instalador copia os dois. Passo a passo:
-> [backup, instalação e restauração](docs/pt-BR/mosaico-roteiros.md). O backup contém as senhas de Wi-Fi: guarde em lugar seguro.
+- **No ESP-Mosaico,** pedimos à IA da placa os mesmos programas em Lua e em AIA-FORTH. Em código de máquina, o AIA-FORTH foi de **3,5 a 29 vezes mais rápido**, em quatro programas. [Tabela, programas e limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
+- **No ESP32,** foi mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
+- **No ESP32-C3,** o [ILLUMINARE](docs/pt-BR/illuminare.md) controla as luzes de uma casa de verdade, sem computador.
 
 **Leia os programas:** [Pong, os módulos, os exemplos e as medições](source/pt-BR/README.md), todos em código-fonte.
 
@@ -49,13 +46,11 @@ Em outra comparação, com os dois programas das rainhas escritos por nós com o
 
 ## Comece
 
-1. Baixe o pacote do ESP-Mosaico na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases). São dois: o `pt` é todo em português, o `en` é todo em inglês.
+1. [Escolha a sua placa](#escolha-a-sua-placa) e baixe o pacote dela. São dois por placa: o `pt` é todo em português, o `en` é todo em inglês.
 2. Extraia o zip inteiro, ligue a placa na USB e rode `instalar.bat`. Ele instala sozinho tudo o que o PC precisa.
 3. Abra o atalho **AIA-FORTH (editor)**, escolha a placa e digite `2 3 + .` → `5  ok`
 
-O pacote disponível agora é o do ESP-Mosaico. O da ESP32 vem em seguida.
-
-Requisitos, Wi-Fi e solução de problemas: [Comece aqui](docs/pt-BR/comece.md).
+Requisitos, cópia de segurança e solução de problemas: [Comece aqui](docs/pt-BR/comece.md).
 
 ## Forth em quatro linhas
 
@@ -70,8 +65,9 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 ## Mais detalhes
 
 - **Aprender:** do zero até um módulo guardado na placa. [Programar em Forth](docs/pt-BR/programar.md).
-- **Desempenho:** no ESP32, mais rápido que o MicroPython em todos os testes, inclusive no modo viper. [Tabela completa e como repetir](docs/pt-BR/desempenho.md).
-- **Placas:** ESP32, ESP32-C3, Arduino Nano RP2040 Connect e ESP-Mosaico suportadas. [Recursos, pinos e configuração](docs/pt-BR/placas.md).
+- **Placas:** a página de cada uma, com pinos e limites. [Placas](docs/pt-BR/placas.md).
+- **Wi-Fi:** pelo cabo ou pelo celular. [Ligar a placa no Wi-Fi](docs/pt-BR/wifi.md).
+- **ESP-Mosaico em detalhe:** desempenho, aplicativos e a IA da placa. [AIA-FORTH no ESP-Mosaico](docs/pt-BR/mosaico.md).
 - **Exemplos:** o jogo NOVA, o [ILLUMINARE](docs/pt-BR/illuminare.md) e o Catch. [Como funcionam](docs/pt-BR/exemplos.md).
 - **Glossário:** todas as palavras, com exemplo e resultado. [Glossário](docs/pt-BR/glossario.md).
 - **Módulos:** escrever, testar, guardar, overlay, `RUN`, `CHAIN` e catálogo. [Módulos](docs/pt-BR/modulos.md).

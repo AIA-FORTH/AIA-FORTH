@@ -4,11 +4,7 @@ English · [Português](../pt-BR/mosaico.md)
 
 AIA-FORTH runs **inside the factory firmware** of the ESP-Mosaico (ESP32-S31, RISC-V), next to Lua. The screen, the camera, Lua, the apps and the board's AI keep working. What comes in is a language that you test word by word, that becomes machine code on the board itself, and that the Mosaico's AI already knows how to use.
 
-> [!IMPORTANT]
-> **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
-> including going back to how it was. It was one board only: **back up your ESP-Mosaico first**, the whole flash (16 MB) and
-> also the files in the NAND memory (apps, programs, conversations and photos). The installer copies both. Step by step:
-> [backup, installation and restore](mosaico-howto.md). The backup contains the Wi-Fi passwords: keep it somewhere safe.
+**To download and install:** [ESP-Mosaico board page](boards/esp-mosaico.md). This page has the details: performance, apps, screen and the board's AI.
 
 | | |
 |---|---|
@@ -17,8 +13,6 @@ AIA-FORTH runs **inside the factory firmware** of the ESP-Mosaico (ESP32-S31, RI
 | Forth memory | 128 KB, in PSRAM |
 | Room for machine code | 72 KB |
 | Where programs live | in the NAND memory, `/aia` folder |
-
-Pins, limits and resources: [Boards](boards.md#esp-mosaico-esp32-s31).
 
 ## Performance: the same calculation in AIA-FORTH and in Lua
 
@@ -279,23 +273,6 @@ REMOTE esp32 MS-TICKS .      \ how many ms the other board has been on
 
 Measured: 20 calls in 655 ms from the Mosaico to the ESP32. How to set it up: [Boards that talk to each other](modules.md#boards-that-talk-to-each-other-peers-and-peers-call).
 
-## Installing, going back and removing
+## Download and install
 
-The installer checks the firmware version, copies the whole flash twice, compares the copies and only then asks whether it may write. It writes the program and the screens; the Wi-Fi and the AI key stay as they are. Step by step: [Getting started](getting-started.md).
-
-- **Going back to what it was:** `restore.bat`, from the copy.
-- **Removing only the icon and the AI instructions:** `forth --uninstall`. To bring them back: `forth --reinstall`.
-
-**Your files.** Apps, programs, conversations and photos live in another memory, the NAND, outside the flash copy. The installer copies these files over Wi-Fi before writing, checks them afterwards and puts them back if any is missing. So connect the Mosaico to the same network as the computer before you start.
-
-Why so careful: the factory firmware formats the NAND when it cannot open it, and that happens after about 128 MB have been written, with or without AIA-FORTH. We reproduced the cause on the PC, with the same code, and the AIA-FORTH firmware has fixed it since v20. Going back to an earlier firmware loses the fix: copy your files first.
-
-## What is still missing
-
-| Subject | Status on December 27, 2026 |
-|---|---|
-| installer packages | the two v22 packages (English and Portuguese) were installed on a real board on December 27, 2026, over an existing AIA-FORTH, choosing modules. Starting from the factory state was tested on the board with v21. It was one board only |
-| `put-back.bat` | tested only on the PC, with a simulated board |
-| overlay and `CHAIN` | not checked on the Mosaico; `RUN` was tested on the board on December 26, 2026 |
-| browser editor, over the cable | tested only with a simulated Mosaico on the PC |
-| I2C, Wi-Fi, MQTT and BLE from Forth | the words exist and give -310 |
+Download, installation, Wi-Fi, pins, limits and what is still missing: [ESP-Mosaico board page](boards/esp-mosaico.md).

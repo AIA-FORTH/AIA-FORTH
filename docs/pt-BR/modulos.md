@@ -170,7 +170,7 @@ A pasta `modulos` do pacote já está nesse formato. Para servir do seu PC, rode
 python -m http.server 8377
 ```
 
-Na placa, com o Wi-Fi ligado (veja [Comece aqui](comece.md)):
+Na placa, com o Wi-Fi ligado (veja [Ligar a placa no Wi-Fi](wifi.md)):
 
 ```forth
 S" http://endereco-do-seu-pc:8377" CATALOG-SERVER
