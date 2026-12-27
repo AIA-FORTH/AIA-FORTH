@@ -13,7 +13,7 @@ O AIA-FORTH roda **dentro do firmware de fábrica** do ESP-Mosaico (ESP32-S31, R
 | | |
 |---|---|
 | Firmware da Espressif | 0.6.0 |
-| Firmware do AIA-FORTH | v21, gravado e testado na placa em 23/12/2026 |
+| Firmware do AIA-FORTH | v22, gravado e testado na placa em 26/12/2026, em inglês e em português |
 | Memória do Forth | 128 KB, na PSRAM |
 | Espaço para código de máquina | 72 KB |
 | Onde ficam os programas | na memória NAND, pasta `/aia` |
@@ -294,9 +294,8 @@ Por que tanto cuidado: o firmware de fábrica formata a NAND quando não consegu
 
 | Assunto | Situação em 26/12/2026 |
 |---|---|
-| pacote do instalador com a v21 | instalado numa placa de verdade em 26/12/2026; escolher módulos durante a instalação e o `devolver.bat` só foram testados no PC, com placa simulada |
-| mensagens da placa em português | o firmware do Mosaico só existe com mensagens em inglês |
-| `COMPILE-NATIVE BASE` | não testado na placa |
+| pacotes do instalador com a v22 | o firmware que vai neles foi testado numa placa de verdade; os pacotes, só no PC, com placa simulada. O pacote anterior (v21) foi instalado numa placa de verdade em 26/12/2026 |
+| escolher módulos durante a instalação, e o `devolver.bat` | testados só no PC, com placa simulada |
 | overlay e `CHAIN` | não conferidos no Mosaico; `RUN` foi testado na placa em 26/12/2026 |
 | editor do navegador, pelo cabo | testado só com o Mosaico imitado no PC |
 | I2C, Wi-Fi, MQTT e BLE pelo Forth | as palavras existem e dão -310 |

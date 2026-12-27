@@ -2,7 +2,7 @@
 
 [English](../../en/ai/aia-forth-for-ai-mosaico.md) · Português
 
-Versão 1 · 26/12/2026 · firmware v21 do AIA-FORTH para o ESP-Mosaico (ESP32-S31). Lista de palavras conferida com o `WORDS` do
+Versão 1 · 26/12/2026 · firmware v22 do AIA-FORTH para o ESP-Mosaico (ESP32-S31). Lista de palavras conferida com o `WORDS` do
 `aia-forth.exe` e com o código do firmware.
 
 Você, IA, vai escrever um programa em **AIA-FORTH** para a placa **ESP-Mosaico**. O AIA-FORTH segue o Forth ANS, mas **não é o

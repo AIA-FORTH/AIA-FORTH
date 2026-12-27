@@ -20,7 +20,7 @@ We asked the board's AI for the same program in both languages and measured them
 | sorting 200 numbers | 26 ms | **2 ms** | **13 times** |
 | Collatz up to 2999 | 765 ms | **27 ms** | **28 times** |
 
-Calculation only, median, on the board, December 26, 2026, with the AI's new instructions, which come in the next firmware version. [How it was measured, the programs and the limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
+Calculation only, median, on the board, December 26, 2026, with the AI's new instructions, which are in firmware v22. [How it was measured, the programs and the limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
 
 In another comparison, with both queens programs written by us using the same method, on December 23: 18.4 ms in native AIA-FORTH, 181.7 ms interpreted and 306.5 ms in Lua. [Both programs](docs/en/mosaico.md).
 
@@ -48,10 +48,11 @@ In another comparison, with both queens programs written by us using the same me
 
 ## Getting started
 
-1. Install the Python packages: `python -m pip install esptool pyserial`
-2. Download and unpack the AIA-FORTH package. It is on the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page.
-3. Plug the board into USB and run `instalar.bat`.
-4. Run `abrir_editor.bat`, choose the board and type `2 3 + .` → `5  ok`
+1. Download the ESP-Mosaico package from the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page. There are two: `en` is all in English, `pt` is all in Portuguese.
+2. Extract the whole zip, plug the board into USB and run `install.bat`. It installs by itself everything the PC needs.
+3. Open the shortcut **AIA-FORTH (editor)**, choose the board and type `2 3 + .` → `5  ok`
+
+The package available now is for the ESP-Mosaico. The one for the ESP32 comes next.
 
 Requirements, Wi-Fi and troubleshooting: [Getting started](docs/en/getting-started.md).
 

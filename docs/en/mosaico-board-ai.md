@@ -76,8 +76,8 @@ Machine instructions spent at each use, counted in the emulator, in code already
    sorting 9 times lighter in the emulator.
 2. **Compile every word.** One forgotten word, called by the inner loop, throws away what was gained.
 3. **Recursion with `RECURSE`.**
-4. **Do not use the name of a word that already exists** (`ABS`, `FILL`, `ERASE`, `KEY`). Yours is slower and hides the original from the
-   programs that follow, until Forth restarts.
+4. **Do not use the name of a word that already exists** (`ABS`, `FILL`, `ERASE`, `KEY`). Yours is slower and hides the original while it is in
+   memory. Since v22, the words of an App leave the memory when it ends.
 5. **Leave the loop as soon as the answer is known:** `UNLOOP EXIT` or `LEAVE`.
 6. **To clear an array, use `ERASE` or `FILL`,** not a loop.
 
@@ -85,14 +85,14 @@ Variable or stack makes almost no difference: use whichever keeps the word simpl
 
 ### How to use this today
 
-The new instructions come with the next firmware; those of v21 do not have these rules yet. Until then, add to the request:
+The new instructions come inside firmware v22: with it, just ask. With v21 or older, update, or add to the request:
 
 ```
 Make it fast: in the innermost loop do not call small helper words, write the array access in place (I CELLS Q + @). Use RECURSE for recursion. Do not redefine existing words. When the result is right, run COMPILE-NATIVE name for every word, none left out, and test again.
 ```
 
-The measurements above were made with the new instructions placed on the board only for the test. This sentence, on its own, has not been
-tested yet.
+The measurements above were made on v21, with the new instructions placed on the board for the test. The requests have not been repeated on
+v22 yet. The sentence above, on its own, has not been tested.
 
 In a game the gain shows less: the time goes into drawing and into each frame's wait (`30 MS`), not into the calculation.
 

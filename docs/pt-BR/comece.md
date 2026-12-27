@@ -2,8 +2,13 @@
 
 [English](../en/getting-started.md) · Português
 
-A versão 1.0 instala no **Windows** (10 ou mais novo, 64 bits), em duas placas: **ESP32** e **ESP-Mosaico**
-(ESP32-S31). Cada uma tem o seu pacote. ESP32-C3, Arduino Nano RP2040 Connect e Linux vêm depois.
+A versão 1.0 instala no **Windows** (10 ou mais novo, 64 bits). O pacote disponível agora é o do **ESP-Mosaico** (ESP32-S31), na página de
+[Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases). O da **ESP32** vem em seguida; o que esta página diz da ESP32 vale para ele. ESP32-C3,
+Arduino Nano RP2040 Connect e Linux vêm depois.
+
+**São dois pacotes do Mosaico, um por língua.** O nome termina em `pt` (português) ou `en` (inglês). O instalador, o editor, os programas e as
+mensagens do AIA-FORTH na placa saem todos na língua do pacote. Os menus do próprio Mosaico são da Espressif e ficam em inglês nos dois.
+Esta página usa os nomes de arquivo do pacote em português.
 
 > [!IMPORTANT]
 > **A instalação no ESP-Mosaico foi testada numa placa de verdade em 26/12/2026**, partindo da fábrica, com a volta ao que
@@ -25,13 +30,13 @@ Não é preciso Arduino nem compilador.
 
 1. Descompacte o pacote da sua placa.
 2. Ligue a placa na USB (ou nenhuma, para instalar só no PC).
-3. Rode `instalar.bat` e escolha a língua. Ela vale para o instalador, o editor e as mensagens da placa.
+3. Rode `instalar.bat`.
 
 O instalador:
 - instala o AIA-FORTH no PC (`Documentos\AIA-FORTH`), com os atalhos **AIA-FORTH (editor)** e **AIA-FORTH (navegador)**;
 - **copia a flash inteira** da placa, lendo duas vezes e conferindo pelo sha256 que as leituras são iguais
   (sem duas iguais, para sem apagar nada);
-- **pergunta antes de gravar**: digite `SIM` (em inglês, `YES`);
+- **pergunta antes de gravar**: digite `SIM` (no pacote em inglês, `YES`);
 - grava, **confere cada byte gravado** e testa `2 3 + .` na placa;
 - se algo falhar depois de começar a gravar, oferece voltar a placa ao que era, pela cópia.
 
@@ -44,11 +49,12 @@ a chave da IA, os aplicativos e as conversas ficam. A cópia da flash tem as sen
 
 | Situação | Comando |
 |---|---|
-| Escolher a língua sem a pergunta | `instalar.bat --language pt` (ou `en`) |
 | Mais de uma placa ligada | `instalar.bat --port COM9` |
 | ESP32 nova, sem nada a guardar | `instalar.bat --no-copy` |
 
-### Escolher os módulos (ESP32)
+### Escolher os módulos
+
+No Mosaico, a escolha está no [Roteiro 2](mosaico-roteiros.md#roteiro-2-instalação). Na ESP32:
 
 Antes de gravar, o `instalar.bat` mostra os módulos do pacote e quanto da memória cada um ocupa. Você escolhe; ele faz a conta e diz o que cabe:
 
@@ -113,8 +119,9 @@ escreve por cima do primeiro).
 ## Atualizar
 
 Descompacte o pacote novo e rode o `atualizar.bat` dele. Ele faz a mesma cópia dupla, troca só o programa e as
-mensagens e mantém a língua da placa. **Módulos, blocos e redes gravadas ficam.** Os módulos compilados em nativo
-rodam interpretados até um novo `COMPILE-NATIVE` (a placa avisa). Para trocar a língua: `atualizar.bat --language en`.
+mensagens. No Mosaico, o AIA-FORTH fica na língua do pacote. **Módulos, blocos e redes gravadas ficam.** Os módulos compilados em nativo
+rodam interpretados até um novo `COMPILE-NATIVE` (a placa avisa). Para trocar a língua no Mosaico, rode a atualização
+do pacote na outra língua (no inglês, `update.bat`).
 
 ## Voltar a placa ao que era antes
 

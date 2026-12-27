@@ -12,7 +12,7 @@ Três roteiros curtos, na ordem em que se usam. O que cada parte faz por dentro 
 
 1. Ponha o Mosaico no cabo USB (de dados) e ligue-o.
 2. Na tela dele, em **Settings > Network**, entre na mesma rede Wi-Fi do computador.
-3. Baixe o pacote do Mosaico, clique nele com o botão direito e escolha **Extrair tudo**.
+3. Baixe o pacote do Mosaico em português (o nome termina em `pt`) na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases), clique nele com o botão direito e escolha **Extrair tudo**.
 4. Feche os programas pesados e não deixe o computador dormir: a cópia leva uns 15 minutos.
 
 O Mosaico guarda as coisas em dois lugares, e o backup precisa dos dois:
@@ -26,7 +26,7 @@ O Mosaico guarda as coisas em dois lugares, e o backup precisa dos dois:
 
 O `instalar.bat` faz o backup completo **antes** de perguntar se pode gravar. Para fazer só o backup, pare nessa pergunta.
 
-1. Na pasta extraída, rode `instalar.bat` e escolha a língua.
+1. Na pasta extraída, rode `instalar.bat`.
 2. Ele copia os seus arquivos da NAND e confere cada um. Leia o aviso: arquivo com **espaço ou acento no nome** não é
    copiado, e a lista aparece na tela. Use nomes só com letras sem acento, números, `-` e `_`.
 3. Ele pergunta os módulos e os exemplos. Para fazer só o backup, aperte **Enter** nas duas perguntas.
@@ -42,7 +42,7 @@ O backup fica em `Documentos\AIA-FORTH\copias-flash\esp32s31-<mac>-<data>`. Conf
 
 ## Roteiro 2: instalação
 
-1. Rode `instalar.bat` e escolha a língua.
+1. Rode `instalar.bat`.
 2. Espere a cópia dos seus arquivos.
 3. **Escolha os módulos.** Digite os números, separados por espaço, ou só Enter para nenhum:
 
@@ -53,7 +53,8 @@ O backup fica em `Documentos\AIA-FORTH\copias-flash\esp32s31-<mac>-<data>`. Conf
    | `LEDS` | acender e apagar os LEDs de uma ESP32 pelo rádio |
 
    O instalador mostra quanto cada um ocupa e quanto sobra. Digite `SIM` para aceitar.
-4. **Escolha os exemplos** que quer no menu: `*` para todos, só Enter para nenhum.
+4. **Escolha os exemplos** que quer no menu: `*` para todos, só Enter para nenhum. O **Pong** ganha também um ícone na
+   tela principal.
 5. Espere as duas leituras da flash, de uns 7 minutos cada.
 6. Quando ele perguntar, digite `SIM`. Daí em diante, não tire o cabo.
 7. No fim aparece `Instalado e testado`, e os módulos escolhidos são gravados e conferidos.

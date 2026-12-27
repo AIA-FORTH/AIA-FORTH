@@ -1,6 +1,6 @@
 <!-- Copy of the aia_forth skill (source: SKILL.md). Do not edit here. -->
-> These are the instructions of the ESP-Mosaico's own AI for AIA-FORTH, in the version of December 26, 2026, for the next firmware. The ones inside
-> firmware v21 are the same without rules 7 and 8 and without the "Fast programs" section. Nothing to install. How to ask for a program:
+> These are the instructions of the ESP-Mosaico's own AI for AIA-FORTH, as they are in firmware v22 (December 26, 2026). Nothing to install:
+> they come with the firmware. How to ask for a program:
 > [The board's AI](../mosaico-board-ai.md) · [A IA da placa](../../pt-BR/mosaico-ia-da-placa.md).
 
 # AIA-FORTH
@@ -18,6 +18,8 @@ user asks for anything in Forth or AIA-FORTH, or asks you to write, test or fix 
 - `aia_forth_app_save` `{ "app_id": "blink_count", "display_name": "Count", "code": "..." }`: saves a
   Forth program as an App on the launcher menu, with the AIA-FORTH logo or with your own drawing (`icon`, below). Opening the App runs the code and
   shows what it prints on the screen (a tap stops a running program; when it ends, a tap runs it again).
+  When the program ends or is stopped its words leave the memory, so an App never changes what the next one sees; a module it
+  installs with `INSTALL` stays. Words you define with `aia_forth_eval` stay until `aia_forth_restart`.
   A program that draws (see "Screen and touch") gets the whole screen and the taps.
   Use it only when the user asks for an App, an icon or a game. Test the code with `aia_forth_eval` first.
 - Icon of the App: first save the drawing with `write_file` as `/nand/aia/<app_id>.icon`, then call
@@ -166,7 +168,7 @@ and they can run words on this one, by radio (ESP-NOW: board to board, no router
 
 ## References
 Read them with `read_file` and these absolute paths:
-- `/nand/skills/aia_forth/references/guide.md`: the AIA-FORTH guide for AIs (rules, the words, examples). In English.
+- `/nand/skills/aia_forth/references/guide.md`: the AIA-FORTH guide for AIs (rules, the words, examples). In the language of the installed firmware.
 - `/nand/skills/aia_forth/references/glossary.md`: the glossary index. It lists every word and the part that explains it
   (`/nand/skills/aia_forth/references/glossary-1.md`, `-2.md`, `-3.md`; each part has every word with its stack effect and an
-  example, in English). Read the index, then only the part you need: each part can be read whole.
+  example, in the language of the installed firmware). Read the index, then only the part you need: each part can be read whole.

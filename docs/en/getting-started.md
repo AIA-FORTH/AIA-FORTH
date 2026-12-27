@@ -2,8 +2,13 @@
 
 English · [Português](../pt-BR/comece.md)
 
-Version 1.0 installs on **Windows** (10 or newer, 64-bit), on two boards: **ESP32** and **ESP-Mosaico**
-(ESP32-S31). Each has its own package. ESP32-C3, Arduino Nano RP2040 Connect and Linux come later.
+Version 1.0 installs on **Windows** (10 or newer, 64-bit). The package available now is for the **ESP-Mosaico** (ESP32-S31), on the
+[Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page. The **ESP32** package comes next; what this page says about the ESP32 is for
+that package. ESP32-C3, Arduino Nano RP2040 Connect and Linux come later.
+
+**There are two Mosaico packages, one per language.** The name ends in `en` (English) or `pt` (Portuguese). The installer, the editor, the
+programs and the AIA-FORTH messages on the board all come in the language of the package. The Mosaico's own menus are Espressif's and stay
+in English in both. This page uses the file names of the English package.
 
 > [!IMPORTANT]
 > **The installation on the ESP-Mosaico was tested on a real board on December 26, 2026**, starting from the factory state,
@@ -17,7 +22,7 @@ Version 1.0 installs on **Windows** (10 or newer, 64-bit), on two boards: **ESP3
 - On an ESP32 with the CP2102 chip: the Silicon Labs CP210x driver. The Mosaico needs no driver.
 - On the Mosaico: the Espressif factory firmware, version 0.6.0 (the installer checks).
 
-That is all. The package brings the rest and `instalar.bat` installs it by itself, with no internet: the official
+That is all. The package brings the rest and `install.bat` installs it by itself, with no internet: the official
 **Python 3.13** (only if the PC does not have it; no administrator password), **esptool** and **pyserial**, and the
 **editor**, in Python and in the browser. No Arduino and no compiler.
 
@@ -25,13 +30,13 @@ That is all. The package brings the rest and `instalar.bat` installs it by itsel
 
 1. Unzip the package for your board.
 2. Plug the board into USB (or none, to install on the PC only).
-3. Run `instalar.bat` (install) and choose the language. It holds for the installer, the editor and the board's messages.
+3. Run `install.bat`.
 
 The installer:
 - installs AIA-FORTH on the PC (`Documents\AIA-FORTH`), with the shortcuts **AIA-FORTH (editor)** and **AIA-FORTH (browser)**;
 - **copies the board's whole flash**, reading it twice and checking by sha256 that the readings are equal
   (without two equal readings, it stops without erasing anything);
-- **asks before writing**: type `YES` (in Portuguese, `SIM`);
+- **asks before writing**: type `YES` (in the Portuguese package, `SIM`);
 - writes, **checks every byte written** and tests `2 3 + .` on the board;
 - if something fails after writing has started, it offers to put the board back as it was, from the copy.
 
@@ -45,19 +50,20 @@ somewhere safe.
 
 | Situation | Command |
 |---|---|
-| Choose the language without the question | `instalar.bat --language en` (or `pt`) |
-| More than one board plugged in | `instalar.bat --port COM9` |
-| New ESP32, nothing to keep | `instalar.bat --no-copy` |
+| More than one board plugged in | `install.bat --port COM9` |
+| New ESP32, nothing to keep | `install.bat --no-copy` |
 
-### Choosing the modules (ESP32)
+### Choosing the modules
 
-Before writing, `instalar.bat` shows the modules in the package and how much memory each one takes. You choose; it does the math and tells you what fits:
+On the Mosaico, the choice is in [Procedure 2](mosaico-howto.md#procedure-2-installation). On the ESP32:
+
+Before writing, `install.bat` shows the modules in the package and how much memory each one takes. You choose; it does the math and tells you what fits:
 
 - **at boot:** the module is ready as soon as the board turns on;
 - **outside:** it is stored in flash and enters memory only when used (`OVERLAY`);
 - **does not fit:** it shows how much is missing, and does not write it.
 
-Whatever a module needs comes along, and you are told about any resource the board does not have. To choose later or change your mind, run `modulos.bat`. To see only the math, with no board: `modulos.bat --plan esp32`. Your own modules join the list if they are in the `meus-modulos` folder.
+Whatever a module needs comes along, and you are told about any resource the board does not have. To choose later or change your mind, run `modules.bat`. To see only the math, with no board: `modules.bat --plan esp32`. Your own modules join the list if they are in the `meus-modulos` folder.
 
 ## First word
 
@@ -113,20 +119,20 @@ typed `S"` two areas; the third writes over the first).
 
 ## Updating
 
-Unzip the new package and run its `atualizar.bat` (update). It makes the same double copy, replaces only the program
-and the messages, and keeps the board's language. **Modules, blocks and saved networks stay.** Modules compiled to
-native code run interpreted until a new `COMPILE-NATIVE` (the board tells you). To change the language:
-`atualizar.bat --language pt`.
+Unzip the new package and run its `update.bat` (update). It makes the same double copy, replaces only the program
+and the messages. On the Mosaico, AIA-FORTH gets the language of the package. **Modules, blocks and saved networks stay.** Modules compiled to
+native code run interpreted until a new `COMPILE-NATIVE` (the board tells you). To change the language on the Mosaico, run the
+`update` of the package in the other language (in the Portuguese one, `atualizar.bat`).
 
 ## Putting the board back as it was
 
-Each copy goes in `Documents\AIA-FORTH\copias-flash\`, in its own folder with the file `COMO-VOLTAR.txt` (how to go back):
+Each copy goes in `Documents\AIA-FORTH\copias-flash\`, in its own folder with the file `HOW-TO-GO-BACK.txt`:
 
 ```powershell
-.\restaurar.bat "copias-flash\<board>-<mac>-<date>"
+.\restore.bat "copias-flash\<board>-<mac>-<date>"
 ```
 
-`restaurar.bat` (restore) checks the copy's sha256 and the board's MAC, asks, and checks what it wrote.
+`restore.bat` (restore) checks the copy's sha256 and the board's MAC, asks, and checks what it wrote.
 
 ## If it does not work
 
@@ -135,7 +141,7 @@ Each copy goes in `Documents\AIA-FORTH\copias-flash\`, in its own folder with th
 | The ESP32 does not respond to the installer | hold BOOT, press and release RESET, release BOOT and run again |
 | The port does not appear (ESP32) | install the CP210x driver |
 | The Mosaico's USB got stuck while reading ("Write timeout") | nothing was written: press POWER, wait for the screen and run again |
-| The Mosaico does not start | while off, hold BOOT and tap POWER (black screen = download mode) and run `restaurar.bat` |
+| The Mosaico does not start | while off, hold BOOT and tap POWER (black screen = download mode) and run `restore.bat` |
 | Cable not recognized | use a USB data cable, not a charge-only one |
 
 The README of each package has all of this in detail.

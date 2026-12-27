@@ -13,7 +13,7 @@ AIA-FORTH runs **inside the factory firmware** of the ESP-Mosaico (ESP32-S31, RI
 | | |
 |---|---|
 | Espressif firmware | 0.6.0 |
-| AIA-FORTH firmware | v21, installed and tested on the board on December 23, 2026 |
+| AIA-FORTH firmware | v22, written and tested on the board on December 26, 2026, in English and in Portuguese |
 | Forth memory | 128 KB, in PSRAM |
 | Room for machine code | 72 KB |
 | Where programs live | in the NAND memory, `/aia` folder |
@@ -283,7 +283,7 @@ Measured: 20 calls in 655 ms from the Mosaico to the ESP32. How to set it up: [B
 
 The installer checks the firmware version, copies the whole flash twice, compares the copies and only then asks whether it may write. It writes the program and the screens; the Wi-Fi and the AI key stay as they are. Step by step: [Getting started](getting-started.md).
 
-- **Going back to what it was:** `restaurar.bat`, from the copy.
+- **Going back to what it was:** `restore.bat`, from the copy.
 - **Removing only the icon and the AI instructions:** `forth --uninstall`. To bring them back: `forth --reinstall`.
 
 **Your files.** Apps, programs, conversations and photos live in another memory, the NAND, outside the flash copy. The installer copies these files over Wi-Fi before writing, checks them afterwards and puts them back if any is missing. So connect the Mosaico to the same network as the computer before you start.
@@ -294,9 +294,8 @@ Why so careful: the factory firmware formats the NAND when it cannot open it, an
 
 | Subject | Status on December 26, 2026 |
 |---|---|
-| installer package with v21 | installed on a real board on December 26, 2026; choosing modules during the installation and `devolver.bat` were tested only on the PC, with a simulated board |
-| board messages in Portuguese | the Mosaico firmware only exists with messages in English |
-| `COMPILE-NATIVE BASE` | not tested on the board |
+| installer packages with v22 | the firmware inside them was tested on a real board; the packages themselves, only on the PC, with a simulated board. The previous package (v21) was installed on a real board on December 26, 2026 |
+| choosing modules during the installation, and `put-back.bat` | tested only on the PC, with a simulated board |
 | overlay and `CHAIN` | not checked on the Mosaico; `RUN` was tested on the board on December 26, 2026 |
 | browser editor, over the cable | tested only with a simulated Mosaico on the PC |
 | I2C, Wi-Fi, MQTT and BLE from Forth | the words exist and give -310 |

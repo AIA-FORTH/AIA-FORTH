@@ -75,8 +75,8 @@ Instruções de máquina gastas a cada uso, contadas no emulador, em código já
    mais leve no emulador.
 2. **Compile todas as palavras.** Uma esquecida, chamada pelo laço de dentro, põe a perder o que se ganhou.
 3. **Recursão com `RECURSE`.**
-4. **Não use o nome de uma palavra que já existe** (`ABS`, `FILL`, `ERASE`, `KEY`). A sua é mais lenta e esconde a original dos programas
-   seguintes, até reiniciar o Forth.
+4. **Não use o nome de uma palavra que já existe** (`ABS`, `FILL`, `ERASE`, `KEY`). A sua é mais lenta e esconde a original enquanto
+   estiver na memória. Desde a v22, as palavras de um App saem da memória quando ele termina.
 5. **Saia do laço assim que souber a resposta:** `UNLOOP EXIT` ou `LEAVE`.
 6. **Para limpar um vetor, use `ERASE` ou `FILL`,** e não um laço.
 
@@ -84,13 +84,14 @@ Variável ou pilha dá quase no mesmo: use o que deixar a palavra mais simples.
 
 ### Como usar isso hoje
 
-As instruções novas entram no próximo firmware; as da v21 ainda não têm estas regras. Até lá, acrescente ao pedido:
+As instruções novas já vêm no firmware v22: com ele, é só pedir. Com a v21 ou mais antiga, atualize, ou acrescente ao pedido:
 
 ```
 Make it fast: in the innermost loop do not call small helper words, write the array access in place (I CELLS Q + @). Use RECURSE for recursion. Do not redefine existing words. When the result is right, run COMPILE-NATIVE name for every word, none left out, and test again.
 ```
 
-As medidas acima foram feitas com as instruções novas postas na placa só para o teste. Esta frase, sozinha, ainda não foi testada.
+As medidas acima foram feitas na v21, com as instruções novas postas na placa para o teste. Os pedidos ainda não foram repetidos na v22.
+A frase acima, sozinha, não foi testada.
 
 Num jogo o ganho aparece menos: o tempo é gasto no desenho e na espera de cada quadro (`30 MS`), não na conta.
 

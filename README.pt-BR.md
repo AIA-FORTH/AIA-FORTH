@@ -20,7 +20,7 @@ Pedimos à IA da placa o mesmo programa nas duas linguagens e medimos, sem corri
 | ordenar 200 números | 26 ms | **2 ms** | **13 vezes** |
 | Collatz até 2999 | 765 ms | **27 ms** | **28 vezes** |
 
-Só o cálculo, mediana, na placa, em 26/12/2026, com as instruções novas da IA, que vêm na próxima versão do firmware. [Como foi medido, os programas e os limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
+Só o cálculo, mediana, na placa, em 26/12/2026, com as instruções novas da IA, que estão no firmware v22. [Como foi medido, os programas e os limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
 
 Em outra comparação, com os dois programas das rainhas escritos por nós com o mesmo método, em 23/12: 18,4 ms no AIA-FORTH nativo, 181,7 ms no interpretado e 306,5 ms no Lua. [Os dois programas](docs/pt-BR/mosaico.md).
 
@@ -48,10 +48,11 @@ Em outra comparação, com os dois programas das rainhas escritos por nós com o
 
 ## Comece
 
-1. Instale os pacotes do Python: `python -m pip install esptool pyserial`
-2. Baixe e descompacte o pacote do AIA-FORTH. Ele fica na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases).
-3. Ligue a placa na USB e rode `instalar.bat`.
-4. Rode `abrir_editor.bat`, escolha a placa e digite `2 3 + .` → `5  ok`
+1. Baixe o pacote do ESP-Mosaico na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases). São dois: o `pt` é todo em português, o `en` é todo em inglês.
+2. Extraia o zip inteiro, ligue a placa na USB e rode `instalar.bat`. Ele instala sozinho tudo o que o PC precisa.
+3. Abra o atalho **AIA-FORTH (editor)**, escolha a placa e digite `2 3 + .` → `5  ok`
+
+O pacote disponível agora é o do ESP-Mosaico. O da ESP32 vem em seguida.
 
 Requisitos, Wi-Fi e solução de problemas: [Comece aqui](docs/pt-BR/comece.md).
 
