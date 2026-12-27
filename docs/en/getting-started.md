@@ -2,7 +2,7 @@
 
 English · [Português](../pt-BR/comece.md)
 
-Version 1.0 installs on **Windows** (10 or newer, 64-bit). The package available now is for the **ESP-Mosaico** (ESP32-S31), on the
+AIA-FORTH installs on **Windows** (10 or newer, 64-bit). The package available now is for the **ESP-Mosaico** (ESP32-S31), on the
 [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page. The **ESP32** package comes next; what this page says about the ESP32 is for
 that package. ESP32-C3, Arduino Nano RP2040 Connect and Linux come later.
 

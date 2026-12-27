@@ -292,10 +292,10 @@ Por que tanto cuidado: o firmware de fábrica formata a NAND quando não consegu
 
 ## O que ainda falta
 
-| Assunto | Situação em 26/12/2026 |
+| Assunto | Situação em 27/12/2026 |
 |---|---|
-| pacotes do instalador com a v22 | o firmware que vai neles foi testado numa placa de verdade; os pacotes, só no PC, com placa simulada. O pacote anterior (v21) foi instalado numa placa de verdade em 26/12/2026 |
-| escolher módulos durante a instalação, e o `devolver.bat` | testados só no PC, com placa simulada |
+| pacotes do instalador | os dois pacotes da v22 (inglês e português) foram instalados numa placa de verdade em 27/12/2026, por cima de um AIA-FORTH que já estava nela, com escolha de módulos. A partida da fábrica foi testada na placa com a v21. Foi uma placa só |
+| `devolver.bat` | testado só no PC, com placa simulada |
 | overlay e `CHAIN` | não conferidos no Mosaico; `RUN` foi testado na placa em 26/12/2026 |
 | editor do navegador, pelo cabo | testado só com o Mosaico imitado no PC |
 | I2C, Wi-Fi, MQTT e BLE pelo Forth | as palavras existem e dão -310 |

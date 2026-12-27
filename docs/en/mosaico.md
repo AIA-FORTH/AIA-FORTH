@@ -292,10 +292,10 @@ Why so careful: the factory firmware formats the NAND when it cannot open it, an
 
 ## What is still missing
 
-| Subject | Status on December 26, 2026 |
+| Subject | Status on December 27, 2026 |
 |---|---|
-| installer packages with v22 | the firmware inside them was tested on a real board; the packages themselves, only on the PC, with a simulated board. The previous package (v21) was installed on a real board on December 26, 2026 |
-| choosing modules during the installation, and `put-back.bat` | tested only on the PC, with a simulated board |
+| installer packages | the two v22 packages (English and Portuguese) were installed on a real board on December 27, 2026, over an existing AIA-FORTH, choosing modules. Starting from the factory state was tested on the board with v21. It was one board only |
+| `put-back.bat` | tested only on the PC, with a simulated board |
 | overlay and `CHAIN` | not checked on the Mosaico; `RUN` was tested on the board on December 26, 2026 |
 | browser editor, over the cable | tested only with a simulated Mosaico on the PC |
 | I2C, Wi-Fi, MQTT and BLE from Forth | the words exist and give -310 |

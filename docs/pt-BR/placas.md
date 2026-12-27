@@ -23,7 +23,7 @@
 | Tela de toque, aplicativos com ícone e IA da própria placa que programa em Forth | | | | ✔ | |
 | Aplicação real | jogos com tela virtual (NOVA) | ILLUMINARE (Home Assistant → MQTT → placa → infravermelho) | | o Mosaico liga e desliga LEDs de uma ESP32 por botões na tela (`PEERS`) | |
 
-O instalador da versão 1.0 atende a ESP32 e o ESP-Mosaico. O do ESP32-C3 e o da Nano RP2040 Connect vêm depois da 1.0. Veja [Comece aqui](comece.md).
+O instalador disponível agora é o do ESP-Mosaico. O da ESP32 vem em seguida, e depois o do ESP32-C3 e o da Nano RP2040 Connect. Veja [Comece aqui](comece.md).
 
 ## Um AIA-FORTH para todas as placas
 
@@ -239,7 +239,7 @@ RAM do sistema livre, medida na placa em 22/12/2026 com os 48 KB do Forth: cerca
 
 ### 6. Instalação: o que muda em relação ao ESP32
 
-O C3 ainda não está no instalador da versão 1.0. Quando entrar:
+O C3 ainda não está no instalador. Quando entrar:
 
 O mesmo pacote e o mesmo `instalar.bat`: ele reconhece a placa sozinho. As diferenças:
 - O C3 usa a USB do próprio chip: não precisa de driver.
@@ -314,7 +314,7 @@ O número usado nas palavras é o GPIO do RP2040, como nas outras placas.
 
 ### 6. Instalação: o que muda
 
-A Nano ainda não está no instalador da versão 1.0. Quando entrar:
+A Nano ainda não está no instalador. Quando entrar:
 
 O mesmo pacote e o mesmo `instalar.bat`: ele reconhece a placa sozinho.
 - A Nano usa a USB do próprio chip: não precisa de driver.

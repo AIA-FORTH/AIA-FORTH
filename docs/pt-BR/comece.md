@@ -2,7 +2,7 @@
 
 [English](../en/getting-started.md) · Português
 
-A versão 1.0 instala no **Windows** (10 ou mais novo, 64 bits). O pacote disponível agora é o do **ESP-Mosaico** (ESP32-S31), na página de
+O AIA-FORTH instala no **Windows** (10 ou mais novo, 64 bits). O pacote disponível agora é o do **ESP-Mosaico** (ESP32-S31), na página de
 [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases). O da **ESP32** vem em seguida; o que esta página diz da ESP32 vale para ele. ESP32-C3,
 Arduino Nano RP2040 Connect e Linux vêm depois.
 

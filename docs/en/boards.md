@@ -23,7 +23,7 @@ English · [Português](../pt-BR/placas.md)
 | Touch screen, apps with icons and the board's own AI that programs in Forth | | | | ✔ | |
 | Real application | games with a virtual screen (NOVA) | ILLUMINARE (Home Assistant → MQTT → board → infrared) | | the Mosaico turns the LEDs of an ESP32 on and off with buttons on the screen (`PEERS`) | |
 
-The version 1.0 installer covers the ESP32 and the ESP-Mosaico. The one for the ESP32-C3 and the Nano RP2040 Connect comes after 1.0. See [Getting started](getting-started.md).
+The installer available now is for the ESP-Mosaico. The one for the ESP32 comes next, and then those for the ESP32-C3 and the Nano RP2040 Connect. See [Getting started](getting-started.md).
 
 ## One AIA-FORTH for all boards
 
@@ -239,7 +239,7 @@ Free system RAM, measured on the board on December 22, 2026 with the 48 KB of Fo
 
 ### 6. Installation: what changes compared with the ESP32
 
-The C3 is not in the version 1.0 installer yet. When it is:
+The C3 is not in the installer yet. When it is:
 
 The same package and the same `instalar.bat`: it recognizes the board by itself. The differences:
 - The C3 uses the chip's own USB: it needs no driver.
@@ -314,7 +314,7 @@ The number used in the words is the RP2040 GPIO, as on the other boards.
 
 ### 6. Installation: what changes
 
-The Nano is not in the version 1.0 installer yet. When it is:
+The Nano is not in the installer yet. When it is:
 
 The same package and the same `instalar.bat`: it recognizes the board by itself.
 - The Nano uses the chip's own USB: it needs no driver.
