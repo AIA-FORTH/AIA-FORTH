@@ -32,7 +32,7 @@ Sending compact or text is each project's decision.
 - The receiver lives in the core and costs about 1 to 2 KB of flash plus 64 bytes of RAM.
 - It works before the modules and even when a module has an error.
 - It comes on from the factory. Turn it off and on with `COMPACT-OFF` and `COMPACT-ON`, in the session or in block 0.
-- On the PC there is a Python library, also used by the console and by the MCP server.
+- On the PC there is a Python library, also used by the console.
 
 ## Frame
 

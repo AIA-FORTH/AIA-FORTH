@@ -1,3 +1,5 @@
+<img src="assets/aia-forth-logo.png" alt="AIA-FORTH" width="160">
+
 # AIA-FORTH
 
 **Makes the board understand you and your AI in real time.**
@@ -35,7 +37,7 @@ The Forth program is the same on all of them. [Compare the boards' features](doc
 - **Fix things in seconds:** send only the corrected word. Everything else stays as it was. No rebuilding, no reflashing.
 - **Machine code built on the board:** the same sum that took 2 seconds now takes 8 milliseconds. [See the numbers](docs/en/benchmarks.md).
 - **Big program, small board:** parts of the program are loaded into memory, run, and leave, giving back every byte. [See the NOVA game](docs/en/examples.md#nova-a-whole-game-inside-the-esp32).
-- **The AI talks to the board:** in text, with ordinary Forth words, or in compact packets checked by the open [AIA-BYTE](docs/en/aia-byte.md) protocol. Also over MCP, through Wi-Fi.
+- **The AI talks to the board:** in text, with ordinary Forth words, or in compact packets checked by the open [AIA-BYTE](docs/en/aia-byte.md) protocol.
 - **No cable:** over Wi-Fi, `RUN` followed by the name of a program stored on the board loads the program and starts it.
 - **Connected home:** Wi-Fi, Bluetooth, MQTT and Home Assistant. [See ILLUMINARE](docs/en/illuminare.md).
 

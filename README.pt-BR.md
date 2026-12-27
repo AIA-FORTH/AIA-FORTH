@@ -1,3 +1,5 @@
+<img src="assets/aia-forth-logo.png" alt="AIA-FORTH" width="160">
+
 # AIA-FORTH
 
 **Faz a placa entender você e a sua IA em tempo real.**
@@ -35,7 +37,7 @@ O programa em Forth é o mesmo em todas. [Compare os recursos das placas](docs/p
 - **Corrigir em segundos:** mande só a palavra corrigida. O resto continua como estava. Sem recompilar, sem regravar.
 - **Código de máquina feito na placa:** a mesma soma que levava 2 segundos passa a levar 8 milésimos. [Veja os números](docs/pt-BR/desempenho.md).
 - **Programa grande em placa pequena:** partes do programa entram na memória, rodam e saem, devolvendo cada byte. [Veja o jogo NOVA](docs/pt-BR/exemplos.md#nova-um-jogo-inteiro-dentro-do-esp32).
-- **A IA conversa com a placa:** em texto, com palavras Forth comuns, ou em pacotes compactos e conferidos pelo protocolo aberto [AIA-BYTE](docs/pt-BR/aia-byte.md). Também por MCP, pelo Wi-Fi.
+- **A IA conversa com a placa:** em texto, com palavras Forth comuns, ou em pacotes compactos e conferidos pelo protocolo aberto [AIA-BYTE](docs/pt-BR/aia-byte.md).
 - **Sem cabo:** pelo Wi-Fi, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
 - **Casa conectada:** Wi-Fi, Bluetooth, MQTT e Home Assistant. [Veja o ILLUMINARE](docs/pt-BR/illuminare.md).
 

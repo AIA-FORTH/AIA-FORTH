@@ -32,7 +32,7 @@ Mandar compacto ou texto é decisão de cada projeto.
 - O receptor fica no núcleo e custa cerca de 1 a 2 KB de flash mais 64 bytes de RAM.
 - Funciona antes dos módulos e mesmo quando um módulo tem erro.
 - Vem ligado de fábrica. Desliga e liga com `COMPACT-OFF` e `COMPACT-ON`, na sessão ou no bloco 0.
-- No PC há uma biblioteca Python, usada também pelo console e pelo servidor MCP.
+- No PC há uma biblioteca Python, usada também pelo console.
 
 ## Moldura
 
