@@ -39,20 +39,26 @@ O AIA-FORTH transforma o programa em código de máquina na própria placa, com 
 1. **Compilar todas as palavras.**
 2. **Escrever o laço de dentro sem chamar outras palavras.**
 
-O ganho, medido na placa em 26/12/2026 (v21). Os programas em Lua e em AIA-FORTH foram escritos pela IA da placa, sem correção nossa. Entre as
-duas colunas do meio, o pedido é idêntico: só mudaram as instruções dela. Só o cálculo, sem tela; mediana de pelo menos 12 medidas:
+O ganho, medido na placa com o firmware v22 em 26 e 27/12/2026. Os programas em Lua e em AIA-FORTH foram escritos pela IA da placa, sem correção
+nossa. Para cada tarefa, a IA escreveu o programa em AIA-FORTH três vezes, a partir do mesmo pedido. Só o cálculo, sem tela; cada tempo é a
+mediana de pelo menos 12 medidas:
 
-| Programa | Lua | AIA-FORTH, instruções antigas | **AIA-FORTH, instruções novas** | Contra o Lua |
+| Programa | Lua | AIA-FORTH, o do meio entre os três | Os três programas | Contra o Lua |
 |---|---:|---:|---:|---:|
-| 8 rainhas, 92 soluções | 229 ms | 77,0 ms | **20,1 ms** | **11 vezes mais rápido** |
-| ordenar 200 números | 26,2 ms | 19,8 ms | **2,03 ms** | **13 vezes** |
-| Collatz até 2999 | 765 ms | 28,3 ms | **27,4 ms** | **28 vezes** |
-| primos até 8192 | 31,7 ms | 2,19 ms | **2,73 ms** | **12 vezes** |
+| 8 rainhas, 92 soluções | 228 ms | **18,5 ms** | 17,3 · 18,5 · 20,6 | **12 vezes mais rápido** |
+| ordenar 200 números | 26,2 ms | **7,39 ms** | 1,93 · 7,39 · 7,39 | **3,5 vezes** |
+| Collatz até 2999 | 763 ms | **26,0 ms** | 24,9 · 26,0 · 26,0 | **29 vezes** |
+| primos até 8192 | 31,2 ms | **1,78 ms** | 1,55 · 1,78 · 2,28 | **17 vezes** |
 
-- As duas colunas do AIA-FORTH são com `COMPILE-NATIVE`. **Sem ele, o Lua ganha na ordenação e nos primos.**
-- Nos primos, o programa novo saiu um pouco mais lento que o antigo.
-- Rainhas e ordenação usaram o texto publicado aqui. Collatz e primos usaram a versão anterior dele, com uma regra (a 4) menos completa.
-- Cada programa foi pedido uma vez. A IA não escreve sempre igual: outro pedido pode dar outro tempo.
+- Todos os tempos do AIA-FORTH são com `COMPILE-NATIVE`. **Sem ele, o Lua ganha na ordenação e nos primos.**
+- **A IA não escreve sempre igual.** Na ordenação, dois dos três programas guardaram a posição numa variável e a leram várias vezes a cada passo;
+  o mais rápido deixou a posição na pilha.
+- O primeiro programa das rainhas, da ordenação e do Collatz foi pedido em 26/12, na v21, com as instruções postas na placa para o teste, e medido
+  de novo na v22. Os outros nove foram pedidos na v22, em 27/12.
+- Em 27/12 fizemos 13 pedidos: 9 terminaram com o resultado certo, 3 foram cortados pela rede ou pelo servidor da IA, e o último esgotou a cota
+  grátis do dia. Um dos programas dos primos usou o nome `SIEVE` em vez do `SOLVE` pedido.
+- Cada pedido terminou em 20 segundos a 4 minutos.
+- Para comparar, com as instruções antigas (até a v21), um programa de cada: 77,0, 19,8, 28,3 e 2,19 ms.
 
 ### O que custa caro
 
@@ -90,7 +96,6 @@ As instruções novas já vêm no firmware v22: com ele, é só pedir. Com a v21
 Make it fast: in the innermost loop do not call small helper words, write the array access in place (I CELLS Q + @). Use RECURSE for recursion. Do not redefine existing words. When the result is right, run COMPILE-NATIVE name for every word, none left out, and test again.
 ```
 
-As medidas acima foram feitas na v21, com as instruções novas postas na placa para o teste. Os pedidos ainda não foram repetidos na v22.
 A frase acima, sozinha, não foi testada.
 
 Num jogo o ganho aparece menos: o tempo é gasto no desenho e na espera de cada quadro (`30 MS`), não na conta.
@@ -101,7 +106,7 @@ Num jogo o ganho aparece menos: o tempo é gasto no desenho e na espera de cada 
 Use the aia_forth skill. Do not read its docs. No App. Save with write_file /nand/aia/ai_queens.fs, at most 25 lines, in AIA-FORTH: count the solutions of 8 queens, no drawing. Method: recursive, row by row, try columns 0 to 7; an array keeps the column of each row; test each earlier row for same column or diagonal. SOLVE ( -- n ) starts from zero, returns the count. Run it: 92 is right. Fix your errors. Then COMPILE-NATIVE name for each word, test again. Answer in one sentence.
 ```
 
-O que a IA da placa escreveu com as instruções novas, sem mudança (20,1 ms, contra 229 ms do Lua dela):
+O que a IA da placa escreveu com as instruções novas, sem mudança (18,5 ms na v22, contra 228 ms do Lua dela):
 
 ```forth
 \ 8 queens: count the solutions, recursive row by row

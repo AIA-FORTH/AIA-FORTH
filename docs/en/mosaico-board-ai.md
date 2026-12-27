@@ -39,21 +39,26 @@ AIA-FORTH turns the program into machine code on the board itself, with the word
 1. **Compile every word.**
 2. **Write the innermost loop without calling other words.**
 
-The gain, measured on the board on December 26, 2026 (v21). The Lua and AIA-FORTH programs were written by the board's AI, with no correction
-from us. Between the two middle columns the request is identical: only its instructions changed. Calculation only, no screen; median of at
-least 12 runs:
+The gain, measured on the board with firmware v22 on December 26 and 27, 2026. The Lua and AIA-FORTH programs were written by the board's AI,
+with no correction from us. For each task the AI wrote the AIA-FORTH program three times, from the same request. Calculation only, no screen;
+each time is the median of at least 12 runs:
 
-| Program | Lua | AIA-FORTH, old instructions | **AIA-FORTH, new instructions** | Against Lua |
+| Program | Lua | AIA-FORTH, the middle one of the three | The three programs | Against Lua |
 |---|---:|---:|---:|---:|
-| 8 queens, 92 solutions | 229 ms | 77.0 ms | **20.1 ms** | **11 times faster** |
-| sorting 200 numbers | 26.2 ms | 19.8 ms | **2.03 ms** | **13 times** |
-| Collatz up to 2999 | 765 ms | 28.3 ms | **27.4 ms** | **28 times** |
-| primes up to 8192 | 31.7 ms | 2.19 ms | **2.73 ms** | **12 times** |
+| 8 queens, 92 solutions | 228 ms | **18.5 ms** | 17.3 · 18.5 · 20.6 | **12 times faster** |
+| sorting 200 numbers | 26.2 ms | **7.39 ms** | 1.93 · 7.39 · 7.39 | **3.5 times** |
+| Collatz up to 2999 | 763 ms | **26.0 ms** | 24.9 · 26.0 · 26.0 | **29 times** |
+| primes up to 8192 | 31.2 ms | **1.78 ms** | 1.55 · 1.78 · 2.28 | **17 times** |
 
-- Both AIA-FORTH columns use `COMPILE-NATIVE`. **Without it, Lua wins in sorting and in primes.**
-- In primes, the new program came out a little slower than the old one.
-- Queens and sorting used the text published here. Collatz and primes used the version before it, with one rule (number 4) less complete.
-- Each program was requested once. The AI does not always write the same thing: another request may give another time.
+- All the AIA-FORTH times use `COMPILE-NATIVE`. **Without it, Lua wins in sorting and in primes.**
+- **The AI does not always write the same thing.** In sorting, two of the three programs kept the position in a variable and read it several
+  times in each step; the fastest one kept it on the stack.
+- The first program of queens, sorting and Collatz was requested on December 26, on v21, with the instructions placed on the board for the test,
+  and measured again on v22. The other nine were requested on v22 on December 27.
+- On December 27 we made 13 requests: 9 ended with the right result, 3 were cut off by the network or by the AI server, and the last one ran out
+  of the free daily quota. One of the primes programs used the name `SIEVE` instead of the `SOLVE` we asked for.
+- Each request ended in 20 seconds to 4 minutes.
+- For comparison, with the old instructions (until v21), one program of each: 77.0, 19.8, 28.3 and 2.19 ms.
 
 ### What is expensive
 
@@ -91,8 +96,7 @@ The new instructions come inside firmware v22: with it, just ask. With v21 or ol
 Make it fast: in the innermost loop do not call small helper words, write the array access in place (I CELLS Q + @). Use RECURSE for recursion. Do not redefine existing words. When the result is right, run COMPILE-NATIVE name for every word, none left out, and test again.
 ```
 
-The measurements above were made on v21, with the new instructions placed on the board for the test. The requests have not been repeated on
-v22 yet. The sentence above, on its own, has not been tested.
+The sentence above, on its own, has not been tested.
 
 In a game the gain shows less: the time goes into drawing and into each frame's wait (`30 MS`), not into the calculation.
 
@@ -102,7 +106,7 @@ In a game the gain shows less: the time goes into drawing and into each frame's 
 Use the aia_forth skill. Do not read its docs. No App. Save with write_file /nand/aia/ai_queens.fs, at most 25 lines, in AIA-FORTH: count the solutions of 8 queens, no drawing. Method: recursive, row by row, try columns 0 to 7; an array keeps the column of each row; test each earlier row for same column or diagonal. SOLVE ( -- n ) starts from zero, returns the count. Run it: 92 is right. Fix your errors. Then COMPILE-NATIVE name for each word, test again. Answer in one sentence.
 ```
 
-What the board's AI wrote with the new instructions, unchanged (20.1 ms, against 229 ms for its Lua):
+What the board's AI wrote with the new instructions, unchanged (18.5 ms on v22, against 228 ms for its Lua):
 
 ```forth
 \ 8 queens: count the solutions, recursive row by row

@@ -12,15 +12,16 @@
 
 O AIA-FORTH roda dentro do firmware de fábrica do Mosaico, ao lado do Lua. A IA da própria placa escreve, testa, corrige e salva programas em Forth, que viram aplicativos na tela, com ícone desenhado por ela.
 
-Pedimos à IA da placa o mesmo programa nas duas linguagens e medimos, sem corrigir nada:
+Pedimos à IA da placa os mesmos programas nas duas linguagens e medimos, sem corrigir nada:
 
 | Programa escrito pela IA da placa | Lua | AIA-FORTH nativo | Diferença |
 |---|---:|---:|---:|
-| 8 rainhas, 92 soluções | 229 ms | **20 ms** | **11 vezes mais rápido** |
-| ordenar 200 números | 26 ms | **2 ms** | **13 vezes** |
-| Collatz até 2999 | 765 ms | **27 ms** | **28 vezes** |
+| 8 rainhas, 92 soluções | 228 ms | **18,5 ms** | **12 vezes mais rápido** |
+| ordenar 200 números | 26 ms | **7,4 ms** | **3,5 vezes** |
+| Collatz até 2999 | 763 ms | **26 ms** | **29 vezes** |
+| primos até 8192 | 31 ms | **1,8 ms** | **17 vezes** |
 
-Só o cálculo, mediana, na placa, em 26/12/2026, com as instruções novas da IA, que estão no firmware v22. [Como foi medido, os programas e os limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
+Só o cálculo, firmware v22, em 26 e 27/12/2026. No AIA-FORTH, três programas escritos pela IA para cada tarefa; a tabela mostra o do meio. O resultado muda com o que a IA escreve: na ordenação, de 1,9 a 7,4 ms. [Como foi medido, os programas e os limites](docs/pt-BR/mosaico-ia-da-placa.md#para-o-programa-ficar-rápido).
 
 Em outra comparação, com os dois programas das rainhas escritos por nós com o mesmo método, em 23/12: 18,4 ms no AIA-FORTH nativo, 181,7 ms no interpretado e 306,5 ms no Lua. [Os dois programas](docs/pt-BR/mosaico.md).
 

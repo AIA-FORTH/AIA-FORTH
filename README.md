@@ -12,15 +12,16 @@ English · [Português](README.pt-BR.md)
 
 AIA-FORTH runs inside the Mosaico's factory firmware, next to Lua. The board's own AI writes, tests, fixes and saves programs in Forth, which become apps on the screen, with an icon it draws itself.
 
-We asked the board's AI for the same program in both languages and measured them, with no corrections:
+We asked the board's AI for the same programs in both languages and measured them, with no corrections:
 
 | Program written by the board's AI | Lua | AIA-FORTH native | Difference |
 |---|---:|---:|---:|
-| 8 queens, 92 solutions | 229 ms | **20 ms** | **11 times faster** |
-| sorting 200 numbers | 26 ms | **2 ms** | **13 times** |
-| Collatz up to 2999 | 765 ms | **27 ms** | **28 times** |
+| 8 queens, 92 solutions | 228 ms | **18.5 ms** | **12 times faster** |
+| sorting 200 numbers | 26 ms | **7.4 ms** | **3.5 times** |
+| Collatz up to 2999 | 763 ms | **26 ms** | **29 times** |
+| primes up to 8192 | 31 ms | **1.8 ms** | **17 times** |
 
-Calculation only, median, on the board, December 26, 2026, with the AI's new instructions, which are in firmware v22. [How it was measured, the programs and the limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
+Calculation only, firmware v22, December 26 and 27, 2026. For AIA-FORTH, three programs written by the AI for each task; the table shows the one in the middle. The result changes with what the AI writes: in sorting, from 1.9 to 7.4 ms. [How it was measured, the programs and the limits](docs/en/mosaico-board-ai.md#to-make-the-program-fast).
 
 In another comparison, with both queens programs written by us using the same method, on December 23: 18.4 ms in native AIA-FORTH, 181.7 ms interpreted and 306.5 ms in Lua. [Both programs](docs/en/mosaico.md).
 
