@@ -86,6 +86,8 @@ AIA-FORTH is distributed in components:
 |---|---|---|
 | Firmware (system core) | precompiled binary for each board | [free for personal use, study and research; commercial use with permission](LICENSE.md) |
 | Forth base, modules, examples and measurement programs | [source code in this repository](source/README.md) | [MIT](LICENSE-MIT.txt) |
+| Installer and editor | in each installation package | [MIT](LICENSE-MIT.txt) |
+| Third-party components | in each installation package | [each one has its own license](LICENSE.md#third-party-components) |
 | Documentation | in this repository | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | AIA-BYTE protocol specification | in this repository | open: any client, AI or tool may implement it |
 
