@@ -53,3 +53,22 @@ the state. In `MQTT-JOIN`, the user goes in the address (`user@server`); broker 
 typed `S"` two areas; the third writes over the first).
 
 `WIFI-STATUS .` shows `2` when connected. `WIFI-FORGET` makes the board forget the network. Never write the password in a `.fs` file or in a module.
+
+## Using the board through its IP address
+
+With the board on Wi-Fi, you can talk to it without a cable. **The editor does not do this yet**: it uses the USB cable. What exists today:
+
+| Board | What opens at the IP address | What you can do | What has been tested |
+|---|---|---|---|
+| ESP32-C3 | Forth console, port 23, with the board password | type Forth and see the answer, as over the cable | in November 2026, on the board: password, commands, return after the network drops |
+| ESP32 | the same console | the same | it is in the board's firmware; still to be tested over the network |
+| ESP-Mosaico | the board's own page, in the browser | send `.fs` files to the `/aia` folder and talk to the [board's AI](mosaico-board-ai.md) | on the board |
+| Nano RP2040 Connect | nothing | — | — |
+
+**To enter the console of the ESP32 and the C3:**
+
+1. Create the board password with `wifi.bat`, over the cable. Without it, the console does not open.
+2. See the address, over the cable: `PAD 20 WIFI-IP PAD SWAP TYPE`.
+3. In the **PuTTY** program, choose the **Raw** connection, the board's address and port **23**. Type the board password.
+
+One person at a time. The password and the commands travel **without encryption**: use it only on your home network. The same goes for the Mosaico's page, which asks for no password.

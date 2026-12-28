@@ -73,6 +73,8 @@ The answer is `5  ok`. On the Mosaico, also on the USB console: `forth 2 3 + .`,
 2. **Test it on the PC, without a board:** choose the PC (`aia-forth.exe`) on the bottom bar. It is the same AIA-FORTH as on the board.
 3. **Send it to the board** when it works.
 
+Step by step, with images: [The AIA-FORTH editor](editor.md).
+
 Both editors, the window one and the browser one, **read back what they sent and check it**: you see a message saying the copy is the same. If you press Stop in the middle of sending, the half-sent module is discarded and the previous version remains.
 
 ## What now?

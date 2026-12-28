@@ -1,0 +1,122 @@
+# The AIA-FORTH editor
+
+English · [Português](../pt-BR/editor.md)
+
+One program to write, test, fix and store. You test on the PC, with no board. Then you send it to the board, test again and store it. **The firmware is never rebuilt or reflashed, at any step.**
+
+| Step | What you do | Where the program is |
+|---|---|---|
+| 1. Test on the PC | choose **PC (aia-forth.exe)** and click **Save** | in the memory of AIA-FORTH on the PC, no board |
+| 2. Test on the board | choose the **board** and click **Save** | in the board's memory (RAM); the editor reads it back and checks it |
+| 3. Store | click **INSTALL** | the text goes to flash; the module comes back when the board powers up |
+| 4. Speed up | click **COMPILE-NATIVE** | the text and the machine code, built by the board itself, go to flash |
+
+![Editor window: the program on the left, the stack and the modules on the right, the terminal below](../../assets/editor/editor-test-en.png)
+
+> The images on this page are from the real editor, connected to AIA-FORTH on the PC. With a board, the window is the same; the bottom bar shows **Board on COM** and the port number.
+
+## The two editors
+
+The package installs two shortcuts. The screens and commands are almost the same.
+
+| | AIA-FORTH (editor) | AIA-FORTH (browser) |
+|---|---|---|
+| What it is | a Windows window | a page that opens in Chrome or Edge |
+| Test on the PC, no board | yes | no: it needs a board |
+| Board over the USB cable | yes | yes |
+| ESP-Mosaico | yes | not yet: use the window editor |
+| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico | terminal, stack and sending lines on the ESP32; modules, blocks and files, only on the PC |
+
+**When in doubt, use the window editor.** The steps below are for it.
+
+## 1. Write and test on the PC, with no board
+
+1. Open the shortcut **AIA-FORTH (editor)**. It opens already connected to the PC: the bottom bar shows `PC (aia-forth.exe)`.
+2. Click **New module** and name it `TEMP`. Write, between `MODULE` and `END-MODULE`:
+
+   ```forth
+   MODULE TEMP
+
+   : C>F  ( c -- f )  9 * 5 / 32 + ;
+
+   END-MODULE
+   ```
+
+3. Click **Save** (Ctrl+S). The editor stores the file on the computer, sends the module and checks it: `Read back and checked: identical`.
+4. In the terminal, below, type `25 C>F .` and press Enter. The answer is `77  ok`.
+
+The **stack** is shown on the right and changes with every command. To see how a word was made, put the cursor on it and press **F1**.
+
+Whatever is outside `MODULE ... END-MODULE` is scratch: Save does not send it. To run a single line, put the cursor on it and press **Ctrl+Enter**.
+
+AIA-FORTH on the PC has no pins, Wi-Fi or sensors. Words for those features give **-310** there: test them on the board.
+
+## 2. If there is an error
+
+The line with the error turns red, and the terminal says why. **The previous version remains valid**: in the image, `C>F` still answers `77` after the error.
+
+![Line 4 marked in red and the unknown word message in the terminal](../../assets/editor/editor-error-en.png)
+
+Fix it and click **Save** again. If a program does not stop, click **Stop**.
+
+## 3. Send it to the board
+
+1. Plug the board into USB.
+2. Click the **bottom bar** and choose **Board on COM...**.
+3. Click **Save**, with the same file open.
+
+The module goes to the board's **memory (RAM)**. The editor asks for the text back and compares it. Nothing is written to flash: if the board loses power now, the module is gone from it, but the file is still on the computer.
+
+Test as before: `25 C>F .` is now computed by the board.
+
+## 4. Work directly on the board
+
+The program can also come from the board, with no file on the computer:
+
+1. In **File > Open module from board...**, type the name. Or double-click the module in the **MODULES** list, on the right.
+2. Change what you want and click **Save**: the module goes back to the board's memory, checked.
+3. Happy with it? Click **INSTALL**.
+
+In the terminal, every line you type runs on the board right away. To keep a copy on the computer, use **File > Save as...**.
+
+With two boards, click **+ Terminal**: each board stays in its own tab.
+
+## 5. Store it in flash
+
+| Button | What it stores | When to use it |
+|---|---|---|
+| **INSTALL** | the module's text | when the module is ready: it comes back by itself at power-up |
+| **COMPILE-NATIVE** | the text and the machine code | when you need speed |
+
+![The TEMP module installed](../../assets/editor/editor-install-en.png)
+
+- The editor does not install text you changed and did not save. First **Save**, then **INSTALL**.
+- **COMPILE-NATIVE works only on the board.** On the PC it gives **-285**, because the machine code is built by the board itself.
+- On the PC, `INSTALL` works too, but it stores only on the computer.
+- To take a module out of the startup: `UNINSTALL TEMP`.
+
+Pins and settings go in **block 0**, not in the module: **File > Open block from board...**. See [Modules](modules.md#pins-and-calibration-in-block-0).
+
+## The editor in the browser
+
+1. Open the shortcut **AIA-FORTH (browser)**, in Chrome or Edge.
+2. Click the bottom bar and then **Board over the USB cable...**. Choose the board's port and click **Connect**.
+3. Write and use **Save**, **Run** and **INSTALL** as in the other editor.
+
+![The editor in the browser, with the menu to choose the board](../../assets/editor/editor-browser-en.png)
+
+- One port, one program: disconnect the board in the other editor first.
+- Opening the port from the browser restarts the ESP32 once, at the start. Switching tabs does not restart it.
+- This is where you connect the board to Wi-Fi with the list of networks on the screen: **Board > Connect the board to Wi-Fi...**.
+
+## Shortcuts
+
+| Key | What it does |
+|---|---|
+| Ctrl+Enter | runs the line, the definition at the cursor or the marked text |
+| Ctrl+S | saves and sends the module |
+| F1 | shows how the word at the cursor was made (`SEE`) |
+
+## And without a cable?
+
+Both editors talk to the board over the USB cable. Over the network, what exists today is another way: [Using the board through its IP address](wifi.md#using-the-board-through-its-ip-address).

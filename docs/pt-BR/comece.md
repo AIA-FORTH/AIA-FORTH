@@ -73,6 +73,8 @@ A resposta é `5  ok`. No Mosaico, também pelo console USB: `forth 2 3 + .`, ou
 2. **Teste no PC, sem placa:** escolha o PC (`aia-forth.exe`) na barra de baixo. É o mesmo AIA-FORTH da placa.
 3. **Mande para a placa** quando funcionar.
 
+Passo a passo, com imagens: [O editor do AIA-FORTH](editor.md).
+
 Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e conferem**: aparece `Lido de volta e conferido: igual`. Se você apertar Parar no meio do envio, o módulo pela metade é descartado e vale a versão anterior.
 
 ## E agora?

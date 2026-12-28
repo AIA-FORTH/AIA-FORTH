@@ -10,6 +10,17 @@
 
 **Você não precisa conhecer Forth. Com o arquivo para IA, a sua IA conhece.**
 
+## O editor: teste no PC, depois na placa
+
+<a href="docs/pt-BR/editor.md"><img src="assets/editor/editor-test-pt.png" alt="Editor do AIA-FORTH: programa, pilha, módulos e terminal numa janela só" width="640"></a>
+
+1. **Escreva e teste no PC**, sem placa nenhuma.
+2. **Salvar** manda o programa para a memória da placa e confere se chegou igual.
+3. **Teste e corrija na placa.** Com erro, a linha fica vermelha e a versão anterior continua valendo.
+4. **INSTALL** grava na flash. **COMPILE-NATIVE** grava também em código de máquina, feito pela própria placa.
+
+[Conheça o editor, passo a passo](docs/pt-BR/editor.md)
+
 ## Escolha a sua placa
 
 | Placa | Situação | Baixar | Boa para |
@@ -38,7 +49,7 @@ O programa em Forth é o mesmo em todas. [Compare os recursos das placas](docs/p
 - **Código de máquina feito na placa:** a mesma soma que levava 2 segundos passa a levar 8 milésimos. [Veja os números](docs/pt-BR/desempenho.md).
 - **Programa grande em placa pequena:** partes do programa entram na memória, rodam e saem, devolvendo cada byte. [Veja o jogo NOVA](docs/pt-BR/exemplos.md#nova-um-jogo-inteiro-dentro-do-esp32).
 - **A IA conversa com a placa:** em texto, com palavras Forth comuns, ou em pacotes compactos e conferidos pelo protocolo aberto [AIA-BYTE](docs/pt-BR/aia-byte.md).
-- **Sem cabo:** pelo Wi-Fi, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
+- **Sem cabo:** pelo [Wi-Fi](docs/pt-BR/wifi.md#usar-a-placa-pelo-endereço-ip), na ESP32 e no ESP32-C3, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
 - **Casa conectada:** Wi-Fi, Bluetooth, MQTT e Home Assistant. [Veja o ILLUMINARE](docs/pt-BR/illuminare.md).
 
 ## Dois jeitos de programar
@@ -67,6 +78,7 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 ## Mais detalhes
 
 - **Aprender:** do zero até um módulo guardado na placa. [Programar em Forth](docs/pt-BR/programar.md).
+- **Editor:** do teste no PC à gravação na placa, com imagens. [O editor](docs/pt-BR/editor.md).
 - **Placas:** a página de cada uma, com pinos e limites. [Placas](docs/pt-BR/placas.md).
 - **Wi-Fi:** pelo cabo ou pelo celular. [Ligar a placa no Wi-Fi](docs/pt-BR/wifi.md).
 - **ESP-Mosaico em detalhe:** desempenho, aplicativos e a IA da placa. [AIA-FORTH no ESP-Mosaico](docs/pt-BR/mosaico.md).

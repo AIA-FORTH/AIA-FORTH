@@ -53,3 +53,22 @@ o usuário vai no endereço (`usuario@servidor`); broker sem login: `S" broker.l
 escreve por cima do primeiro).
 
 `WIFI-STATUS .` mostra `2` quando está conectada. `WIFI-FORGET` faz a placa esquecer a rede. Nunca escreva a senha num arquivo `.fs` nem num módulo.
+
+## Usar a placa pelo endereço IP
+
+Com a placa no Wi-Fi, dá para falar com ela sem cabo. **O editor ainda não faz isso**: ele usa o cabo USB. O que existe hoje:
+
+| Placa | O que abre no endereço IP | O que dá para fazer | O que já foi testado |
+|---|---|---|---|
+| ESP32-C3 | console Forth, porta 23, com a senha da placa | digitar Forth e ver a resposta, como no cabo | em novembro de 2026, na placa: senha, comandos, volta depois de queda da rede |
+| ESP32 | o mesmo console | o mesmo | está no programa da placa; falta testar pela rede |
+| ESP-Mosaico | a página da própria placa, no navegador | mandar arquivos `.fs` para a pasta `/aia` e conversar com a [IA da placa](mosaico-ia-da-placa.md) | na placa |
+| Nano RP2040 Connect | nada | — | — |
+
+**Para entrar no console da ESP32 e do C3:**
+
+1. Crie a senha da placa com o `wifi.bat`, pelo cabo. Sem ela, o console não abre.
+2. Veja o endereço, pelo cabo: `PAD 20 WIFI-IP PAD SWAP TYPE`.
+3. No programa **PuTTY**, escolha a conexão **Raw**, o endereço da placa e a porta **23**. Digite a senha da placa.
+
+Entra uma pessoa por vez. A senha e os comandos passam **sem criptografia**: use só na rede da sua casa. O mesmo vale para a página do Mosaico, que não pede senha.

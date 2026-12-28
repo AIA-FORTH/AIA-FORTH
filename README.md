@@ -10,6 +10,17 @@
 
 **You don't need to know Forth. With the AI file, your AI does.**
 
+## The editor: test on the PC, then on the board
+
+<a href="docs/en/editor.md"><img src="assets/editor/editor-test-en.png" alt="AIA-FORTH editor: program, stack, modules and terminal in a single window" width="640"></a>
+
+1. **Write and test on the PC**, with no board at all.
+2. **Save** sends the program to the board's memory and checks that it arrived identical.
+3. **Test and fix on the board.** On an error, the line turns red and the previous version remains valid.
+4. **INSTALL** stores it in flash. **COMPILE-NATIVE** also stores machine code, built by the board itself.
+
+[See the editor, step by step](docs/en/editor.md)
+
 ## Choose your board
 
 | Board | Status | Download | Good for |
@@ -38,7 +49,7 @@ The Forth program is the same on all of them. [Compare the boards' features](doc
 - **Machine code built on the board:** the same sum that took 2 seconds now takes 8 milliseconds. [See the numbers](docs/en/benchmarks.md).
 - **Big program, small board:** parts of the program are loaded into memory, run, and leave, giving back every byte. [See the NOVA game](docs/en/examples.md#nova-a-whole-game-inside-the-esp32).
 - **The AI talks to the board:** in text, with ordinary Forth words, or in compact packets checked by the open [AIA-BYTE](docs/en/aia-byte.md) protocol.
-- **No cable:** over Wi-Fi, `RUN` followed by the name of a program stored on the board loads the program and starts it.
+- **No cable:** over [Wi-Fi](docs/en/wifi.md#using-the-board-through-its-ip-address), on the ESP32 and the ESP32-C3, `RUN` followed by the name of a program stored on the board loads the program and starts it.
 - **Connected home:** Wi-Fi, Bluetooth, MQTT and Home Assistant. [See ILLUMINARE](docs/en/illuminare.md).
 
 ## Two ways to program
@@ -67,6 +78,7 @@ Forth works with a **stack** and with **words**. Values come first, the action a
 ## More details
 
 - **Learning:** from zero to a module stored on the board. [Programming in Forth](docs/en/programming.md).
+- **Editor:** from the test on the PC to storing on the board, with images. [The editor](docs/en/editor.md).
 - **Boards:** a page for each one, with pins and limits. [Boards](docs/en/boards.md).
 - **Wi-Fi:** over the cable or from the phone. [Connecting the board to Wi-Fi](docs/en/wifi.md).
 - **ESP-Mosaico in detail:** performance, apps and the board's AI. [AIA-FORTH on the ESP-Mosaico](docs/en/mosaico.md).
