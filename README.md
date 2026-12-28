@@ -1,3 +1,5 @@
+**English** · [Português](README.pt-BR.md)
+
 <img src="assets/aia-forth-logo.png" alt="AIA-FORTH" width="160">
 
 # AIA-FORTH
@@ -5,8 +7,6 @@
 **Makes the board understand you and your AI in real time.**
 
 *Artificial Intelligence Assisted Forth*: a Forth system that runs inside microcontrollers (ESP32, ESP32-C3, ESP-Mosaico and Arduino Nano RP2040 Connect), with an editor on your computer, so that you and your AI can program the board together. Write, test, fix and [compile to machine code](docs/en/benchmarks.md) **on the board itself**, without rebuilding or reflashing the firmware.
-
-English · [Português](README.pt-BR.md)
 
 **You don't need to know Forth. With the AI file, your AI does.**
 
