@@ -103,7 +103,7 @@ Pins and settings go in **block 0**, not in the module: **File > Open block from
 
 - Before saving, the editor warns you about the risk and offers to keep a copy of the board's current block 0 on the computer. Accept it. **Cancel** saves nothing.
 - The board runs the new text once before saving it. If there is an error, the board refuses the text and the old block stays. This test does not catch everything: a word that exists only in memory passes the test, but is missing when the board starts.
-- Each time the editor saves block 0, it adds a dated line to the file `block0.log` on the board. To read it: **File > Open a file from the board's flash...**. Changes made with commands in the terminal are not listed.
+- Each time the editor saves block 0, it adds a dated line to the file `block0.log` on the board. To read it: **File > Open a file from the board's flash...**. The file keeps the last 10 entries. Changes made with commands in the terminal are not listed.
 - To go back, open the copy, copy the text, open block 0, paste and save.
 - If the ESP32 or the ESP32-C3 freezes at startup, press the BOOT button right after a reset, within 1 second. The board starts without the modules and without block 0, so you can fix it.
 

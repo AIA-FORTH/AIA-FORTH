@@ -103,7 +103,7 @@ Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco
 
 - Antes de gravar, o editor avisa do risco e oferece guardar no computador uma cópia do bloco 0 que está na placa. Aceite. **Cancelar** não grava nada.
 - A placa roda o texto novo uma vez antes de gravar. Se der erro, ela recusa, e o antigo continua. Esse teste não pega tudo: uma palavra que está só na memória passa no teste e falta quando a placa liga.
-- Cada gravação feita pelo editor fica anotada na placa, com a data, no arquivo `block0.log`. Para ler: **Arquivo > Abrir um arquivo da flash da placa...**. O que é gravado por comandos no terminal não entra nessa lista.
+- Cada gravação feita pelo editor fica anotada na placa, com a data, no arquivo `block0.log`. Para ler: **Arquivo > Abrir um arquivo da flash da placa...**. A lista guarda as 10 últimas gravações. O que é gravado por comandos no terminal não entra nela.
 - Para voltar atrás, abra a cópia, copie o texto, abra o bloco 0, cole e salve.
 - Se a ESP32 ou o ESP32-C3 travar ao ligar, aperte o botão BOOT logo depois de reiniciar, em até 1 segundo. A placa liga sem os módulos e sem o bloco 0, e você pode corrigir.
 
