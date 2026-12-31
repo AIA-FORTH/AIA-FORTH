@@ -56,12 +56,12 @@ escreve por cima do primeiro).
 
 ## Usar a placa pelo endereço IP
 
-Com a placa no Wi-Fi, dá para falar com ela sem cabo. **O editor ainda não faz isso**: ele usa o cabo USB. O que existe hoje:
+Com a placa no Wi-Fi, dá para falar com ela sem cabo. O editor de janela já faz isso: veja [E sem cabo?](editor.md#e-sem-cabo). O editor do navegador só usa o cabo USB. O que existe hoje:
 
 | Placa | O que abre no endereço IP | O que dá para fazer | O que já foi testado |
 |---|---|---|---|
 | ESP32-C3 | console Forth, porta 23, com a senha da placa | digitar Forth e ver a resposta, como no cabo | em novembro de 2026, na placa: senha, comandos, volta depois de queda da rede |
-| ESP32 | o mesmo console | o mesmo | está no programa da placa; falta testar pela rede |
+| ESP32 | o mesmo console | o mesmo | em dezembro de 2026, na placa, com o editor de janela |
 | ESP-Mosaico | a página da própria placa, no navegador | mandar arquivos `.fs` para a pasta `/aia` e conversar com a [IA da placa](mosaico-ia-da-placa.md) | na placa |
 | Nano RP2040 Connect | nada | — | — |
 

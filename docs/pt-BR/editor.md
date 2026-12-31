@@ -24,8 +24,9 @@ O pacote instala dois atalhos. As telas e os comandos são quase iguais.
 | O que é | uma janela do Windows | uma página que abre no Chrome ou no Edge |
 | Testar no PC, sem placa | sim | não: precisa de uma placa |
 | Placa pelo cabo USB | sim | sim |
+| Placa pelo Wi-Fi | sim, na ESP32 e no ESP32-C3 | não |
 | ESP-Mosaico | sim | ainda não: use o editor de janela |
-| Testado em placa de verdade | ESP32, ESP32-C3, Nano RP2040 e ESP-Mosaico | terminal, pilha, módulos, variáveis, `SEE` e leitura de blocos na ESP32; gravação de blocos e arquivos, só no PC |
+| Testado em placa de verdade | ESP32, ESP32-C3, Nano RP2040 e ESP-Mosaico | terminal, pilha, módulos, variáveis, `SEE`, leitura e gravação do bloco 0 na ESP32; envio de arquivos, só no PC |
 
 **Na dúvida, use o editor de janela.** Os passos abaixo são dele.
 
@@ -98,14 +99,22 @@ Com duas placas, clique em **+ Terminal**: cada placa fica numa aba.
 
 Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco da placa...**. O editor mostra a lista dos blocos que têm texto. Os blocos são as configurações da placa, e o principal é o 0. Veja [Módulos](modulos.md#pinos-e-calibração-no-bloco-0).
 
+**Cuidado ao mudar o bloco 0.** Ele roda sozinho sempre que a placa liga. Ele não apaga o AIA-FORTH, mas um comando errado nele pode fazer a placa ligar com defeito, ou travar, todas as vezes. Por isso:
+
+- Antes de gravar, o editor avisa do risco e oferece guardar no computador uma cópia do bloco 0 que está na placa. Aceite. **Cancelar** não grava nada.
+- A placa roda o texto novo uma vez antes de gravar. Se der erro, ela recusa, e o antigo continua. Esse teste não pega tudo: uma palavra que está só na memória passa no teste e falta quando a placa liga.
+- Cada gravação feita pelo editor fica anotada na placa, com a data, no arquivo `block0.log`. Para ler: **Arquivo > Abrir um arquivo da flash da placa...**. O que é gravado por comandos no terminal não entra nessa lista.
+- Para voltar atrás, abra a cópia, copie o texto, abra o bloco 0, cole e salve.
+- Se a ESP32 ou o ESP32-C3 travar ao ligar, aperte o botão BOOT logo depois de reiniciar, em até 1 segundo. A placa liga sem os módulos e sem o bloco 0, e você pode corrigir.
+
 ## Os painéis da direita
 
 | Painel | O que mostra | Como usar |
 |---|---|---|
 | **PILHA** | os números que estão na pilha; o topo é a linha 1 | muda sozinha a cada comando |
 | **MÓDULOS** | os módulos carregados na memória | dois cliques abrem o módulo; **⟳** pergunta de novo à placa quais estão carregados |
-| **VARIÁVEIS** | o nome e o valor das variáveis que você escolheu | escreva o nome e clique em **Vigiar**; para tirar, clique no nome, na lista, e em **Tirar** |
-| **SEE** | como uma palavra foi feita | escreva o nome e clique em **SEE**; clicar na definição leva o nome de volta ao campo |
+| **VARIÁVEIS** | o nome e o valor das variáveis que você escolheu | escreva o nome e clique em **Vigiar**, ou tecle Enter; para tirar, clique no nome, na lista, e em **Tirar** |
+| **SEE** | como uma palavra foi feita | escreva o nome e clique em **SEE**, ou tecle Enter; clicar na definição leva o nome de volta ao campo |
 
 - O **?** ao lado de cada título explica o painel.
 - Se o nome for de um módulo, **Vigiar** e **SEE** avisam. **Vigiar** também avisa quando a palavra existe, mas não é uma variável.
@@ -137,4 +146,12 @@ Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco
 
 ## E sem cabo?
 
-Os dois editores falam com a placa pelo cabo USB. Pela rede, o que existe hoje é outro caminho: [Usar a placa pelo endereço IP](wifi.md#usar-a-placa-pelo-endereço-ip).
+O editor de janela também fala com a **ESP32** e o **ESP32-C3** pelo Wi-Fi. O do navegador usa só o cabo USB.
+
+Antes, a placa precisa estar na sua rede e ter a senha da placa criada (`wifi.bat`, pelo cabo).
+
+1. Com o cabo, digite `.WIFI` no terminal do editor. O endereço da placa aparece entre parênteses, por exemplo `192.168.0.50`.
+2. Clique no nome da placa, na barra de baixo, e escolha **Placa pelo Wi-Fi...**.
+3. Digite o endereço e a **senha da placa** (não é a do roteador) e clique em **Conectar**.
+
+A conversa pelo Wi-Fi não é cifrada: use só na sua própria rede. Mais detalhes em [Usar a placa pelo endereço IP](wifi.md#usar-a-placa-pelo-endereço-ip).

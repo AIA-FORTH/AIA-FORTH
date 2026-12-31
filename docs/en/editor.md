@@ -24,8 +24,9 @@ The package installs two shortcuts. The screens and commands are almost the same
 | What it is | a Windows window | a page that opens in Chrome or Edge |
 | Test on the PC, no board | yes | no: it needs a board |
 | Board over the USB cable | yes | yes |
+| Board over Wi-Fi | yes, on the ESP32 and the ESP32-C3 | no |
 | ESP-Mosaico | yes | not yet: use the window editor |
-| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico | terminal, stack, modules, variables, `SEE` and reading blocks on the ESP32; writing blocks and files, only on the PC |
+| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico | terminal, stack, modules, variables, `SEE`, reading and saving block 0 on the ESP32; sending files, only on the PC |
 
 **When in doubt, use the window editor.** The steps below are for it.
 
@@ -98,14 +99,22 @@ With two boards, click **+ Terminal**: each board stays in its own tab.
 
 Pins and settings go in **block 0**, not in the module: **File > Open block from board...**. The editor lists the blocks that contain text. Blocks hold the board's settings, and block 0 is the main one. See [Modules](modules.md#pins-and-calibration-in-block-0).
 
+**Be careful when you change block 0.** It runs by itself every time the board starts. It does not erase AIA-FORTH, but a wrong command in it can make the board misbehave or freeze at every start. For this reason:
+
+- Before saving, the editor warns you about the risk and offers to keep a copy of the board's current block 0 on the computer. Accept it. **Cancel** saves nothing.
+- The board runs the new text once before saving it. If there is an error, the board refuses the text and the old block stays. This test does not catch everything: a word that exists only in memory passes the test, but is missing when the board starts.
+- Each time the editor saves block 0, it adds a dated line to the file `block0.log` on the board. To read it: **File > Open a file from the board's flash...**. Changes made with commands in the terminal are not listed.
+- To go back, open the copy, copy the text, open block 0, paste and save.
+- If the ESP32 or the ESP32-C3 freezes at startup, press the BOOT button right after a reset, within 1 second. The board starts without the modules and without block 0, so you can fix it.
+
 ## The panels on the right
 
 | Panel | What it shows | How to use it |
 |---|---|---|
 | **STACK** | the numbers on the stack; the top is line 1 | it updates by itself after every command |
 | **MODULES** | the modules loaded in memory | double-click a module to open it; **⟳** asks the board again which ones are loaded |
-| **VARIABLES** | the name and value of the variables you chose | type the name and click **Watch**; to remove one, click its name in the list, then **Remove** |
-| **SEE** | how a word was made | type the name and click **SEE**; clicking the definition puts the name back in the field |
+| **VARIABLES** | the name and value of the variables you chose | type the name and click **Watch**, or press Enter; to remove one, click its name in the list, then **Remove** |
+| **SEE** | how a word was made | type the name and click **SEE**, or press Enter; clicking the definition puts the name back in the field |
 
 - The **?** next to each title explains the panel.
 - If the name belongs to a module, **Watch** and **SEE** tell you so. **Watch** also tells you when the word exists but is not a variable.
@@ -137,4 +146,12 @@ Pins and settings go in **block 0**, not in the module: **File > Open block from
 
 ## And without a cable?
 
-Both editors talk to the board over the USB cable. Over the network, what exists today is another way: [Using the board through its IP address](wifi.md#using-the-board-through-its-ip-address).
+The window editor also talks to the **ESP32** and the **ESP32-C3** over Wi-Fi. The browser editor uses only the USB cable.
+
+First, the board must be on your network and have a board password (`wifi.bat`, over the cable).
+
+1. With the cable connected, type `.WIFI` in the editor's terminal. The board's address appears in parentheses, for example `192.168.0.50`.
+2. Click the board's name in the bottom bar and choose **Board over Wi-Fi...**.
+3. Type the address and the **board password** (not the router's) and click **Connect**.
+
+The conversation over Wi-Fi is not encrypted: use it only on your own network. More details in [Using the board through its IP address](wifi.md#using-the-board-through-its-ip-address).

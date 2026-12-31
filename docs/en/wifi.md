@@ -56,12 +56,12 @@ typed `S"` two areas; the third writes over the first).
 
 ## Using the board through its IP address
 
-With the board on Wi-Fi, you can talk to it without a cable. **The editor does not do this yet**: it uses the USB cable. What exists today:
+With the board on Wi-Fi, you can talk to it without a cable. The window editor already does this: see [And without a cable?](editor.md#and-without-a-cable). The browser editor uses only the USB cable. What exists today:
 
 | Board | What opens at the IP address | What you can do | What has been tested |
 |---|---|---|---|
 | ESP32-C3 | Forth console, port 23, with the board password | type Forth and see the answer, as over the cable | in November 2026, on the board: password, commands, return after the network drops |
-| ESP32 | the same console | the same | it is in the board's firmware; still to be tested over the network |
+| ESP32 | the same console | the same | in December 2026, on the board, with the window editor |
 | ESP-Mosaico | the board's own page, in the browser | send `.fs` files to the `/aia` folder and talk to the [board's AI](mosaico-board-ai.md) | on the board |
 | Nano RP2040 Connect | nothing | — | — |
 
