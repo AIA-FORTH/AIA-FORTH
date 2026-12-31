@@ -25,7 +25,7 @@ The package installs two shortcuts. The screens and commands are almost the same
 | Test on the PC, no board | yes | no: it needs a board |
 | Board over the USB cable | yes | yes |
 | ESP-Mosaico | yes | not yet: use the window editor |
-| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico | terminal, stack and sending lines on the ESP32; modules, blocks and files, only on the PC |
+| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico | terminal, stack, modules, variables, `SEE` and reading blocks on the ESP32; writing blocks and files, only on the PC |
 
 **When in doubt, use the window editor.** The steps below are for it.
 
@@ -73,7 +73,7 @@ Test as before: `25 C>F .` is now computed by the board.
 
 The program can also come from the board, with no file on the computer:
 
-1. In **File > Open module from board...**, type the name. Or double-click the module in the **MODULES** list, on the right.
+1. Double-click the module in the **MODULES** list, on the right. Or use **File > Open module from board...** and pick it from the list, which also shows modules that are stored but not loaded.
 2. Change what you want and click **Save**: the module goes back to the board's memory, checked.
 3. Happy with it? Click **INSTALL**.
 
@@ -91,11 +91,29 @@ With two boards, click **+ Terminal**: each board stays in its own tab.
 ![The TEMP module installed](../../assets/editor/editor-install-en.png)
 
 - The editor does not install text you changed and did not save. First **Save**, then **INSTALL**.
+- **INSTALL** stores only the text and discards any earlier machine code. If the module has stored machine code, the editor warns you and asks first. To get it back, use **COMPILE-NATIVE** again.
 - **COMPILE-NATIVE works only on the board.** On the PC it gives **-285**, because the machine code is built by the board itself.
 - On the PC, `INSTALL` works too, but it stores only on the computer.
 - To take a module out of the startup: `UNINSTALL TEMP`.
 
-Pins and settings go in **block 0**, not in the module: **File > Open block from board...**. See [Modules](modules.md#pins-and-calibration-in-block-0).
+Pins and settings go in **block 0**, not in the module: **File > Open block from board...**. The editor lists the blocks that contain text. Blocks hold the board's settings, and block 0 is the main one. See [Modules](modules.md#pins-and-calibration-in-block-0).
+
+## The panels on the right
+
+| Panel | What it shows | How to use it |
+|---|---|---|
+| **STACK** | the numbers on the stack; the top is line 1 | it updates by itself after every command |
+| **MODULES** | the modules loaded in memory | double-click a module to open it; **⟳** asks the board again which ones are loaded |
+| **VARIABLES** | the name and value of the variables you chose | type the name and click **Watch**; to remove one, click its name in the list, then **Remove** |
+| **SEE** | how a word was made | type the name and click **SEE**; clicking the definition puts the name back in the field |
+
+- The **?** next to each title explains the panel.
+- If the name belongs to a module, **Watch** and **SEE** tell you so. **Watch** also tells you when the word exists but is not a variable.
+- Drag the dividers to change the sizes. The editor remembers how you left them. To undo this: **View > Restore original layout**.
+
+## Open a file from the computer
+
+**File > Open PC file...** starts by showing only `.fs` files; to see others, change the file type in the same window. A file that is not text, such as an image, is refused with a warning, and nothing is sent to the board.
 
 ## The editor in the browser
 

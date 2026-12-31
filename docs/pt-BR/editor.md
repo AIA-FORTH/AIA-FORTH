@@ -25,7 +25,7 @@ O pacote instala dois atalhos. As telas e os comandos são quase iguais.
 | Testar no PC, sem placa | sim | não: precisa de uma placa |
 | Placa pelo cabo USB | sim | sim |
 | ESP-Mosaico | sim | ainda não: use o editor de janela |
-| Testado em placa de verdade | ESP32, ESP32-C3, Nano RP2040 e ESP-Mosaico | terminal, pilha e envio de linhas na ESP32; módulos, blocos e arquivos, só no PC |
+| Testado em placa de verdade | ESP32, ESP32-C3, Nano RP2040 e ESP-Mosaico | terminal, pilha, módulos, variáveis, `SEE` e leitura de blocos na ESP32; gravação de blocos e arquivos, só no PC |
 
 **Na dúvida, use o editor de janela.** Os passos abaixo são dele.
 
@@ -73,7 +73,7 @@ Teste como antes: `25 C>F .` agora é calculado pela placa.
 
 O programa também pode vir da placa, sem arquivo no computador:
 
-1. Em **Arquivo > Abrir módulo da placa...**, digite o nome. Ou dê dois cliques no módulo, na lista **MÓDULOS**, à direita.
+1. Dê dois cliques no módulo, na lista **MÓDULOS**, à direita. Ou use **Arquivo > Abrir módulo da placa...** e escolha na lista, que mostra também os módulos guardados e fora da memória.
 2. Mude o que quiser e clique em **Salvar**: o módulo volta para a memória da placa, conferido.
 3. Gostou? Clique em **INSTALL**.
 
@@ -91,11 +91,29 @@ Com duas placas, clique em **+ Terminal**: cada placa fica numa aba.
 ![Módulo TEMP instalado](../../assets/editor/editor-install-pt.png)
 
 - O editor não instala um texto que você mudou e não salvou. Primeiro **Salvar**, depois **INSTALL**.
+- O **INSTALL** guarda só o texto e descarta o código de máquina de antes. Se o módulo tem código de máquina guardado, o editor avisa e pergunta. Para tê-lo de volta, use **COMPILE-NATIVE** de novo.
 - **COMPILE-NATIVE só funciona na placa.** No PC ele dá **-285**, porque o código de máquina é feito pela própria placa.
 - No PC, o `INSTALL` também funciona, mas guarda só no computador.
 - Para tirar um módulo da partida: `UNINSTALL TEMP`.
 
-Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco da placa...**. Veja [Módulos](modulos.md#pinos-e-calibração-no-bloco-0).
+Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco da placa...**. O editor mostra a lista dos blocos que têm texto. Os blocos são as configurações da placa, e o principal é o 0. Veja [Módulos](modulos.md#pinos-e-calibração-no-bloco-0).
+
+## Os painéis da direita
+
+| Painel | O que mostra | Como usar |
+|---|---|---|
+| **PILHA** | os números que estão na pilha; o topo é a linha 1 | muda sozinha a cada comando |
+| **MÓDULOS** | os módulos carregados na memória | dois cliques abrem o módulo; **⟳** pergunta de novo à placa quais estão carregados |
+| **VARIÁVEIS** | o nome e o valor das variáveis que você escolheu | escreva o nome e clique em **Vigiar**; para tirar, clique no nome, na lista, e em **Tirar** |
+| **SEE** | como uma palavra foi feita | escreva o nome e clique em **SEE**; clicar na definição leva o nome de volta ao campo |
+
+- O **?** ao lado de cada título explica o painel.
+- Se o nome for de um módulo, **Vigiar** e **SEE** avisam. **Vigiar** também avisa quando a palavra existe, mas não é uma variável.
+- Arraste as divisórias para mudar os tamanhos. O editor lembra como você deixou. Para desfazer: **Exibir > Voltar ao tamanho original**.
+
+## Abrir um arquivo do computador
+
+**Arquivo > Abrir arquivo do PC...** começa mostrando só os arquivos `.fs`; para ver outros, troque o tipo na própria janela. Um arquivo que não é texto, como uma imagem, é recusado com um aviso, e nada vai para a placa.
 
 ## O editor no navegador
 
