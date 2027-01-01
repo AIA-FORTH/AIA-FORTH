@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIA-FORTH</title>
+<link rel="stylesheet" href="aia-forth.css">
+<script src="idiomas.js" charset="utf-8"></script>
+<script src="idioma.js"></script>
+<script src="arquivo_placa.js"></script>
+<script src="tela.js"></script>
+<script src="console.js"></script>
+<script src="editor.js"></script>
+</head>
+<!-- AIA-FORTH no navegador: o mesmo editor do AIA-FORTH.pyw, em HTML e JavaScript proprios.
+     Abra este arquivo no Chrome ou no Edge; a placa liga pelo cabo USB (Web Serial). -->
+<body class="tema-escuro">
+<div id="menu"></div>
+
+<div id="principal">
+  <div id="cima">
+    <div id="edw">
+      <div id="barra-bt">
+        <button id="bt-salvar" data-t="save"></button>
+        <button id="bt-carregar" data-t="load" hidden></button>
+        <button id="bt-rodar" data-t="run"></button>
+        <button id="bt-parar" data-t="stop_2"></button>
+        <button id="bt-ajuda" class="estreito">?</button>
+        <button id="bt-novo-mod" data-t="new_module_2"></button>
+        <span id="dica" data-t="save_ctrl_s_sends_to_the_board_run_ctrl_enter_the"></span>
+      </div>
+      <pre id="regua" hidden></pre>
+      <div id="ed">
+        <div id="gutter"><pre id="numeros"></pre></div>
+        <div id="area">
+          <pre id="cores" aria-hidden="true"></pre>
+          <textarea id="texto" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+        </div>
+      </div>
+    </div>
+    <div id="div-v" class="divisoria vertical"></div>
+    <div id="coluna">
+      <div id="par">
+        <div class="secao" id="sec-pilha" data-titulo="stack">
+          <div class="secao-cab"></div>
+          <div class="secao-corpo">
+            <pre id="lbl-r" class="caixa fixa">  R:</pre>
+            <pre id="txt-pilha" class="caixa"></pre>
+          </div>
+        </div>
+        <div id="div-p" class="divisoria vertical"></div>
+        <div class="secao" id="sec-mod" data-titulo="modules">
+          <div class="secao-cab"></div>
+          <div class="secao-corpo">
+            <select id="lista-mod" class="caixa" size="5"></select>
+            <div class="nota" data-t="double_click_opens_the_module"></div>
+            <div class="linha-ent"><button id="bt-install" hidden>INSTALL</button><button id="bt-native" hidden>COMPILE-NATIVE</button><span class="abre"></span><button id="bt-atualiza-mod">⟳</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="secao" id="sec-vars" data-titulo="variables">
+        <div class="secao-cab"></div>
+        <div class="secao-corpo">
+          <div class="linha-ent"><input id="ent-var" spellcheck="false" autocomplete="off" data-p="ph_variable"><button id="bt-vigiar" data-t="watch"></button><button id="bt-tirar" data-t="remove"></button></div>
+          <div id="nao-vigia" class="nota aviso-painel" hidden></div>
+          <pre id="txt-vars" class="caixa baixa"></pre>
+        </div>
+      </div>
+      <div class="secao" id="sec-see" data-titulo="SEE">
+        <div class="secao-cab"></div>
+        <div class="secao-corpo">
+          <div class="linha-ent"><input id="ent-see" spellcheck="false" autocomplete="off" data-p="ph_word"><button id="bt-see">SEE</button></div>
+          <pre id="txt-see" class="caixa media quebra"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="div-h" class="divisoria horizontal"></div>
+  <div id="baixo">
+    <div class="term-topo">
+      <button id="bt-mais" data-t="terminal"></button>
+      <button id="bt-fecha" data-t="close_terminal"></button>
+      <button id="aj-term" class="ajudinha">?</button>
+      <span class="abre"></span>
+      <button id="bt-para" data-t="stop"></button>
+      <button id="bt-limpa" data-t="clear"></button>
+    </div>
+    <div id="abas"></div>
+    <div id="terminais"></div>
+    <div id="linha-cmd"><span>&gt;</span><input id="entrada" spellcheck="false" autocomplete="off"></div>
+  </div>
+</div>
+
+<div id="barra">
+  <span id="alvo"></span>
+  <span class="abre"></span>
+  <span id="pos"></span>
+  <span id="info" data-t="ctrl_enter_runs_the_line_ctrl_s_saves_and_sends_f1"></span>
+</div>
+
+<div id="balao" hidden></div>
+<div id="modal"><div class="modal-caixa"></div></div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIA-FORTH</title>
+<link rel="stylesheet" href="instalar.css">
+<script src="idiomas.js" charset="utf-8"></script>
+<script src="idioma.js"></script>
+<script src="console.js"></script>
+<script src="gravador.js"></script>
+<script src="firmware/versao.js"></script>
+<script src="instalar.js" defer></script>
+</head>
+<!-- AIA-FORTH: instala o firmware na ESP32 e no ESP32-C3 pelo navegador (Chrome ou Edge) e o cabo USB; para a Nano, baixa o instalador do Windows. HTML e JavaScript
+     proprios. Os textos vem de idiomas/*.json, secao "web". -->
+<body>
+<main>
+  <nav id="linguas"></nav>
+  <img src="logotipo.jpg" alt="AIA-FORTH" width="96" height="96">
+  <h1 data-t="install_title"></h1>
+  <p id="intro" data-t="install_intro"></p>
+  <section id="quadro" aria-live="polite">
+    <p id="recado" hidden></p>
+    <progress id="barra" max="100" value="0" hidden></progress>
+    <p id="nota" hidden></p>
+    <div id="botoes"></div>
+  </section>
+  <section id="nano">
+    <h2>Nano RP2040 Connect</h2>
+    <p data-t="install_nano_windows"></p>
+    <button id="nano_baixa" data-t="install_nano_get_windows"></button>
+  </section>
+  <footer><p data-t="install_not_here"></p><p id="versao"></p></footer>
+</main>
+</body>
+</html>

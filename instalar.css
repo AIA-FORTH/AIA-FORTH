@@ -1,0 +1,30 @@
+/* A pagina de instalacao do AIA-FORTH: as cores do editor (aia-forth.css), clara ou escura conforme o computador. */
+:root { --fundo: #f0f0f0; --cartao: #ffffff; --fg: #1e1e1e; --fraco: #5a5f66; --borda: #cfd3d8; --acao: #0b5cad; --erro: #c0392b; --certo: #1a7f37; }
+@media (prefers-color-scheme: dark) {
+  :root { --fundo: #1e1e1e; --cartao: #252526; --fg: #d4d4d4; --fraco: #9aa1a9; --borda: #4a4d51; --acao: #2f7fd1; --erro: #ff7b72; --certo: #7ee787; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--fg); font: 17px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 620px; margin: 0 auto; padding: 24px 20px 40px; text-align: center; }
+#linguas { text-align: right; }
+#linguas button { background: none; border: 0; padding: 6px 8px; color: var(--fraco); font: inherit; font-size: 15px; cursor: pointer; }
+#linguas button[aria-pressed=true] { color: var(--fg); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+img { border-radius: 18px; margin-top: 12px; }
+h1 { font-size: 30px; line-height: 1.2; margin: 14px 0 8px; }
+#quadro, #nano { background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 22px 20px; margin: 22px 0; }
+#nano h2 { font-size: 19px; margin: 0 0 8px; }
+#nano p { color: var(--fraco); font-size: 15px; }
+#quadro p, #nano p { margin: 0 0 16px; overflow-wrap: anywhere; }
+#recado.erro { color: var(--erro); } #recado.certo { color: var(--certo); font-weight: 600; }
+#nota { color: var(--fraco); font-size: 15px; white-space: pre-line; }
+progress { width: 100%; height: 14px; margin-bottom: 16px; accent-color: var(--acao); }
+#botoes { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; scroll-margin: 24px; }
+#botoes button, #nano button { font: inherit; font-weight: 600; padding: 12px 20px; max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; border-radius: 8px; border: 1px solid var(--borda); background: transparent; color: var(--fg); cursor: pointer; }
+#botoes button.forte { background: var(--acao); border-color: var(--acao); color: #fff; }
+button:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+footer { color: var(--fraco); font-size: 15px; } footer p { margin: 0 0 6px; }
+@media (max-height: 700px) {            /* janela baixa ou zoom grande: menos espaco em volta */
+  main { padding-top: 8px; } img { width: 56px; height: 56px; border-radius: 11px; margin-top: 0; }
+  h1 { font-size: 24px; margin: 6px 0 4px; } #intro { margin: 6px 0; } #quadro, #nano { margin: 12px 0; padding: 16px; }
+}
+[hidden] { display: none !important; }
