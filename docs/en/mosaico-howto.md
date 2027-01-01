@@ -12,7 +12,7 @@ Three short procedures, in the order you use them. What each part does inside is
 
 1. Plug the Mosaico in with a USB **data** cable and turn it on.
 2. On its screen, in **Settings > Network**, join the same Wi-Fi network as the computer.
-3. Download the English Mosaico package (the name ends in `en`) from the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page, right-click it and choose **Extract All**.
+3. Download the [Windows installer](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip), right-click it and choose **Extract All**.
 4. Close heavy programs and do not let the computer sleep: the copy takes about 15 minutes.
 
 The Mosaico keeps things in two places, and the backup needs both:
@@ -23,15 +23,15 @@ The Mosaico keeps things in two places, and the backup needs both:
 | NAND | apps, programs, conversations, photos and music | over Wi-Fi |
 
 > [!NOTE]
-> **Did you use the installer for the four boards (1.1)?** The questions are the same, after the language and the board. On the computer, the Mosaico commands
-> (`modules.bat`, `put-back.bat`) are in `Documents\AIA-FORTH\mosaico`, and the copies are in `Documents\AIA-FORTH\copias-flash`.
-> In the commands below, use the full path of the copy: it is in the `HOW-TO-GO-BACK.txt` file inside the copy.
+> After the installation, the Mosaico commands (`modules.bat`, `restore.bat`, `put-back.bat`) are on the computer in
+> `Documents\AIA-FORTH\mosaico`, and the copies are in `Documents\AIA-FORTH\copias-flash`.
+> **Did you install from an older, Mosaico-only package (v22)?** The commands are in `Documents\AIA-FORTH`; in them, remove the `..\` from the path of the copy.
 
 ## Procedure 1: backup
 
 `install.bat` makes the full backup **before** asking whether it may write. For a backup only, stop at that question.
 
-1. In the extracted folder, run `install.bat`.
+1. In the extracted folder, run `install.bat` and choose the language and **ESP-Mosaico**.
 2. It copies your files from the NAND and checks each one. Read the notice: a file with a **space or an accent in its
    name** is not copied, and the list shows on the screen. Use names with plain letters, digits, `-` and `_` only.
 3. It asks about modules and examples. For a backup only, press **Enter** at both questions.
@@ -47,7 +47,7 @@ The backup is in `Documents\AIA-FORTH\copias-flash\esp32s31-<mac>-<date>`. Check
 
 ## Procedure 2: installation
 
-1. Run `install.bat`.
+1. Run `install.bat` and choose the language and **ESP-Mosaico**.
 2. Wait for the copy of your files.
 3. **Choose the modules.** Type the numbers, separated by spaces, or just Enter for none:
 
@@ -65,7 +65,7 @@ The backup is in `Documents\AIA-FORTH\copias-flash\esp32s31-<mac>-<date>`. Check
 7. At the end you see `Installed and tested`, and the chosen modules are written and checked.
 8. On the Mosaico's screen, tap the **AIA-FORTH** icon and open a program.
 
-To add modules another day, open the folder `Documents\AIA-FORTH` and run:
+To add modules another day, open the folder `Documents\AIA-FORTH\mosaico` and run:
 
 ```powershell
 .\modules.bat
@@ -73,10 +73,10 @@ To add modules another day, open the folder `Documents\AIA-FORTH` and run:
 
 ## Procedure 3: restore
 
-**Put the program and the screens back as they were.** In the folder `Documents\AIA-FORTH`, with the name of your backup folder:
+**Put the program and the screens back as they were.** In the folder `Documents\AIA-FORTH\mosaico`, with the name of your backup folder:
 
 ```powershell
-.\restore.bat "copias-flash\esp32s31-<mac>-<date>"
+.\restore.bat "..\copias-flash\esp32s31-<mac>-<date>"
 ```
 
 1. It checks that the copy is whole and that it belongs to this Mosaico.
@@ -89,7 +89,7 @@ The Wi-Fi, the AI key, the apps and the conversations stay as they are now.
 **Put your files back**, if any is missing:
 
 ```powershell
-.\put-back.bat "copias-flash\esp32s31-<mac>-<date>"
+.\put-back.bat "..\copias-flash\esp32s31-<mac>-<date>"
 ```
 
 **Go back to the factory state, with nothing of yours.** This erases the apps, the conversations, the Wi-Fi and the AI

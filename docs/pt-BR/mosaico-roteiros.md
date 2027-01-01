@@ -12,7 +12,7 @@ Três roteiros curtos, na ordem em que se usam. O que cada parte faz por dentro 
 
 1. Ponha o Mosaico no cabo USB (de dados) e ligue-o.
 2. Na tela dele, em **Settings > Network**, entre na mesma rede Wi-Fi do computador.
-3. Baixe o pacote do Mosaico em português (o nome termina em `pt`) na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases), clique nele com o botão direito e escolha **Extrair tudo**.
+3. Baixe o [instalador do Windows](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip), clique nele com o botão direito e escolha **Extrair tudo**.
 4. Feche os programas pesados e não deixe o computador dormir: a cópia leva uns 15 minutos.
 
 O Mosaico guarda as coisas em dois lugares, e o backup precisa dos dois:
@@ -23,15 +23,15 @@ O Mosaico guarda as coisas em dois lugares, e o backup precisa dos dois:
 | NAND | aplicativos, programas, conversas, fotos e músicas | pelo Wi-Fi |
 
 > [!NOTE]
-> **Instalou pelo instalador das quatro placas (1.1)?** As perguntas são as mesmas, depois da língua e da placa. No computador, os comandos do Mosaico
-> (`modulos.bat`, `devolver.bat`) ficam em `Documentos\AIA-FORTH\mosaico`, e as cópias, em `Documentos\AIA-FORTH\copias-flash`.
-> Nos comandos abaixo, use o caminho inteiro da cópia: ele está no arquivo `COMO-VOLTAR.txt` dela.
+> Depois da instalação, os comandos do Mosaico (`modulos.bat`, `restaurar.bat`, `devolver.bat`) ficam no computador em
+> `Documentos\AIA-FORTH\mosaico`, e as cópias, em `Documentos\AIA-FORTH\copias-flash`.
+> **Instalou por um pacote antigo, só do Mosaico (v22)?** Os comandos ficam em `Documentos\AIA-FORTH`; neles, tire o `..\` do caminho da cópia.
 
 ## Roteiro 1: backup
 
 O `instalar.bat` faz o backup completo **antes** de perguntar se pode gravar. Para fazer só o backup, pare nessa pergunta.
 
-1. Na pasta extraída, rode `instalar.bat`.
+1. Na pasta extraída, rode `instalar.bat` e escolha a língua e **ESP-Mosaico**.
 2. Ele copia os seus arquivos da NAND e confere cada um. Leia o aviso: arquivo com **espaço ou acento no nome** não é
    copiado, e a lista aparece na tela. Use nomes só com letras sem acento, números, `-` e `_`.
 3. Ele pergunta os módulos e os exemplos. Para fazer só o backup, aperte **Enter** nas duas perguntas.
@@ -47,7 +47,7 @@ O backup fica em `Documentos\AIA-FORTH\copias-flash\esp32s31-<mac>-<data>`. Conf
 
 ## Roteiro 2: instalação
 
-1. Rode `instalar.bat`.
+1. Rode `instalar.bat` e escolha a língua e **ESP-Mosaico**.
 2. Espere a cópia dos seus arquivos.
 3. **Escolha os módulos.** Digite os números, separados por espaço, ou só Enter para nenhum:
 
@@ -65,7 +65,7 @@ O backup fica em `Documentos\AIA-FORTH\copias-flash\esp32s31-<mac>-<data>`. Conf
 7. No fim aparece `Instalado e testado`, e os módulos escolhidos são gravados e conferidos.
 8. Na tela do Mosaico, toque no ícone **AIA-FORTH** e abra um programa.
 
-Para acrescentar módulos outro dia, abra a pasta `Documentos\AIA-FORTH` e rode:
+Para acrescentar módulos outro dia, abra a pasta `Documentos\AIA-FORTH\mosaico` e rode:
 
 ```powershell
 .\modulos.bat
@@ -73,10 +73,10 @@ Para acrescentar módulos outro dia, abra a pasta `Documentos\AIA-FORTH` e rode:
 
 ## Roteiro 3: restauração
 
-**Voltar o programa e as telas ao que eram.** Na pasta `Documentos\AIA-FORTH`, com o nome da pasta do seu backup:
+**Voltar o programa e as telas ao que eram.** Na pasta `Documentos\AIA-FORTH\mosaico`, com o nome da pasta do seu backup:
 
 ```powershell
-.\restaurar.bat "copias-flash\esp32s31-<mac>-<data>"
+.\restaurar.bat "..\copias-flash\esp32s31-<mac>-<data>"
 ```
 
 1. Ele confere se a cópia está inteira e se é deste Mosaico.
@@ -89,7 +89,7 @@ O Wi-Fi, a chave da IA, os aplicativos e as conversas ficam como estão agora.
 **Devolver os seus arquivos**, se faltar algum:
 
 ```powershell
-.\devolver.bat "copias-flash\esp32s31-<mac>-<data>"
+.\devolver.bat "..\copias-flash\esp32s31-<mac>-<data>"
 ```
 
 **Voltar ao estado de fábrica, sem nada seu.** Isto apaga os aplicativos, as conversas, o Wi-Fi e a chave da IA, e não dá

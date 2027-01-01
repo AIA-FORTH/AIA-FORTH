@@ -126,7 +126,7 @@ mensagens. **Módulos, blocos e redes gravadas ficam.** Os módulos que estavam 
 mais lentos até você usar `COMPILE-NATIVE` de novo.
 
 - **ESP32, ESP32-C3 e Nano:** a placa continua na língua em que estava. Na ESP32 e no ESP32-C3, dá para atualizar também [pelo navegador](#pelo-navegador), sem a cópia.
-- **ESP-Mosaico:** o AIA-FORTH fica na língua do pacote dele. Para trocar a língua, rode a atualização do pacote na outra língua (no inglês, `update.bat`).
+- **ESP-Mosaico:** o AIA-FORTH fica na língua que você escolher na atualização.
 
 ## Voltar a placa ao que era antes
 

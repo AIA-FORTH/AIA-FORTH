@@ -17,14 +17,13 @@ Espressif's board with a touch screen. AIA-FORTH runs inside the factory firmwar
 
 ## Download
 
-| Package | File |
+| File | What it is |
 |---|---|
-| English | [AIA-FORTH-Mosaico-v22-en.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) |
-| Portuguese | [AIA-FORTH-Mosaico-v22-pt.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) |
+| [AIA-FORTH-1.1-Windows.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip) | the Windows installer, with the v22 firmware for the Mosaico, the editor and the modules. A single file for all boards and both languages: it asks for the language and the board |
 
-You can also start from the [installer for the four boards](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip): choose the language and **ESP-Mosaico**, and it opens the Mosaico's own installer, in the same language.
+Choose the language and **ESP-Mosaico**: the Mosaico's own installer opens, in the same language.
 
-The installer, the editor, the programs and the messages come in the language of the package. The Mosaico's own menus are Espressif's and stay in English in both. The sha256 of each zip is on the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page.
+The installer, the editor, the programs and the messages come in the language you choose. The Mosaico's own menus are Espressif's and stay in English. The sha256 of the zip is on the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page.
 
 ## Install
 

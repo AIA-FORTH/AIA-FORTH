@@ -126,7 +126,7 @@ and the messages. **Modules, blocks and saved networks stay.** Modules that were
 are only slower until you use `COMPILE-NATIVE` again.
 
 - **ESP32, ESP32-C3 and Nano:** the board keeps the language it had. The ESP32 and the ESP32-C3 can also be updated [in the browser](#in-the-browser), without the copy.
-- **ESP-Mosaico:** AIA-FORTH gets the language of the Mosaico's package. To change the language, run the update of the package in the other language (in the Portuguese one, `atualizar.bat`).
+- **ESP-Mosaico:** AIA-FORTH gets the language you choose in the update.
 
 ## Putting the board back as it was
 

@@ -17,14 +17,13 @@ Placa da Espressif com tela de toque. O AIA-FORTH roda dentro do firmware de fá
 
 ## Baixar
 
-| Pacote | Arquivo |
+| Arquivo | O que é |
 |---|---|
-| Português | [AIA-FORTH-Mosaico-v22-pt.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) |
-| Inglês | [AIA-FORTH-Mosaico-v22-en.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) |
+| [AIA-FORTH-1.1-Windows.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip) | instalador do Windows, com o firmware v22 do Mosaico, o editor e os módulos. Um arquivo só para todas as placas e para as duas línguas: ele pergunta a língua e a placa |
 
-Você também pode começar pelo [instalador das quatro placas](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip): escolha a língua e **ESP-Mosaico**, e ele abre o instalador próprio do Mosaico, na mesma língua.
+Escolha a língua e **ESP-Mosaico**: abre o instalador próprio do Mosaico, na mesma língua.
 
-O instalador, o editor, os programas e as mensagens saem na língua do pacote. Os menus do próprio Mosaico são da Espressif e ficam em inglês nos dois. A soma sha256 de cada zip está na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases).
+O instalador, o editor, os programas e as mensagens saem na língua escolhida. Os menus do próprio Mosaico são da Espressif e ficam em inglês. A soma sha256 do zip está na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases).
 
 ## Instalar
 
