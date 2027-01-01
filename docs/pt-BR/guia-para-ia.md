@@ -12,8 +12,8 @@ Entregue à IA o **arquivo para IA** da sua placa, junto com o pedido. É um arq
 |---|---|
 | ESP32 | [aia-forth-para-ia-esp32.md](ia/aia-forth-para-ia-esp32.md) |
 | ESP-Mosaico (ESP32-S31) | [aia-forth-para-ia-mosaico.md](ia/aia-forth-para-ia-mosaico.md) |
-| ESP32-C3 SuperMini | em preparação |
-| Arduino Nano RP2040 Connect | em preparação |
+| ESP32-C3 SuperMini | [aia-forth-para-ia-esp32-c3.md](ia/aia-forth-para-ia-esp32-c3.md) |
+| Arduino Nano RP2040 Connect | [aia-forth-para-ia-nano.md](ia/aia-forth-para-ia-nano.md) |
 
 O arquivo também vem no pacote de instalação, na pasta `ia`.
 

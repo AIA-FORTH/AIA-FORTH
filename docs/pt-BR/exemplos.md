@@ -51,7 +51,7 @@ END-MODULE
 O módulo `IMU` do catálogo lê o sensor LSM6DSOX pelo I2C. Na Arduino Nano RP2040 Connect ele já vem na placa; nas outras, vale com o sensor ligado no I2C.
 
 ```forth
-IMU-START IMU-SHOW
+IMU-START 500 MS IMU-SHOW
 ```
 
 | Palavra | O que devolve |

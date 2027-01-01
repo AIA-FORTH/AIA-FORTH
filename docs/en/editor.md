@@ -17,16 +17,16 @@ One program to write, test, fix and store. You test on the PC, with no board. Th
 
 ## The two editors
 
-The package installs two shortcuts. The screens and commands are almost the same.
+The package installs two shortcuts. The browser editor also opens from the [installation page](https://aia-forth.github.io/AIA-FORTH/), with the **Open the editor** button. The screens and commands are almost the same.
 
 | | AIA-FORTH (editor) | AIA-FORTH (browser) |
 |---|---|---|
 | What it is | a Windows window | a page that opens in Chrome or Edge |
 | Test on the PC, no board | yes | no: it needs a board |
 | Board over the USB cable | yes | yes |
-| Board over Wi-Fi | yes, on the ESP32 and the ESP32-C3 | no |
+| Board over Wi-Fi | yes, on the ESP32, the ESP32-C3 and the Nano RP2040 Connect with NINA module 1.6.0 or newer | no |
 | ESP-Mosaico | yes | not yet: use the window editor |
-| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico | terminal, stack, modules, variables, `SEE`, reading and saving block 0 on the ESP32; sending files, only on the PC |
+| Tested on a real board | ESP32, ESP32-C3, Nano RP2040 and ESP-Mosaico, over the cable, on January 1, 2027, with the version 1.1 adjustments | ESP32, ESP32-C3 and Nano RP2040, over the cable, on January 1, 2027, with a test program in place of the window where you choose the port |
 
 **When in doubt, use the window editor.** The steps below are for it.
 
@@ -122,12 +122,12 @@ Pins and settings go in **block 0**, not in the module: **File > Open block from
 
 ## Open a file from the computer
 
-**File > Open PC file...** starts by showing only `.fs` files; to see others, change the file type in the same window. A file that is not text, such as an image, is refused with a warning, and nothing is sent to the board.
+**File > Open file from PC...** starts by showing only `.fs` files; to see others, change the file type in the same window. A file that is not text, such as an image, is refused with a warning, and nothing is sent to the board.
 
 ## The editor in the browser
 
 1. Open the shortcut **AIA-FORTH (browser)**, in Chrome or Edge.
-2. Click the bottom bar and then **Board over the USB cable...**. Choose the board's port and click **Connect**.
+2. Click the bottom bar and then **Add a board (USB cable)...**. Choose the board's port and click **Connect**.
 3. Write and use **Save**, **Run** and **INSTALL** as in the other editor.
 
 ![The editor in the browser, with the menu to choose the board](../../assets/editor/editor-browser-en.png)
@@ -146,7 +146,13 @@ Pins and settings go in **block 0**, not in the module: **File > Open block from
 
 ## And without a cable?
 
-The window editor also talks to the **ESP32** and the **ESP32-C3** over Wi-Fi. The browser editor uses only the USB cable.
+The window editor also talks to the board over Wi-Fi. The browser editor uses only the USB cable.
+
+| Board | Editor over Wi-Fi |
+|---|---|
+| ESP32 and ESP32-C3 | yes, tested on both |
+| Nano RP2040 Connect | with version 1.6.0 or newer of the Wi-Fi module's firmware (NINA): type `RESOURCES` and see whether `NET` is listed. Tested only in simulation |
+| ESP-Mosaico | no |
 
 First, the board must be on your network and have a board password (`wifi.bat`, over the cable).
 

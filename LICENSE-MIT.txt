@@ -3,7 +3,7 @@ MIT License
 Applies to the Forth base, modules, examples and measurement programs of AIA-FORTH.
 It does not apply to the firmware (see LICENSE.md).
 
-Copyright (c) 2026 Fernando, AIA-FORTH
+Copyright (c) 2026 Fernando XL, AIA-FORTH
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

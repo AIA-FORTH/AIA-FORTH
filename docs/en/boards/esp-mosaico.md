@@ -22,6 +22,8 @@ Espressif's board with a touch screen. AIA-FORTH runs inside the factory firmwar
 | English | [AIA-FORTH-Mosaico-v22-en.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) |
 | Portuguese | [AIA-FORTH-Mosaico-v22-pt.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) |
 
+You can also start from the [installer for the four boards](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip): choose the language and **ESP-Mosaico**, and it opens the Mosaico's own installer, in the same language.
+
 The installer, the editor, the programs and the messages come in the language of the package. The Mosaico's own menus are Espressif's and stay in English in both. The sha256 of each zip is on the [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases) page.
 
 ## Install
@@ -107,12 +109,13 @@ Calculation only, firmware v22, December 26 and 27, 2026. For AIA-FORTH, three p
 
 **What is still missing**
 
-| Subject | Status on December 27, 2026 |
+| Subject | Status on January 1, 2027 |
 |---|---|
-| installer packages | the two v22 packages (English and Portuguese) were installed on a real board on December 27, 2026, over an existing AIA-FORTH, choosing modules. Starting from the factory state was tested on the board with v21. It was one board only |
+| installer packages | the two v22 packages (English and Portuguese) were installed on a real board on December 27, 2026, over an existing AIA-FORTH, choosing modules. On January 1, 2027, the Portuguese package was installed on the same board through the four-board installer, and the Windows editor was tested over the cable. Starting from the factory state was tested on the board with v21. It was one board only |
 | `put-back.bat` | tested only on the PC, with a simulated board |
 | overlay and `CHAIN` | not checked on the Mosaico; `RUN` was tested on the board on December 26, 2026 |
-| browser editor, over the cable | tested only with a simulated Mosaico on the PC |
+| browser editor, over the cable | does not work with the Mosaico yet; use the Windows one |
+| network address | after a restart, the Mosaico may get a different address from the router. The fix comes in the next version |
 | I2C, Wi-Fi, MQTT and BLE from Forth | the words exist and give -310 |
 
 ## Examples

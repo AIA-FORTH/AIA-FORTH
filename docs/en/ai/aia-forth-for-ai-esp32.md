@@ -2,13 +2,13 @@
 
 English · [Português](../../pt-BR/ia/aia-forth-para-ia-esp32.md)
 
-Version 5 · word list checked with `WORDS` in `aia-forth.exe` and on the ESP32 with firmware 1.0.0-rc1
-(12/12/2026): both have the same 368 public words. Every word exists on every board; one that uses a
-resource the board lacks gives -310 (section 4.3).
+Version 6 · firmware 1.1 (2027-01-01). Every word exists on every board; one that uses a resource the board
+lacks gives -310 (section 4.3).
 
-You, the AI, are going to write a program in **AIA-FORTH**, a Forth system for ESP32 boards. It follows ANS
-Forth, but **it is not gforth, Mecrisp or SwiftForth**. This file has everything you need. Do not
-use your memory of other Forths: **if a word is not in section 3 or 4, it does not exist.**
+You, the AI, are going to write a program in **AIA-FORTH**, a Forth system for microcontroller boards, here
+on the **ESP32**. It follows ANS Forth, but **it is not gforth, Mecrisp or SwiftForth**.
+This file has everything you need. Do not rely on your memory of other Forths or of Arduino:
+**if a word is not in section 3 or 4, it does not exist.**
 
 ---
 
@@ -204,7 +204,7 @@ After an error on the line, the stack goes back to the size it had before the li
 `\ text` comment to the end of the line · `( text)` comment · `SEE name` shows the definition · `WORDS`
 `DUMP ( a n -- )` memory in hexadecimal · `LATEST ( -- a )` header of the last word created
 Plain ANS Forth: `>BODY` `SLITERAL` `SOURCE` `SOURCE-ID` `>IN` `REFILL` `SAVE-INPUT` `RESTORE-INPUT`
-`ENVIRONMENT?` `QUIT` · `BYE` only on the PC (leaves `aia-forth.exe`)
+`ENVIRONMENT?` `QUIT` · `BYE` leaves `aia-forth.exe` on the PC; on the ESP32 it restarts the board
 The AIs' compact channel (AIA-BYTE), **do not use in a program**: `CODES` `SIGNATURE` `COMPACT-ON`
 `COMPACT-OFF` `COMPACT-MAX`
 
@@ -212,7 +212,7 @@ The AIs' compact channel (AIA-BYTE), **do not use in a program**: `CODES` `SIGNA
 
 ## 4. ESP32 board words
 
-ESP32 resources (`RESOURCES`): `GPIO ADC PWM WIFI NET MQTT I2C RMT PEER`. Pins by GPIO number.
+ESP32 resources (`RESOURCES`): `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT PEER`. Pins by GPIO number.
 Invalid pin: -295; busy pin: -296; missing resource: -310.
 
 | Word | Stack | Note |
@@ -221,19 +221,19 @@ Invalid pin: -295; busy pin: -296; missing resource: -310.
 | `GPIO!` | `( value pin -- )` | 0 turns off, anything else turns on |
 | `GPIO@` | `( pin -- flag )` | |
 | `GPIO-VALID?` | `( pin -- flag )` | |
-| `ADC@` | `( pin -- 0..4095 )` | |
+| `ADC@` | `( pin -- 0..4095 )` | GPIO 32 to 39 only; any other pin: -295 |
 | `ADC-MV@` | `( pin -- mV )` | |
 | `ADC-OFF` | `( -- )` | |
-| `PWM-SETUP` | `( freq bits pin -- )` | turns on the PWM; bits from 1 to 14 |
+| `PWM-SETUP` | `( freq bits pin -- )` | turns on the PWM; bits from 1 to 20. High frequencies allow fewer bits: an impossible combination gives -297 |
 | `PWM!` | `( value pin -- )` | 0 to 2^bits-1 |
 | `PWM-STOP` | `( pin -- )` | turns off and **releases** the pin (the servo goes limp) |
-| `I2C-OPEN` | `( hz -- )` | 100000 or 400000 |
+| `I2C-OPEN` | `( hz -- )` | 100000 or 400000; it does not choose the pins (see **I2C** below) |
 | `I2C-FOUND?` | `( addr -- flag )` | |
 | `I2C-WRITE` `I2C-READ` | `( a n addr -- )` | |
 | `I2C-REG!` | `( value reg addr -- )` | |
 | `I2C-REG@` | `( reg addr -- value )` | |
-| `RMT-TX-SETUP` | `( hz duty% pin -- )` | |
-| `RMT-SEND` | `( a n -- )` | n cells ±µs |
+| `RMT-TX-SETUP` | `( hz duty% pin -- )` | hz = 0: no carrier; duty% from 1 to 99 |
+| `RMT-SEND` | `( a n -- )` | n cells ±µs; up to 512 cells, from 1 to 32767 µs |
 | `RMT-RX-SETUP` | `( end-us pin -- )` | |
 | `RMT-LISTEN` `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
 | `RMT-READ` | `( a cap -- n flag )` | |
@@ -270,11 +270,47 @@ Invalid pin: -295; busy pin: -296; missing resource: -310.
 | `NET-STATUS` | `( -- n )` | |
 | `BOOT-WIFI` `BOOT-MQTT` | `( flag -- )` | what turns on by itself at boot |
 | `BOOT-CONFIG` | `( -- )` | shows what turns on at boot |
+| `BOOT-BLE` | `( flag -- )` | turns Bluetooth on at the next boot, with Wi-Fi off |
+| `BOOT-BLE-CONFIG` | `( flag -- )` | with no stored network, the board opens its setup over Bluetooth; off by default |
+| `BLE-NAME` | `( a n -- )` | the name the board advertises |
+| `BLE-ON` `BLE-OFF` `BLE-ADVERTISE` | `( -- )` | turns on, turns off, advertises again |
+| `BLE-STATUS` | `( -- n )` | 2 = connected |
+| `BLE-READ` | `( a cap -- n flag )` | flag 0: nothing has arrived |
+| `BLE-WRITE` | `( a n -- )` | up to 20 bytes |
+| `BLE-COUNTS` | `( -- queue lost )` | |
+| `BLE-FREE` | `( -- )` | frees the RAM used by Bluetooth, which then needs a reset to come back |
 | `HEAP-FREE` | `( -- n )` | |
 | `RESET-REASON` | `( -- n )` | `.RESET-REASON` shows it as text |
 
-ESP32 pins that disturb boot if connected to a motor or servo: **0, 2, 5, 12, 15**. Avoid them or
-warn the user. GPIO 34 to 39 are input only. GPIO 0 is also the BOOT button: held 5 s, it opens the board's own network.
+**Pins (GPIO number):**
+
+| GPIO | Use |
+|---|---|
+| 4, 13, 14, 16 to 19, 21 to 23, 25 to 27 | free, no ADC |
+| 32, 33 | free, with ADC |
+| 34 to 39 | input only, with ADC and no internal resistor |
+| 0, 2, 5, 12, 15 | read at boot: do not drive them at power-up; 12 held high keeps the board from starting |
+| 1, 3 | USB console: -295 |
+| 6 to 11 | reserved for flash: -295 |
+
+ESP32 pins that disturb boot if connected to a motor or servo: **0, 2, 5, 12, 15**. Avoid them or warn the user.
+GPIO 0 is also the BOOT button: held 5 s, it opens the board's own network. The pins work at 3.3 V. Motors, servos,
+relays and power LEDs need their own supply and a transistor or driver. Use only `RMT-SEND` with an infrared LED:
+never leave it on with `1 n GPIO!`.
+
+**I2C:** the firmware always uses GPIO 21 for SDA and GPIO 22 for SCL. No word changes these pins. If the request uses
+I2C, keep both free and include the wiring when you deliver the program.
+
+**Wi-Fi or Bluetooth, never both:** there is not enough RAM for the two. Bluetooth is off by default; do not use it
+unless the user asks. `0 BOOT-WIFI -1 BOOT-BLE` and a reset turn Bluetooth on and Wi-Fi off; `0 BOOT-BLE -1 BOOT-WIFI`
+and a reset undo it.
+
+**Memory:** 56 KB for Forth, about 30 KB free without modules. For a large program, split it into modules that are
+loaded only when needed (`OVERLAY`, `RUN`, `CHAIN`). 1,408 KB of flash for files.
+
+**`COMPILE-NATIVE`** generates Xtensa code on the board itself, up to 1024 words, with 512 KB of flash set aside for it.
+`RECURSE` as the last action of a word gives -5 beyond about 60 levels: use `BEGIN`. A word with `DOES>` stays
+interpreted. After a firmware update, the native code of each module has to be compiled again.
 
 **Passwords** (`WIFI-JOIN`, `MQTT-JOIN`, `MQTT-AUTH`, `NET-PASSWORD`, `PEER-KEY`): never write a password
 in a file and never make one up. Ask the user to type it in the board's terminal.
@@ -282,8 +318,8 @@ in a file and never make one up. Ask the user to type it in the board's terminal
 ### 4.2 Boards that talk over the radio: modules `PEERS` and `PEERS-CALL`
 One board runs words on another over the radio (ESP-NOW), without a router. They are Forth modules
 (`modulos\peers.fs` and `modulos\peers-call.fs`): `PEERS` answers and goes on every board of the group;
-`PEERS-CALL` calls and goes only on the board in command. Free memory on the ESP32: 30,416 bytes without
-modules, 27,396 with `PEERS`, 23,356 with both.
+`PEERS-CALL` calls and goes only on the board in command. On the ESP32, `PEERS` takes 3,020
+bytes and `PEERS-CALL` 4,016: with both, about 23 KB remain free.
 
 | Word | Stack | Note |
 |---|---|---|
@@ -307,8 +343,7 @@ use the modules, not these.
 They belong to other boards: `MIC-*` (microphone of the
 Nano RP2040 Connect), `RGB-*`, `RGB!`, `TOUCH@` and `TOUCH-OFF` (ESP-Mosaico). Do not use them on the ESP32.
 
-`BLE-*`, `BOOT-BLE` and `BOOT-BLE-CONFIG` exist on the ESP32, but Bluetooth comes off and does not fit in RAM together with
-Wi-Fi (turning it on with `BOOT-BLE` and reset turns Wi-Fi off). Do not use them unless the user asks.
+You can check for a resource first: `S" PEER" HAS?` returns the flag.
 
 ---
 

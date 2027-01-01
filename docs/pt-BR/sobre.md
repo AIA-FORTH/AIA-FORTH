@@ -4,17 +4,17 @@
 
 ## Um sonho de quarenta anos
 
-Fernando, analista de sistemas de Curitiba, conheceu o Forth entre 1986 e 1988, pelo livro *Starting Forth*, de Leo Brodie, num Atari. A linguagem o fascinou, mas a implementação que ele tinha não batia com o livro, e ele nunca conseguiu fazer nada prático com ela.
+Fernando, analista de sistemas de Curitiba, conheceu o Forth entre 1986 e 1988, pelo livro *Starting Forth*, de Leo Brodie, num Atari. A linguagem o fascinou, mas a implementação que ele tinha não batia com o livro e era limitada, principalmente na troca de informações.
 
 ## A volta, com um robô
 
-Em 2026, ele voltou ao Forth para construir um braço robótico com ESP32. Chegou longe: aprendeu a pilha, criou as primeiras palavras e calibrou o servo da base. Mas as ferramentas da época o fizeram desistir três vezes: um dia inteiro só para achar um editor que funcionasse, travamentos, comportamentos que não batiam com o padrão. O braço foi para C++, a contragosto. O que ficou foi a vontade: ter um Forth do jeito dele.
+Em 2026, ele voltou ao Forth para construir um braço robótico com ESP32 e chegou a calibrar o servo da base. Mas o braço pedia mais do que ele conseguia sem mexer no firmware do Forth que usava. Em vez de adaptar o que já existia, decidiu escrever o seu, do jeito dele. O braço seguiu em C++.
 
 ## Um Forth feito com IA, para ser usado com IA
 
 Em outubro de 2026, o projeto recomeçou do zero, com a ajuda do Claude e do ChatGPT. O nome diz o que ele é: **AIA-FORTH**, *Artificial Intelligence Assisted Forth*.
 
-As regras vieram da experiência de quem desistiu antes:
+As regras vieram dessa experiência:
 - o que está no *Starting Forth* tem de funcionar como está escrito;
 - corrigir uma palavra não pode apagar as outras;
 - testar na placa tem de levar segundos, sem recompilar o firmware;

@@ -186,6 +186,8 @@ APPS
 
 Use o catálogo só na sua rede local: ele é HTTP simples.
 
+A Nano RP2040 Connect não baixa pela rede (`DOWNLOAD` dá **-304**), e o ESP-Mosaico também não tem o catálogo. Nas duas, escolha os módulos no instalador ou mande pelo [editor](editor.md).
+
 ## Escrever um módulo para o catálogo
 
 ```forth
@@ -207,22 +209,21 @@ Firmware novo, texto mudado ou arquivo estragado: a placa avisa e roda o módulo
 
 Uma placa roda palavras em outra pelo rádio, sem roteador: a ESP32 ou a S3 é o "cérebro", e as placas menores medem e agem. Os dois módulos são Forth: você lê, muda e carrega de novo em segundos, sem recompilar o firmware.
 
-Funciona no ESP32 e no ESP32-C3 (rádio ESP-NOW). A Arduino Nano RP2040 Connect não tem esse rádio.
+Funciona no ESP32, no ESP32-C3 e no [ESP-Mosaico](placas/esp-mosaico.md#exemplos) (rádio ESP-NOW). A Arduino Nano RP2040 Connect não tem esse rádio.
 
 - `PEERS` (3.020 bytes): **atende**. Vai em toda placa do grupo.
 - `PEERS-CALL` (4.016 bytes): **chama** (`REMOTE`). Vai na placa que comanda, junto com o `PEERS`.
 
 ### Atenção à memória: veja quanto sobra antes de escolher a placa
 
-**Quem monta o projeto precisa conhecer o limite de memória da placa.** Os módulos ocupam a memória do Forth, e o que sobra é o espaço para o seu programa. Medido em 09/12/2026, nas placas, com `UNUSED .`:
+**Quem monta o projeto precisa conhecer o limite de memória da placa.** Os módulos ocupam a memória do Forth, e o que sobra é o espaço para o seu programa. Medido nas placas, com `UNUSED .`:
 
-| Placa | Livre sem módulos | Com `PEERS` (atende) | Com `PEERS` + `PEERS-CALL` (chama) |
-|---|---|---|---|
-| ESP32 | 30.416 bytes | **27.396 bytes** | **23.356 bytes** |
-| ESP32-C3 | 5.812 bytes | **2.792 bytes** | não cabe |
+| Placa | Livre sem módulos | Com `PEERS` (atende) | Com `PEERS` + `PEERS-CALL` (chama) | Quando |
+|---|---|---|---|---|
+| ESP32 | 30.416 bytes | **27.396 bytes** | **23.356 bytes** | 09/12/2026, antes da versão 1.1 |
+| ESP32-C3 | 31.260 bytes | cerca de 28.200 bytes (calculado) | **24.200 bytes** | 29/12/2026 |
 
-- **ESP32-C3: só para atender, e com programa pequeno.** Sobram cerca de 2,8 KB: dá para um sensor que mede e responde, não para um programa grande. A C3 não chama outras placas: o `PEERS-CALL` não cabe.
-- Precisa de mais? Escolha uma placa com mais memória (ESP32 ou S3) para esse papel.
+- **O ESP32-C3 também chama.** Com os dois módulos, sobram cerca de 24 KB para o seu programa, quase o mesmo que na ESP32.
 - Em outra placa, faça a conta na hora: `UNUSED .` antes, carregue o módulo, `UNUSED .` depois.
 - O `PEERS` fica carregado enquanto atende (o rádio é atendido o tempo todo), por isso não serve como overlay. Com o `PEERS` ligado dentro de um overlay, o `END-OVERLAY` recusa com -314: chame `PEERS-OFF` antes.
 
@@ -244,7 +245,7 @@ REMOTE sensor MEDE .
 100  ok
 ```
 
-Cada chamada leva cerca de 22 ms (ESP32 chamando a C3). As palavras estão no [Glossário](glossario.md#placas-que-conversam-peers-e-peers-call).
+Cada chamada leva cerca de 22 ms (ESP32 chamando a C3). Em 29/12/2026, com a C3 chamando a ESP32, 20 chamadas seguidas levaram de 0,5 a 0,7 s. As palavras estão no [Glossário](glossario.md#placas-que-conversam-peers-e-peers-call).
 
 ## Quando precisa de C ou C++
 

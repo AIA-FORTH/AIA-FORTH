@@ -22,6 +22,11 @@ The Mosaico keeps things in two places, and the backup needs both:
 | Flash (16 MB) | the program, the screens, the Wi-Fi passwords and the AI key | over the USB cable |
 | NAND | apps, programs, conversations, photos and music | over Wi-Fi |
 
+> [!NOTE]
+> **Did you use the installer for the four boards (1.1)?** The questions are the same, after the language and the board. On the computer, the Mosaico commands
+> (`modules.bat`, `put-back.bat`) are in `Documents\AIA-FORTH\mosaico`, and the copies are in `Documents\AIA-FORTH\copias-flash`.
+> In the commands below, use the full path of the copy: it is in the `HOW-TO-GO-BACK.txt` file inside the copy.
+
 ## Procedure 1: backup
 
 `install.bat` makes the full backup **before** asking whether it may write. For a backup only, stop at that question.

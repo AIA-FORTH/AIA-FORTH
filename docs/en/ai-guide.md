@@ -12,8 +12,8 @@ Give the AI the **AI file** for your board, together with your request. It is a 
 |---|---|
 | ESP32 | [aia-forth-for-ai-esp32.md](ai/aia-forth-for-ai-esp32.md) |
 | ESP-Mosaico (ESP32-S31) | [aia-forth-for-ai-mosaico.md](ai/aia-forth-for-ai-mosaico.md) |
-| ESP32-C3 SuperMini | in preparation |
-| Arduino Nano RP2040 Connect | in preparation |
+| ESP32-C3 SuperMini | [aia-forth-for-ai-esp32-c3.md](ai/aia-forth-for-ai-esp32-c3.md) |
+| Arduino Nano RP2040 Connect | [aia-forth-for-ai-nano.md](ai/aia-forth-for-ai-nano.md) |
 
 The file also comes in the installation package, in the `ia` folder.
 

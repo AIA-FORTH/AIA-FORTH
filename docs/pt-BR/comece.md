@@ -4,35 +4,68 @@
 
 O que está aqui vale para **todas as placas**. O que é só da sua está na página dela.
 
-**1.** [Escolha a sua placa](placas.md) e baixe o pacote. **2.** Instale. **3.** Digite a primeira palavra.
+**1.** [Escolha a sua placa](placas.md). **2.** Instale, [pelo Windows](#pelo-windows) ou [pelo navegador](#pelo-navegador). **3.** Digite a primeira palavra.
 
 ## Do que você precisa
 
 - **Windows** 10 ou mais novo, 64 bits. A versão para Linux vem depois.
-- Uma [placa com pacote pronto para baixar](placas.md). Hoje é o ESP-Mosaico; as outras estão em testes. Sem placa, dá para instalar só no PC e já programar.
+- Uma das quatro [placas](placas.md): ESP32, ESP32-C3 SuperMini, Arduino Nano RP2040 Connect ou ESP-Mosaico. Sem placa, dá para instalar só no PC e já programar.
 - Um cabo USB **de dados** (alguns cabos só carregam).
 
 Só isso. O pacote traz o resto e o `instalar.bat` instala sozinho, sem internet: o **Python 3.13** oficial (só se o
 PC não tiver; sem senha de administrador), o **esptool** e o **pyserial**, e o **editor**, em Python e no navegador.
 Não é preciso Arduino nem compilador.
 
-**Cada placa tem dois pacotes, um por língua.** O nome do arquivo traz a placa, a versão e a língua: `pt` (português) ou `en` (inglês). Esta página usa os nomes de arquivo do pacote em português.
+**Um instalador para as quatro placas.** O mesmo arquivo traz o português e o inglês. Cada comando tem também o nome em inglês (`instalar.bat` e `install.bat` fazem a mesma coisa); esta página usa os nomes em português.
 
 ## Instalar
 
-1. Descompacte o pacote da sua placa.
+| Placa | Pelo Windows | Pelo navegador |
+|---|---|---|
+| ESP32 | sim | sim |
+| ESP32-C3 SuperMini | sim | sim |
+| Arduino Nano RP2040 Connect | sim | não: a página tem um botão que baixa o instalador do Windows |
+| ESP-Mosaico | sim, com o instalador próprio dele | não |
+
+Na dúvida, use o do Windows: ele copia a placa antes de gravar, deixa escolher os módulos e instala também o editor.
+
+### Pelo Windows
+
+1. [Baixe o instalador](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip) e descompacte o zip inteiro numa pasta.
 2. Ligue a placa na USB (ou nenhuma, para instalar só no PC).
 3. Rode `instalar.bat`.
+4. Responda às perguntas, nesta ordem:
+   - a **língua**: português ou inglês;
+   - a **placa**: ESP32, ESP32-C3, Nano RP2040 Connect ou ESP-Mosaico;
+   - o que vale para a placa escolhida, como os módulos, o Bluetooth e o Wi-Fi.
+
+Se você escolher o **ESP-Mosaico**, abre o instalador próprio dele, na mesma língua. O resto é como está na [página dele](placas/esp-mosaico.md#instalar).
 
 O instalador:
 - instala o AIA-FORTH no PC (`Documentos\AIA-FORTH`), com os atalhos **AIA-FORTH (editor)** e **AIA-FORTH (navegador)**;
 - **copia a flash inteira** da placa, lendo duas vezes e conferindo pelo sha256 que as leituras são iguais
   (sem duas iguais, para sem apagar nada);
 - **pergunta antes de gravar**: digite `SIM` (no pacote em inglês, `YES`);
-- grava, **confere cada byte gravado** e testa `2 3 + .` na placa;
+- confere se a placa ligada é a que você escolheu, grava, **confere cada byte gravado** e testa `2 3 + .` na placa;
 - se algo falhar depois de começar a gravar, oferece voltar a placa ao que era, pela cópia.
 
 Termina com `Instalado e testado`. A cópia da flash tem as senhas de Wi-Fi: guarde em lugar seguro.
+
+Na Nano, a cópia e a conferência de cada byte precisam de um [driver](placas/nano-rp2040.md#driver-para-a-cópia).
+
+### Pelo navegador
+
+Só para a **ESP32** e o **ESP32-C3**, no Chrome ou no Edge, num computador. Não é preciso baixar nada.
+
+1. Ligue a placa na USB e feche o editor e qualquer programa que use a porta dela.
+2. Abra a [página de instalação](https://aia-forth.github.io/AIA-FORTH/), em português ou em inglês.
+3. Clique em **Instalar na placa**. O navegador mostra a lista de portas: escolha a da sua placa e clique em **Conectar**. A ESP32 aparece como **CP2102** ou **CH340**; o ESP32-C3, como **USB JTAG/serial debug unit**.
+4. Escolha **Atualizar** ou **Instalar do zero**. **Atualizar** só aparece se a placa já tem o AIA-FORTH: troca o programa e mantém módulos, blocos e redes. **Instalar do zero** apaga tudo.
+5. Espere a página avisar que terminou. Ela grava, confere, reinicia a placa e faz o teste.
+
+**A página não faz cópia da placa antes de gravar.** Se há algo na placa que você quer guardar, use o instalador do Windows. Os módulos também não são perguntados aqui: depois, mande os que quiser pelo [editor](editor.md).
+
+### O que muda em cada placa
 
 **Veja antes a página da sua placa.** Em algumas, a instalação apaga a placa; no Mosaico, não.
 
@@ -79,7 +112,7 @@ Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e
 
 ## E agora?
 
-- **Com a sua IA:** entregue a ela o arquivo para IA (no pacote, pasta `ia`: o da ESP32 ou o do ESP-Mosaico) e peça o módulo
+- **Com a sua IA:** entregue a ela o arquivo para IA da sua placa (no pacote, pasta `ia`, ou no [Guia para IA](guia-para-ia.md#como-pôr-a-sua-ia-para-programar)) e peça o módulo
   que você quer. Recomendado: uma IA com acesso ao seu computador, que testa no PC antes de entregar.
   [Como fazer](guia-para-ia.md#como-pôr-a-sua-ia-para-programar). No Mosaico, a IA da própria placa também já sabe AIA-FORTH.
 - **Sozinho:** faça o [primeiro módulo](modulos.md#o-primeiro-módulo-piscar-o-led), um LED piscando, e depois siga o
@@ -89,9 +122,11 @@ Os dois editores, o de janela e o do navegador, **leem de volta o que mandaram e
 ## Atualizar
 
 Descompacte o pacote novo e rode o `atualizar.bat` dele. Ele faz a mesma cópia dupla, troca só o programa e as
-mensagens. No Mosaico, o AIA-FORTH fica na língua do pacote. **Módulos, blocos e redes gravadas ficam.** Os módulos compilados em nativo
-rodam interpretados até um novo `COMPILE-NATIVE` (a placa avisa). Para trocar a língua no Mosaico, rode a atualização
-do pacote na outra língua (no inglês, `update.bat`).
+mensagens. **Módulos, blocos e redes gravadas ficam.** Os módulos que estavam em código de máquina continuam na placa; só ficam
+mais lentos até você usar `COMPILE-NATIVE` de novo.
+
+- **ESP32, ESP32-C3 e Nano:** a placa continua na língua em que estava. Na ESP32 e no ESP32-C3, dá para atualizar também [pelo navegador](#pelo-navegador), sem a cópia.
+- **ESP-Mosaico:** o AIA-FORTH fica na língua do pacote dele. Para trocar a língua, rode a atualização do pacote na outra língua (no inglês, `update.bat`).
 
 ## Voltar a placa ao que era antes
 
@@ -101,13 +136,14 @@ Cada cópia fica em `Documentos\AIA-FORTH\copias-flash\`, numa pasta própria co
 .\restaurar.bat "copias-flash\<placa>-<mac>-<data>"
 ```
 
-O `restaurar.bat` confere o sha256 da cópia e o MAC da placa, pergunta e confere a gravação.
+O `restaurar.bat` confere o sha256 da cópia e o MAC da placa (na Nano, o número de série), pergunta e confere a gravação.
 
 ## Se não funcionar
 
 | Problema | O que fazer |
 |---|---|
-| A porta não aparece | use um cabo USB de dados, não só de carga; na ESP32, instale o driver CP210x |
+| A porta não aparece | use um cabo USB de dados, não só de carga; na ESP32, instale o driver CP210x; na Nano, use o [fio entre REC e GND](placas/nano-rp2040.md#se-a-placa-não-aparecer) |
+| No navegador, a porta está ocupada | feche o editor e os outros programas que usam a placa e tente de novo |
 | A placa não responde ao instalador | siga os botões da [página da sua placa](placas.md), na parte Instalar |
 | A USB do Mosaico travou na leitura ("Write timeout") | nada foi gravado: aperte POWER, espere a tela acender e rode de novo |
 | O Mosaico não liga | desligado, segure BOOT e toque POWER (tela preta = modo de gravação) e rode o `restaurar.bat` |

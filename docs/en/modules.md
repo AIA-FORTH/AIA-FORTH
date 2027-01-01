@@ -186,6 +186,8 @@ APPS
 
 Use the catalog only on your local network: it is plain HTTP.
 
+The Nano RP2040 Connect cannot download over the network (`DOWNLOAD` gives **-304**), and the ESP-Mosaico does not have the catalog either. On both, choose the modules in the installer or send them from the [editor](editor.md).
+
 ## Writing a module for the catalog
 
 ```forth
@@ -207,22 +209,21 @@ New firmware, changed text or a corrupted file: the board warns you and runs the
 
 One board runs words on another over radio, with no router: the ESP32 or the S3 is the "brain", and the smaller boards measure and act. Both modules are Forth: you read, change and load them again in seconds, without rebuilding the firmware.
 
-It works on the ESP32 and the ESP32-C3 (ESP-NOW radio). The Arduino Nano RP2040 Connect does not have this radio.
+It works on the ESP32, the ESP32-C3 and the [ESP-Mosaico](boards/esp-mosaico.md#examples) (ESP-NOW radio). The Arduino Nano RP2040 Connect does not have this radio.
 
 - `PEERS` (3,020 bytes): **answers**. It goes on every board in the group.
 - `PEERS-CALL` (4,016 bytes): **calls** (`REMOTE`). It goes on the board that commands, together with `PEERS`.
 
 ### Mind the memory: see how much is left before choosing the board
 
-**Whoever builds the project needs to know the board's memory limit.** The modules occupy Forth memory, and what is left is the room for your program. Measured on 12/09/2026, on the boards, with `UNUSED .`:
+**Whoever builds the project needs to know the board's memory limit.** The modules occupy Forth memory, and what is left is the room for your program. Measured on the boards, with `UNUSED .`:
 
-| Board | Free without modules | With `PEERS` (answers) | With `PEERS` + `PEERS-CALL` (calls) |
-|---|---|---|---|
-| ESP32 | 30,416 bytes | **27,396 bytes** | **23,356 bytes** |
-| ESP32-C3 | 5,812 bytes | **2,792 bytes** | does not fit |
+| Board | Free without modules | With `PEERS` (answers) | With `PEERS` + `PEERS-CALL` (calls) | When |
+|---|---|---|---|---|
+| ESP32 | 30,416 bytes | **27,396 bytes** | **23,356 bytes** | December 9, 2026, before version 1.1 |
+| ESP32-C3 | 31,260 bytes | about 28,200 bytes (calculated) | **24,200 bytes** | December 29, 2026 |
 
-- **ESP32-C3: only to answer, and with a small program.** About 2.8 KB is left: enough for a sensor that measures and answers, not for a large program. The C3 does not call other boards: `PEERS-CALL` does not fit.
-- Need more? Choose a board with more memory (ESP32 or S3) for that role.
+- **The ESP32-C3 can call too.** With both modules, about 24 KB is left for your program, almost the same as on the ESP32.
 - On another board, do the math on the spot: `UNUSED .` before, load the module, `UNUSED .` after.
 - `PEERS` stays loaded while it answers (the radio is served all the time), so it does not work as an overlay. With `PEERS` on inside an overlay, `END-OVERLAY` refuses with -314: call `PEERS-OFF` first.
 
@@ -244,7 +245,7 @@ REMOTE sensor MEASURE .
 100  ok
 ```
 
-Each call takes about 22 ms (ESP32 calling the C3). The words are in the [Glossary](glossary.md#boards-that-talk-to-each-other-peers-and-peers-call).
+Each call takes about 22 ms (ESP32 calling the C3). On December 29, 2026, with the C3 calling the ESP32, 20 calls in a row took 0.5 to 0.7 s. The words are in the [Glossary](glossary.md#boards-that-talk-to-each-other-peers-and-peers-call).
 
 ## When you need C or C++
 

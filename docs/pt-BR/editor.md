@@ -17,16 +17,16 @@ Um programa só para escrever, testar, corrigir e guardar. Você testa no PC, se
 
 ## Os dois editores
 
-O pacote instala dois atalhos. As telas e os comandos são quase iguais.
+O pacote instala dois atalhos. O do navegador abre também pela [página de instalação](https://aia-forth.github.io/AIA-FORTH/), no botão **Abrir o editor**. As telas e os comandos são quase iguais.
 
 | | AIA-FORTH (editor) | AIA-FORTH (navegador) |
 |---|---|---|
 | O que é | uma janela do Windows | uma página que abre no Chrome ou no Edge |
 | Testar no PC, sem placa | sim | não: precisa de uma placa |
 | Placa pelo cabo USB | sim | sim |
-| Placa pelo Wi-Fi | sim, na ESP32 e no ESP32-C3 | não |
+| Placa pelo Wi-Fi | sim, na ESP32, no ESP32-C3 e na Nano RP2040 Connect com o módulo NINA 1.6.0 ou mais novo | não |
 | ESP-Mosaico | sim | ainda não: use o editor de janela |
-| Testado em placa de verdade | ESP32, ESP32-C3, Nano RP2040 e ESP-Mosaico | terminal, pilha, módulos, variáveis, `SEE`, leitura e gravação do bloco 0 na ESP32; envio de arquivos, só no PC |
+| Testado em placa de verdade | ESP32, ESP32-C3, Nano RP2040 e ESP-Mosaico, pelo cabo, em 01/01/2027, já com os ajustes da versão 1.1 | ESP32, ESP32-C3 e Nano RP2040, pelo cabo, em 01/01/2027, com um programa de teste no lugar da janela em que se escolhe a porta |
 
 **Na dúvida, use o editor de janela.** Os passos abaixo são dele.
 
@@ -127,7 +127,7 @@ Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco
 ## O editor no navegador
 
 1. Abra o atalho **AIA-FORTH (navegador)**, no Chrome ou no Edge.
-2. Clique na barra de baixo e em **Placa pelo cabo USB...**. Escolha a porta da placa e clique em **Conectar**.
+2. Clique na barra de baixo e em **Acrescentar uma placa (cabo USB)...**. Escolha a porta da placa e clique em **Conectar**.
 3. Escreva e use **Salvar**, **Rodar** e **INSTALL** como no outro editor.
 
 ![O editor no navegador, com o menu para escolher a placa](../../assets/editor/editor-browser-pt.png)
@@ -146,7 +146,13 @@ Pinos e ajustes ficam no **bloco 0**, e não no módulo: **Arquivo > Abrir bloco
 
 ## E sem cabo?
 
-O editor de janela também fala com a **ESP32** e o **ESP32-C3** pelo Wi-Fi. O do navegador usa só o cabo USB.
+O editor de janela também fala com a placa pelo Wi-Fi. O do navegador usa só o cabo USB.
+
+| Placa | Editor pelo Wi-Fi |
+|---|---|
+| ESP32 e ESP32-C3 | sim, testado nas duas |
+| Nano RP2040 Connect | com o programa do módulo de Wi-Fi (NINA) 1.6.0 ou mais novo: digite `RESOURCES` e veja se `NET` aparece. Testado só em simulação |
+| ESP-Mosaico | não |
 
 Antes, a placa precisa estar na sua rede e ter a senha da placa criada (`wifi.bat`, pelo cabo).
 

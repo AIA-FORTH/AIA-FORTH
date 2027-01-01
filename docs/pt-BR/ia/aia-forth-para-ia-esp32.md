@@ -1,12 +1,14 @@
 # AIA-FORTH para IA — ESP32 (arquivo único)
 
-Versão 5 · lista de palavras conferida com `WORDS` no `aia-forth.exe` e na ESP32 com o firmware 1.0.0-rc1
-(12/12/2026): as duas têm as mesmas 368 palavras públicas. Toda palavra existe em toda placa; a que usa um
-recurso que a placa não tem dá -310 (seção 4.3).
+[English](../../en/ai/aia-forth-for-ai-esp32.md) · Português
 
-Você, IA, vai escrever um programa em **AIA-FORTH**, um sistema Forth para placas ESP32. Ele segue o Forth
-ANS, mas **não é o gforth, o Mecrisp nem o SwiftForth**. Este arquivo tem tudo o que você precisa. Não
-use a sua memória de outros Forth: **se uma palavra não está na seção 3 ou 4, ela não existe.**
+Versão 6 · firmware 1.1 (01/01/2027). Toda palavra existe em toda placa; a que usa um recurso que a placa
+não tem dá -310 (seção 4.3).
+
+Você, IA, vai escrever um programa em **AIA-FORTH**, um sistema Forth para placas com microcontrolador, aqui
+na **ESP32**. Ele segue o Forth ANS, mas **não é o gforth, o Mecrisp nem o SwiftForth**.
+Este arquivo tem tudo o que você precisa. Não use a sua memória de outros Forth, nem do Arduino:
+**se uma palavra não está na seção 3 ou 4, ela não existe.**
 
 ---
 
@@ -202,7 +204,7 @@ Depois de um erro na linha, a pilha volta ao tamanho que tinha antes da linha.
 `\ texto` comentário até o fim da linha · `( texto)` comentário · `SEE nome` mostra a definição · `WORDS`
 `DUMP ( a n -- )` memória em hexadecimal · `LATEST ( -- a )` cabeçalho da última palavra criada
 Forth ANS, sem novidade: `>BODY` `SLITERAL` `SOURCE` `SOURCE-ID` `>IN` `REFILL` `SAVE-INPUT` `RESTORE-INPUT`
-`ENVIRONMENT?` `QUIT` · `BYE` só no PC (sai do `aia-forth.exe`)
+`ENVIRONMENT?` `QUIT` · `BYE` no PC sai do `aia-forth.exe`; na ESP32 reinicia a placa
 Canal compacto das IAs (AIA-BYTE), **não use num programa**: `CODES` `SIGNATURE` `COMPACT-ON`
 `COMPACT-OFF` `COMPACT-MAX`
 
@@ -210,7 +212,7 @@ Canal compacto das IAs (AIA-BYTE), **não use num programa**: `CODES` `SIGNATURE
 
 ## 4. Palavras da placa ESP32
 
-Recursos do ESP32 (`RESOURCES`): `GPIO ADC PWM WIFI NET MQTT I2C RMT PEER`. Pinos pelo número do GPIO.
+Recursos da ESP32 (`RESOURCES`): `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT PEER`. Pinos pelo número do GPIO.
 Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
 
 | Palavra | Pilha | Nota |
@@ -219,19 +221,19 @@ Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
 | `GPIO!` | `( valor pino -- )` | 0 desliga, outro liga |
 | `GPIO@` | `( pino -- flag )` | |
 | `GPIO-VALID?` | `( pino -- flag )` | |
-| `ADC@` | `( pino -- 0..4095 )` | |
+| `ADC@` | `( pino -- 0..4095 )` | só GPIO 32 a 39; outro pino: -295 |
 | `ADC-MV@` | `( pino -- mV )` | |
 | `ADC-OFF` | `( -- )` | |
-| `PWM-SETUP` | `( freq bits pino -- )` | liga o PWM; bits de 1 a 14 |
+| `PWM-SETUP` | `( freq bits pino -- )` | liga o PWM; bits de 1 a 20. Frequência alta aceita menos bits: combinação impossível dá -297 |
 | `PWM!` | `( valor pino -- )` | 0 a 2^bits-1 |
 | `PWM-STOP` | `( pino -- )` | desliga e **solta** o pino (servo fica sem força) |
-| `I2C-OPEN` | `( hz -- )` | 100000 ou 400000 |
+| `I2C-OPEN` | `( hz -- )` | 100000 ou 400000; não escolhe os pinos (veja **I2C**, abaixo) |
 | `I2C-FOUND?` | `( end -- flag )` | |
 | `I2C-WRITE` `I2C-READ` | `( a n end -- )` | |
 | `I2C-REG!` | `( valor reg end -- )` | |
 | `I2C-REG@` | `( reg end -- valor )` | |
-| `RMT-TX-SETUP` | `( hz duty% pino -- )` | |
-| `RMT-SEND` | `( a n -- )` | n células ±µs |
+| `RMT-TX-SETUP` | `( hz duty% pino -- )` | hz = 0: sem portadora; duty% de 1 a 99 |
+| `RMT-SEND` | `( a n -- )` | n células ±µs; até 512 células, de 1 a 32767 µs |
 | `RMT-RX-SETUP` | `( fim-us pino -- )` | |
 | `RMT-LISTEN` `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
 | `RMT-READ` | `( a cap -- n flag )` | |
@@ -268,11 +270,46 @@ Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
 | `NET-STATUS` | `( -- n )` | |
 | `BOOT-WIFI` `BOOT-MQTT` | `( flag -- )` | o que liga sozinho no boot |
 | `BOOT-CONFIG` | `( -- )` | mostra o que liga no boot |
+| `BOOT-BLE` | `( flag -- )` | liga o Bluetooth no próximo boot e desliga o Wi-Fi |
+| `BOOT-BLE-CONFIG` | `( flag -- )` | sem rede guardada, a placa abre a configuração pelo Bluetooth; vem desligado |
+| `BLE-NAME` | `( a n -- )` | o nome que a placa anuncia |
+| `BLE-ON` `BLE-OFF` `BLE-ADVERTISE` | `( -- )` | liga, desliga, anuncia de novo |
+| `BLE-STATUS` | `( -- n )` | 2 = conectado |
+| `BLE-READ` | `( a cap -- n flag )` | flag 0: nada chegou |
+| `BLE-WRITE` | `( a n -- )` | até 20 bytes |
+| `BLE-COUNTS` | `( -- fila perdas )` | |
+| `BLE-FREE` | `( -- )` | devolve a RAM do Bluetooth; ele só volta com reset |
 | `HEAP-FREE` | `( -- n )` | |
 | `RESET-REASON` | `( -- n )` | `.RESET-REASON` mostra em texto |
 
-Pinos do ESP32 que atrapalham o boot se ligados a motor ou servo: **0, 2, 5, 12, 15**. Evite-os ou
-avise o usuário. GPIO 34 a 39 são só entrada. O GPIO 0 é também o botão BOOT: segurado 5 s, abre a rede própria da placa.
+**Pinos (número do GPIO):**
+
+| GPIO | Uso |
+|---|---|
+| 4, 13, 14, 16 a 19, 21 a 23, 25 a 27 | livres, sem ADC |
+| 32, 33 | livres, com ADC |
+| 34 a 39 | só entrada, com ADC e sem resistor interno |
+| 0, 2, 5, 12, 15 | lidos no boot: não force nível ao ligar; o 12 em nível alto impede a placa de iniciar |
+| 1, 3 | console pela USB: -295 |
+| 6 a 11 | reservados para a flash: -295 |
+
+Pinos da ESP32 que atrapalham o boot se ligados a motor ou servo: **0, 2, 5, 12, 15**. Evite-os ou avise o usuário.
+O GPIO 0 é também o botão BOOT: segurado 5 s, abre a rede própria da placa. Os pinos são de 3,3 V. Motor, servo, relé e
+LED de potência têm fonte própria e vão por transistor ou driver. LED infravermelho só com `RMT-SEND`: nunca o deixe
+aceso com `1 n GPIO!`.
+
+**I2C:** o firmware usa sempre SDA no GPIO 21 e SCL no GPIO 22. Não há palavra para trocar esses pinos. Se o pedido usa
+I2C, deixe os dois livres e escreva a ligação na entrega.
+
+**Wi-Fi ou Bluetooth, nunca os dois:** a RAM não comporta ambos. O Bluetooth vem desligado; não use sem o usuário
+pedir. `0 BOOT-WIFI -1 BOOT-BLE` e reset liga o Bluetooth e desliga o Wi-Fi; `0 BOOT-BLE -1 BOOT-WIFI` e reset desfaz.
+
+**Memória:** 56 KB para o Forth, cerca de 30 KB livres sem módulos. Programa grande: divida em módulos que entram
+só na hora do uso (`OVERLAY`, `RUN`, `CHAIN`). 1.408 KB de flash para arquivos.
+
+**`COMPILE-NATIVE`** gera código Xtensa na própria placa, até 1024 palavras, com 512 KB de flash para ele. `RECURSE`
+como última ação da palavra dá -5 acima de uns 60 níveis: use `BEGIN`. Palavra com `DOES>` continua interpretada.
+Depois de atualizar o firmware, o nativo de cada módulo tem de ser refeito.
 
 **Senhas** (`WIFI-JOIN`, `MQTT-JOIN`, `MQTT-AUTH`, `NET-PASSWORD`, `PEER-KEY`): nunca escreva uma senha
 num arquivo nem invente uma. Peça ao usuário para digitar no terminal da placa.
@@ -280,7 +317,7 @@ num arquivo nem invente uma. Peça ao usuário para digitar no terminal da placa
 ### 4.2 Placas que conversam pelo rádio: módulos `PEERS` e `PEERS-CALL`
 Uma placa roda palavras em outra pelo rádio (ESP-NOW), sem roteador. São módulos em Forth (`modulos\peers.fs`
 e `modulos\peers-call.fs`): `PEERS` atende e vai em toda placa do grupo; `PEERS-CALL` chama e vai só na placa
-que comanda. Memória livre na ESP32: 30.416 bytes sem módulos, 27.396 com `PEERS`, 23.356 com os dois.
+que comanda. Na ESP32, `PEERS` ocupa 3.020 bytes e `PEERS-CALL`, 4.016: com os dois, sobram cerca de 23 KB.
 
 | Palavra | Pilha | Nota |
 |---|---|---|
@@ -304,8 +341,7 @@ use os módulos, não estas.
 São de outras placas: `MIC-*` (microfone da Nano RP2040 Connect),
 `RGB-*`, `RGB!`, `TOUCH@` e `TOUCH-OFF` (ESP-Mosaico). Não use na ESP32.
 
-`BLE-*`, `BOOT-BLE` e `BOOT-BLE-CONFIG` existem na ESP32, mas o Bluetooth vem desligado e não cabe na RAM junto com o
-Wi-Fi (ligar com `BOOT-BLE` e reset desliga o Wi-Fi). Não use sem o usuário pedir.
+O recurso pode ser conferido antes: `S" PEER" HAS?` devolve a flag.
 
 ---
 

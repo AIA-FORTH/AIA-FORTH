@@ -437,7 +437,7 @@ Details and cases in [Modules](modules.md). Examples checked on the Arduino Nano
 | ■ `UNINSTALL-NATIVE` `name` | deletes only the stored native code; the module goes back to interpreted | — |
 | ■ `CATALOG-SERVER` `( a n -- )` | stores the catalog address | `S" http://server:8080" CATALOG-SERVER` |
 | ■ `CATALOG` | shows the server's list and what is already on the board | ESP32 and ESP32-C3 |
-| ■ `DOWNLOAD` `name` | fetches `name.fs` from the catalog, loads, compiles and stores | — |
+| ■ `DOWNLOAD` `name` | fetches `name.fs` from the catalog, loads, compiles and stores | ESP32 and ESP32-C3; on the Nano, **-304** |
 | ■ `APPS` / <b style="color:#ff9f1c">APP</b> `( n -- )` | lists the applications; `n APP` runs item n | — |
 | (MODULES) | also shows the stored ones and which are native | `GASCAL (stored, for OVERLAY)`; `IMU (9 words) installed native` |
 
@@ -451,7 +451,7 @@ Details and cases in [Modules](modules.md). Examples checked on the Arduino Nano
 | ■ `HAS?` `( a n -- flag )` | does the board have the resource? | `S" RMT" HAS? .` → `-1`; on the PC → `0` |
 | ■ `NEEDS` `name` | at the start of a module or block: without the resource, it stops there with **-311** and nothing of the module stays | `NEEDS ADC` on the module's 2nd line |
 
-Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP32 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT`; ESP-Mosaico `MOSAICO SCREEN GPIO ADC PWM` and the extensions `PEER RGB RMT TOUCH`; PC `PC`.
+Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`, plus `NET` with Wi-Fi module (NINA) 1.6.0 or newer; C3 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT PEER`; ESP32 `GPIO ADC PWM WIFI NET MQTT BLE I2C RMT PEER`; ESP-Mosaico `MOSAICO SCREEN GPIO ADC PWM` and the extensions `PEER RGB RMT TOUCH`; PC `PC`.
 
 ## 18. Time and system
 
@@ -494,7 +494,7 @@ Each board's resources: Nano `GPIO ADC PWM WIFI MQTT I2C MIC RMT`; C3 `GPIO ADC 
 | ◆ `I2C-REG!` `( value reg addr -- )` | writes an 8-bit register | `64 16 106 I2C-REG!` |
 | ◆ `I2C-REG@` `( reg addr -- value )` | reads an 8-bit register | `15 106 I2C-REG@ .` → `108` |
 
-Nobody answered: **-297**. Without `I2C-OPEN`: **-296**. Complete examples: `modulos/imu.fs` in the package and the LUX module in the [AI guide](ai-guide.md#52-i2c-sensor-bh1750-lux).
+The pins are fixed on each board: ESP32, SDA 21 and SCL 22; ESP32-C3, SDA 8 and SCL 9 (9 is also the BOOT button); Nano RP2040 Connect, SDA 12 and SCL 13. Nobody answered: **-297**. Without `I2C-OPEN`: **-296**. Complete examples: `modulos/imu.fs` in the package and the LUX module in the [AI guide](ai-guide.md#52-i2c-sensor-bh1750-lux).
 
 ## 21. RMT: pulses with exact timing
 
@@ -608,10 +608,10 @@ A neighbor that does not answer: **-312**; unknown name: **-313**; `END-OVERLAY`
 | ◆ `BLE-NAME` `( a n -- )` · `BLE-ON` · `BLE-OFF` · `BLE-ADVERTISE` · `BLE-STATUS` `( -- n )` | Bluetooth LE: name, turn on, turn off, advertise again, state (0, 1, 2 connected) |
 | ◆ `BLE-READ` `( a cap -- n flag )` · `BLE-WRITE` `( a n -- )` | receive and send up to 20 bytes |
 | ◆ `BLE-COUNTS` `( -- queue losses )` · `BLE-FREE` | state; give back the BLE RAM (only returns with a reset) |
-| ◆ `NET-PASSWORD` `( a n -- )` · `NET-ON` · `NET-OFF` · `NET-BYE` · `NET-STATUS` `( -- n )` | Forth console over the network (telnet), with the board password, 8 to 32 characters (on the ESP32 it also protects the board's own network) |
+| ◆ `NET-PASSWORD` `( a n -- )` · `NET-ON` · `NET-OFF` · `NET-BYE` · `NET-STATUS` `( -- n )` | Forth console over the network (telnet), with the board password, 8 to 32 characters (on the ESP32 and the ESP32-C3 it also protects the board's own network) |
 | ◆ `NET-PASSWORD?` `( -- flag )` | does the board already have a board password? |
 
-On the ESP32 and the C3, the program turns Bluetooth on with `-1 BOOT-BLE` and reset (Wi-Fi turns off: both do not fit in RAM together); on the ESP32 it comes off. On the Nano RP2040 Connect and on the PC, these words exist and give **-310** when used; `S" BLE" HAS?` gives 0. On the Nano, the same holds for the `NET-*` words.
+On the ESP32 and the C3, the program turns Bluetooth on with `-1 BOOT-BLE` and reset (Wi-Fi turns off: both do not fit in RAM together); it comes turned off, and the installer asks. On the Nano RP2040 Connect and on the PC, these words exist and give **-310** when used; `S" BLE" HAS?` gives 0. On the Nano, the `NET-*` words work with version 1.6.0 or newer of the Wi-Fi module's firmware (NINA); with an older one, they give **-310**.
 
 ## 25. C/C++ extensions
 

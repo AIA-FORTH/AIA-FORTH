@@ -22,6 +22,11 @@ O Mosaico guarda as coisas em dois lugares, e o backup precisa dos dois:
 | Flash (16 MB) | o programa, as telas, as senhas de Wi-Fi e a chave da IA | pelo cabo USB |
 | NAND | aplicativos, programas, conversas, fotos e músicas | pelo Wi-Fi |
 
+> [!NOTE]
+> **Instalou pelo instalador das quatro placas (1.1)?** As perguntas são as mesmas, depois da língua e da placa. No computador, os comandos do Mosaico
+> (`modulos.bat`, `devolver.bat`) ficam em `Documentos\AIA-FORTH\mosaico`, e as cópias, em `Documentos\AIA-FORTH\copias-flash`.
+> Nos comandos abaixo, use o caminho inteiro da cópia: ele está no arquivo `COMO-VOLTAR.txt` dela.
+
 ## Roteiro 1: backup
 
 O `instalar.bat` faz o backup completo **antes** de perguntar se pode gravar. Para fazer só o backup, pare nessa pergunta.

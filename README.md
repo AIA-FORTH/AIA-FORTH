@@ -23,15 +23,17 @@
 
 ## Choose your board
 
-| Board | Status | Download | Good for |
+**One installer for all four boards:** [download the Windows installer](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip). It asks for the language (English or Portuguese), then the board, and from there on only what applies to that board.
+
+| Board | Status | How to install | Good for |
 |---|---|---|---|
-| **[ESP-Mosaico (ESP32-S31)](docs/en/boards/esp-mosaico.md)** | **ready to download** | [English](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) · [Portuguese](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) | touch screen, apps with icons and AI on the board itself |
-| **[ESP32](docs/en/boards/esp32.md)** | **in testing** | — | large programs, games on the computer screen, Wi-Fi |
-| **[ESP32-C3 SuperMini](docs/en/boards/esp32-c3.md)** | **in testing** | — | small and cheap, for home automation |
-| **[Arduino Nano RP2040 Connect](docs/en/boards/nano-rp2040.md)** | **in testing** | — | motion sensor and microphone on the board |
+| **[ESP-Mosaico (ESP32-S31)](docs/en/boards/esp-mosaico.md)** | **ready to download** (v22) | [on Windows](docs/en/boards/esp-mosaico.md#install) | touch screen, apps with icons and AI on the board itself |
+| **[ESP32](docs/en/boards/esp32.md)** | **ready to download** (1.1) | [on Windows](docs/en/boards/esp32.md#on-windows) or [in the browser](docs/en/boards/esp32.md#in-the-browser) | large programs, games on the computer screen, Wi-Fi |
+| **[ESP32-C3 SuperMini](docs/en/boards/esp32-c3.md)** | **ready to download** (1.1) | [on Windows](docs/en/boards/esp32-c3.md#on-windows) or [in the browser](docs/en/boards/esp32-c3.md#in-the-browser) | small and cheap, for home automation |
+| **[Arduino Nano RP2040 Connect](docs/en/boards/nano-rp2040.md)** | **ready to download** (1.1) | [on Windows](docs/en/boards/nano-rp2040.md#install) | motion sensor and microphone on the board |
 | ESP32-S3 | planned | — |  |
 
-**Ready to download:** package published and tested on the board. **In testing:** AIA-FORTH already runs on the board, but the package has not been published yet. **Planned:** not started yet.
+Click a board's name to open its page. Anything that has not been tested yet is listed there.
 
 The Forth program is the same on all of them. [Compare the boards' features](docs/en/boards.md#what-each-board-has).
 
@@ -49,7 +51,7 @@ The Forth program is the same on all of them. [Compare the boards' features](doc
 - **Machine code built on the board:** the same sum that took 2 seconds now takes 8 milliseconds. [See the numbers](docs/en/benchmarks.md).
 - **Big program, small board:** parts of the program are loaded into memory, run, and leave, giving back every byte. [See the NOVA game](docs/en/examples.md#nova-a-whole-game-inside-the-esp32).
 - **The AI talks to the board:** in text, with ordinary Forth words, or in compact packets checked by the open [AIA-BYTE](docs/en/aia-byte.md) protocol.
-- **No cable:** over [Wi-Fi](docs/en/wifi.md#using-the-board-through-its-ip-address), on the ESP32 and the ESP32-C3, `RUN` followed by the name of a program stored on the board loads the program and starts it.
+- **No cable:** on the ESP32 and the ESP32-C3, the [Windows editor talks to the board over Wi-Fi](docs/en/editor.md#and-without-a-cable), with a password. Also over the network, `RUN` followed by the name of a program stored on the board loads the program and starts it.
 - **Connected home:** Wi-Fi, Bluetooth, MQTT and Home Assistant. [See ILLUMINARE](docs/en/illuminare.md).
 
 ## Two ways to program
@@ -59,11 +61,11 @@ The Forth program is the same on all of them. [Compare the boards' features](doc
 
 ## Getting started
 
-1. [Choose your board](#choose-your-board) and download its package. There are two per board: `en` is all in English, `pt` is all in Portuguese.
-2. Extract the whole zip, plug the board into USB and run `install.bat`. It installs by itself everything the PC needs.
+1. [Download the Windows installer](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip). It is a single file for all four boards, in English and in Portuguese.
+2. Extract the whole zip, plug the board into USB and run `install.bat`. Choose the language and the board. It installs by itself everything the PC needs.
 3. Open the shortcut **AIA-FORTH (editor)**, choose the board and type `2 3 + .` → `5  ok`
 
-Requirements, safety copy and troubleshooting: [Getting started](docs/en/getting-started.md).
+The ESP32 and the ESP32-C3 can also be installed [from the browser](docs/en/getting-started.md#in-the-browser), with nothing to download. Requirements, safety copy and troubleshooting: [Getting started](docs/en/getting-started.md).
 
 ## Forth in four lines
 
@@ -80,7 +82,7 @@ Forth works with a **stack** and with **words**. Values come first, the action a
 - **Learning:** from zero to a module stored on the board. [Programming in Forth](docs/en/programming.md).
 - **Editor:** from the test on the PC to storing on the board, with images. [The editor](docs/en/editor.md).
 - **Boards:** a page for each one, with pins and limits. [Boards](docs/en/boards.md).
-- **Wi-Fi:** over the cable or from the phone. [Connecting the board to Wi-Fi](docs/en/wifi.md).
+- **Wi-Fi:** over the cable, or from the phone on the ESP32 and the ESP32-C3. [Connecting the board to Wi-Fi](docs/en/wifi.md).
 - **ESP-Mosaico in detail:** performance, apps and the board's AI. [AIA-FORTH on the ESP-Mosaico](docs/en/mosaico.md).
 - **Examples:** the NOVA game, [ILLUMINARE](docs/en/illuminare.md) and Catch. [How they work](docs/en/examples.md).
 - **Glossary:** every word, with an example and its result. [Glossary](docs/en/glossary.md).

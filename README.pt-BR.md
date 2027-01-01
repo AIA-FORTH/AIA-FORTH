@@ -23,15 +23,17 @@
 
 ## Escolha a sua placa
 
-| Placa | Situação | Baixar | Boa para |
+**Um instalador para as quatro placas:** [baixar o instalador do Windows](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip). Ele pergunta a língua (português ou inglês), depois a placa, e daí em diante só o que vale para ela.
+
+| Placa | Situação | Como instalar | Boa para |
 |---|---|---|---|
-| **[ESP-Mosaico (ESP32-S31)](docs/pt-BR/placas/esp-mosaico.md)** | **pronta para baixar** | [português](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) · [inglês](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) | tela de toque, aplicativos com ícone e IA na própria placa |
-| **[ESP32](docs/pt-BR/placas/esp32.md)** | **em testes** | — | programas grandes, jogos com tela no computador, Wi-Fi |
-| **[ESP32-C3 SuperMini](docs/pt-BR/placas/esp32-c3.md)** | **em testes** | — | pequena e barata, para automação da casa |
-| **[Arduino Nano RP2040 Connect](docs/pt-BR/placas/nano-rp2040.md)** | **em testes** | — | sensor de movimento e microfone na placa |
+| **[ESP-Mosaico (ESP32-S31)](docs/pt-BR/placas/esp-mosaico.md)** | **pronta para baixar** (v22) | [pelo Windows](docs/pt-BR/placas/esp-mosaico.md#instalar) | tela de toque, aplicativos com ícone e IA na própria placa |
+| **[ESP32](docs/pt-BR/placas/esp32.md)** | **pronta para baixar** (1.1) | [pelo Windows](docs/pt-BR/placas/esp32.md#pelo-windows) ou [pelo navegador](docs/pt-BR/placas/esp32.md#pelo-navegador) | programas grandes, jogos com tela no computador, Wi-Fi |
+| **[ESP32-C3 SuperMini](docs/pt-BR/placas/esp32-c3.md)** | **pronta para baixar** (1.1) | [pelo Windows](docs/pt-BR/placas/esp32-c3.md#pelo-windows) ou [pelo navegador](docs/pt-BR/placas/esp32-c3.md#pelo-navegador) | pequena e barata, para automação da casa |
+| **[Arduino Nano RP2040 Connect](docs/pt-BR/placas/nano-rp2040.md)** | **pronta para baixar** (1.1) | [pelo Windows](docs/pt-BR/placas/nano-rp2040.md#instalar) | sensor de movimento e microfone na placa |
 | ESP32-S3 | prevista | — |  |
 
-**Pronta para baixar:** pacote publicado e testado na placa. **Em testes:** o AIA-FORTH já roda na placa, mas o pacote ainda não foi publicado. **Prevista:** ainda não começou.
+Toque no nome da placa para abrir a página dela. O que ainda não foi testado está escrito lá.
 
 O programa em Forth é o mesmo em todas. [Compare os recursos das placas](docs/pt-BR/placas.md#o-que-cada-placa-tem).
 
@@ -49,7 +51,7 @@ O programa em Forth é o mesmo em todas. [Compare os recursos das placas](docs/p
 - **Código de máquina feito na placa:** a mesma soma que levava 2 segundos passa a levar 8 milésimos. [Veja os números](docs/pt-BR/desempenho.md).
 - **Programa grande em placa pequena:** partes do programa entram na memória, rodam e saem, devolvendo cada byte. [Veja o jogo NOVA](docs/pt-BR/exemplos.md#nova-um-jogo-inteiro-dentro-do-esp32).
 - **A IA conversa com a placa:** em texto, com palavras Forth comuns, ou em pacotes compactos e conferidos pelo protocolo aberto [AIA-BYTE](docs/pt-BR/aia-byte.md).
-- **Sem cabo:** pelo [Wi-Fi](docs/pt-BR/wifi.md#usar-a-placa-pelo-endereço-ip), na ESP32 e no ESP32-C3, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
+- **Sem cabo:** na ESP32 e no ESP32-C3, o [editor do Windows fala com a placa pelo Wi-Fi](docs/pt-BR/editor.md#e-sem-cabo), com senha. Também pela rede, `RUN` seguido do nome de um programa guardado na placa carrega o programa e o inicia.
 - **Casa conectada:** Wi-Fi, Bluetooth, MQTT e Home Assistant. [Veja o ILLUMINARE](docs/pt-BR/illuminare.md).
 
 ## Dois jeitos de programar
@@ -59,11 +61,11 @@ O programa em Forth é o mesmo em todas. [Compare os recursos das placas](docs/p
 
 ## Comece
 
-1. [Escolha a sua placa](#escolha-a-sua-placa) e baixe o pacote dela. São dois por placa: o `pt` é todo em português, o `en` é todo em inglês.
-2. Extraia o zip inteiro, ligue a placa na USB e rode `instalar.bat`. Ele instala sozinho tudo o que o PC precisa.
+1. [Baixe o instalador do Windows](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip). É um arquivo só, para as quatro placas, em português e em inglês.
+2. Extraia o zip inteiro, ligue a placa na USB e rode `instalar.bat`. Escolha a língua e a placa. Ele instala sozinho tudo o que o PC precisa.
 3. Abra o atalho **AIA-FORTH (editor)**, escolha a placa e digite `2 3 + .` → `5  ok`
 
-Requisitos, cópia de segurança e solução de problemas: [Comece aqui](docs/pt-BR/comece.md).
+A ESP32 e o ESP32-C3 também se instalam [pelo navegador](docs/pt-BR/comece.md#pelo-navegador), sem baixar nada. Requisitos, cópia de segurança e solução de problemas: [Comece aqui](docs/pt-BR/comece.md).
 
 ## Forth em quatro linhas
 
@@ -80,7 +82,7 @@ Forth trabalha com uma **pilha** e com **palavras**. Os valores vêm antes, a a�
 - **Aprender:** do zero até um módulo guardado na placa. [Programar em Forth](docs/pt-BR/programar.md).
 - **Editor:** do teste no PC à gravação na placa, com imagens. [O editor](docs/pt-BR/editor.md).
 - **Placas:** a página de cada uma, com pinos e limites. [Placas](docs/pt-BR/placas.md).
-- **Wi-Fi:** pelo cabo ou pelo celular. [Ligar a placa no Wi-Fi](docs/pt-BR/wifi.md).
+- **Wi-Fi:** pelo cabo, ou pelo celular na ESP32 e no ESP32-C3. [Ligar a placa no Wi-Fi](docs/pt-BR/wifi.md).
 - **ESP-Mosaico em detalhe:** desempenho, aplicativos e a IA da placa. [AIA-FORTH no ESP-Mosaico](docs/pt-BR/mosaico.md).
 - **Exemplos:** o jogo NOVA, o [ILLUMINARE](docs/pt-BR/illuminare.md) e o Catch. [Como funcionam](docs/pt-BR/exemplos.md).
 - **Glossário:** todas as palavras, com exemplo e resultado. [Glossário](docs/pt-BR/glossario.md).

@@ -22,6 +22,8 @@ Placa da Espressif com tela de toque. O AIA-FORTH roda dentro do firmware de fá
 | Português | [AIA-FORTH-Mosaico-v22-pt.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-pt.zip) |
 | Inglês | [AIA-FORTH-Mosaico-v22-en.zip](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v22/AIA-FORTH-Mosaico-v22-en.zip) |
 
+Você também pode começar pelo [instalador das quatro placas](https://github.com/AIA-FORTH/AIA-FORTH/releases/download/v1.1/AIA-FORTH-1.1-Windows.zip): escolha a língua e **ESP-Mosaico**, e ele abre o instalador próprio do Mosaico, na mesma língua.
+
 O instalador, o editor, os programas e as mensagens saem na língua do pacote. Os menus do próprio Mosaico são da Espressif e ficam em inglês nos dois. A soma sha256 de cada zip está na página de [Releases](https://github.com/AIA-FORTH/AIA-FORTH/releases).
 
 ## Instalar
@@ -107,12 +109,13 @@ Só o cálculo, firmware v22, em 26 e 27/12/2026. No AIA-FORTH, três programas 
 
 **O que ainda falta**
 
-| Assunto | Situação em 27/12/2026 |
+| Assunto | Situação em 01/01/2027 |
 |---|---|
-| pacotes do instalador | os dois pacotes da v22 (inglês e português) foram instalados numa placa de verdade em 27/12/2026, por cima de um AIA-FORTH que já estava nela, com escolha de módulos. A partida da fábrica foi testada na placa com a v21. Foi uma placa só |
+| pacotes do instalador | os dois pacotes da v22 (inglês e português) foram instalados numa placa de verdade em 27/12/2026, por cima de um AIA-FORTH que já estava nela, com escolha de módulos. Em 01/01/2027, o pacote em português foi instalado na mesma placa pelo instalador das quatro placas, e o editor do Windows foi testado pelo cabo. A partida da fábrica foi testada na placa com a v21. Foi uma placa só |
 | `devolver.bat` | testado só no PC, com placa simulada |
 | overlay e `CHAIN` | não conferidos no Mosaico; `RUN` foi testado na placa em 26/12/2026 |
-| editor do navegador, pelo cabo | testado só com o Mosaico imitado no PC |
+| editor do navegador, pelo cabo | ainda não funciona com o Mosaico; use o do Windows |
+| endereço na rede | depois de reiniciar, o Mosaico pode receber outro endereço do roteador. O conserto entra na próxima versão |
 | I2C, Wi-Fi, MQTT e BLE pelo Forth | as palavras existem e dão -310 |
 
 ## Exemplos

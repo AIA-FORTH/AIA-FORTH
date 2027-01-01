@@ -1,0 +1,469 @@
+# AIA-FORTH para IA — Arduino Nano RP2040 Connect (arquivo único)
+
+[English](../../en/ai/aia-forth-for-ai-nano.md) · Português
+
+Versão 1 · firmware 1.1 (31/12/2026). Toda palavra existe em toda placa; a que usa um recurso que a placa
+não tem dá -310 (seção 4.3).
+
+Você, IA, vai escrever um programa em **AIA-FORTH**, um sistema Forth para placas com microcontrolador, aqui
+na **Arduino Nano RP2040 Connect**. Ele segue o Forth ANS, mas **não é o gforth, o Mecrisp nem o SwiftForth**.
+Este arquivo tem tudo o que você precisa. Não use a sua memória de outros Forth, nem do Arduino ou da ESP32:
+**se uma palavra não está na seção 3 ou 4, ela não existe.**
+
+---
+
+## 0. Obrigações (leia antes de escrever qualquer linha)
+
+1. **Só palavras das seções 3 e 4**, mais as que o seu próprio programa definir. Antes de usar uma palavra,
+   confira a pilha dela aqui. Nunca adivinhe a ordem dos argumentos.
+2. **Comentário de pilha em toda palavra que você definir** `( entrada -- saída )`, e **comentário de pilha
+   no fim de cada linha** do corpo, mostrando o que fica na pilha depois daquela linha (veja o modelo da
+   seção 7). É assim que você mesmo encontra os erros: se a conta não fecha, a palavra está errada.
+3. **Nas palavras que você escreve, no máximo 3 itens seus em jogo ao mesmo tempo.** Mais que isso: divida
+   em palavras menores ou guarde valores em `VARIABLE`. Evite `PICK` com índice 2 ou mais e `ROLL`.
+   Isso **não limita** chamar uma palavra pronta que pede 4 ou mais argumentos (`MQTT-READ`, `MQTT-PUB`):
+   chame normalmente, montando os argumentos logo antes da chamada.
+4. **Não diga "pronto" ou "testado" sem testar o Forth** (seção 8). Testar um programa em Python, um
+   simulador 3D ou qualquer outra coisa **não conta** como teste do Forth.
+5. **Pare e pergunte ao usuário, em vez de decidir sozinho,** quando:
+   - o pedido conflita com uma regra deste arquivo (palavra em português, parâmetro fora do bloco 0,
+     senha em arquivo, programa sem módulo);
+   - falta uma palavra para fazer o que foi pedido (diga qual, com a pilha que ela teria);
+   - o hardware pedido não cabe na placa (pinos insuficientes, por exemplo).
+
+   **Valor que é só ajuste** (ângulo, tempo, velocidade, pino ainda não definido) **não é motivo para parar:**
+   escolha um valor razoável, ponha no bloco 0 com o comentário `\ PROVISORIO` e liste-o na entrega.
+6. **Se você mexe no computador do usuário:** grave só na pasta do projeto que ele indicou; nunca apague
+   arquivos; nunca grave firmware na placa nem abra a porta serial sem o "pode" dele. Testar no
+   `aia-forth.exe` do PC é permitido e esperado.
+7. **Diga a verdade sobre o que fez:** separe o que foi testado, o que não foi e o que é suposição.
+
+---
+
+## 1. Regras de construção
+
+1. **Palavras em inglês, em maiúsculas,** com prefixo do assunto: `ARM-MOVE`, `GRIP-OPEN`, `ROVER-STOP`.
+   Mesmo que o usuário escreva em português, **o nome da palavra é em inglês**. Comentários podem ser em
+   qualquer língua.
+2. **A unidade é o módulo:** `MODULE NOME` ... `END-MODULE`, um por arquivo `nome.fs` (minúsculas).
+3. **`NEEDS RECURSO` na segunda linha** (`NEEDS PWM`, `NEEDS WIFI`, `NEEDS MQTT`...). `NEEDS` é só para
+   **recurso da placa** (seção 4), não para outro módulo.
+4. **Um módulo que usa palavras de outro módulo** escreve isso num comentário logo abaixo do `NEEDS`:
+   `\ uses: SERVO`. O módulo usado tem de ser carregado antes.
+5. **Pinos, limites e calibração nunca fixos no módulo.** O módulo declara `VARIABLE` (ex.: `ARM-PIN-BASE`)
+   ou uma área (`CREATE ARM-PINS 6 CELLS ALLOT`) e o **bloco 0** grava os números. O boot carrega os
+   módulos primeiro e o bloco 0 por último.
+6. **Bloco 0:** no máximo **16 linhas de 64 colunas**, **sem acentos**, só números e chamadas. Senha nunca
+   vai no bloco 0 nem em arquivo de texto: o Wi-Fi e o MQTT guardam a senha sozinhos (`WIFI-JOIN`, `MQTT-JOIN`).
+7. **Memória criada com `ALLOT` não vem zerada.** Zere com `ERASE` logo depois:
+   `CREATE ARM-POS 6 CELLS ALLOT  ARM-POS 6 CELLS ERASE`.
+8. **Nunca travar a placa:** laço longo chama `MS` (que já cede a vez) ou `PAUSE`. Wi-Fi, MQTT e o
+   console continuam atendidos.
+9. **Texto que chega de fora** (MQTT, serial) e é executado com `EVALUATE` vai **dentro de `CATCH`**, para um
+   comando errado não parar o laço:
+   `['] EVALUATE CATCH IF 2DROP THEN` (com `a n` na pilha).
+10. **Programa modular:** palavras curtas (1 a 5 linhas), cada uma com uma tarefa. Nada de uma palavra
+    gigante que faz tudo.
+11. **Ao iniciar um atuador, leve-o à posição que o programa registra.** Se o programa anota "servo a
+    90°", a palavra de iniciar manda o servo a 90° de verdade; senão, na primeira ordem ele pula.
+12. **Rede: diga de onde vem a conexão.** Um módulo que usa MQTT ou Wi-Fi conecta com `WIFI-JOIN` /
+    `MQTT-JOIN` (ou `MQTT-LOAD`, com o broker guardado), ou declara num comentário que conta com a rede
+    ligada no boot. Antes de assinar ou publicar, espere a conexão: `BEGIN MQTT-STATUS 2 <> WHILE 100 MS REPEAT`
+    (2 = conectado; 1 ainda é "conectando").
+13. **Parada de emergência:** `PWM-STOP` solta o servo (um braço levantado cai). Se o pedido não disser
+    se a emergência segura ou solta, pergunte.
+14. **A palavra de comando age na hora.** `90 0 0 ARM-MOVE` digitado no console move o servo até o fim.
+    Movimento em paralelo (vários atuadores ao mesmo tempo, laço de "tique") só se o pedido disser.
+15. **Nunca limpe a pilha inteira** (`BEGIN DEPTH WHILE DROP REPEAT` ou parecido): isso apaga dados de
+    quem chamou. Depois de um erro no `CATCH`, a pilha já volta ao tamanho de antes; descarte só os
+    itens que você mesmo pôs (no caso de `EVALUATE`, o `a n`: `IF 2DROP THEN`).
+16. **Prefira o mais simples que atende o pedido.** Arquitetura que ninguém pediu (máquina de estados,
+    filas, muitas variáveis globais) só depois de perguntar.
+17. Números inteiros de 32 bits. **Não há ponto flutuante.** Use `*/` para escalas (`valor 410 180 */`).
+
+---
+
+## 2. Formato de um módulo e do bloco 0
+
+```forth
+MODULE ROVER
+NEEDS PWM
+\ uses: (nenhum)
+VARIABLE ROVER-PIN-L      \ o bloco 0 grava o pino
+: ROVER-INIT ( -- )
+  1000 8 ROVER-PIN-L @ PWM-SETUP ;   \ ( )
+END-MODULE
+```
+
+Bloco 0 (o ".INI" da placa), 16 linhas de 64 colunas no máximo:
+
+```forth
+\ ROBO - bloco 0
+18 ROVER-PIN-L !
+ROVER-INIT
+```
+
+---
+
+## 3. Palavras do núcleo (todas as placas)
+
+Palavras listadas sem pilha seguem o Forth ANS (ex.: `+ ( a b -- a+b )`, `. ( n -- )`).
+Notação: `n` número, `u` sem sinal, `flag` (-1 verdadeiro, 0 falso), `a` endereço, `a n` texto,
+`x` qualquer, `R:` pilha de retorno. O topo da pilha é o item da direita.
+
+### 3.1 Pilha
+| Palavra | Pilha |
+|---|---|
+| `DUP` | `( x -- x x )` |
+| `DROP` | `( x -- )` |
+| `SWAP` | `( a b -- b a )` |
+| `OVER` | `( a b -- a b a )` |
+| `ROT` | `( a b c -- b c a )` |
+| `NIP` | `( a b -- b )` |
+| `TUCK` | `( a b -- b a b )` |
+| `PICK` | `( ... n -- ... x )` 0 = topo (`0 PICK` = `DUP`, `1 PICK` = `OVER`) |
+| `ROLL` | `( ... n -- ... )` evite |
+| `?DUP` | `( x -- x x | 0 )` |
+| `2DUP` `2DROP` `2SWAP` `2OVER` | pares |
+| `DEPTH` | `( -- n )` |
+| `>R` | `( x -- )  R: ( -- x )` |
+| `R>` | `( -- x )  R: ( x -- )` |
+| `R@` | `( -- x )  R: ( x -- x )` só o **topo** da pilha de retorno |
+| `2>R` `2R>` `2R@` | pares na pilha de retorno |
+
+**Pilha de retorno:** só existe acesso ao topo (`R@`). Não há `R1@`, `R2@`. Dentro de uma palavra, todo
+`>R` precisa do seu `R>` (o compilador recusa o desequilíbrio, erros -291 a -293). Dentro de `DO ... LOOP`
+não use `>R`/`R>` que atravessem o laço.
+
+### 3.2 Contas e comparações
+`+ - * / MOD /MOD */ */MOD NEGATE ABS MIN MAX 1+ 1- 2* 2/ AND OR XOR INVERT LSHIFT RSHIFT`
+`M* UM* UM/MOD SM/REM FM/MOD S>D`
+
+`*/` `( a b c -- a*b/c )` com resultado intermediário de 64 bits (bom para escalas).
+
+Comparações, todas `( a b -- flag )`: `= <> < > U< U> >= <= U>= U<=`
+Com zero, `( a -- flag )`: `0= 0<> 0< 0>`
+`WITHIN ( n lo hi -- flag )` verdadeiro se lo <= n < hi. `TRUE` `FALSE`.
+
+### 3.3 Memória e dados
+| Palavra | Pilha |
+|---|---|
+| `@` `!` | `( a -- x )` `( x a -- )` |
+| `C@` `C!` `+!` `2@` `2!` | byte, somar na memória, pares |
+| `CELLS` `CELL+` `CHARS` `CHAR+` `ALIGN` `ALIGNED` | tamanhos (1 célula = 4 bytes) |
+| `HERE` `ALLOT` `,` `C,` `UNUSED` | dicionário |
+| `VARIABLE nome` | cria `( -- a )` |
+| `CONSTANT nome` | `( x -- )` cria `( -- x )` |
+| `VALUE nome` · `x TO nome` | valor que se troca com `TO` |
+| `CREATE nome` | cria `( -- a )`; use com `ALLOT` ou `,` |
+| `BUFFER: nome` | `( u -- )` área de u bytes |
+| `FILL ( a u c -- )` `ERASE ( a u -- )` `BLANK` `MOVE ( de para u -- )` `CMOVE` `CMOVE>` | blocos de memória |
+| `DEFER nome` · `' x IS nome` · `DEFER@` `DEFER!` `ACTION-OF` | palavra trocável |
+
+Vetor: `CREATE ARM-POS 6 CELLS ALLOT` e o item i fica em `ARM-POS i CELLS +`.
+
+### 3.4 Controle (só dentro de `: ... ;`)
+`IF ... THEN` · `IF ... ELSE ... THEN` (não existe `ENDIF`)
+`BEGIN ... UNTIL` `( flag -- )` · `BEGIN ... WHILE ... REPEAT` · `BEGIN ... AGAIN`
+`limite início DO ... LOOP` · `?DO` · `+LOOP ( n -- )` · `I` `J` (não existe `K`) · `LEAVE` · `UNLOOP` · `EXIT`
+`CASE  x OF ... ENDOF  ...  ENDCASE` · `RECURSE`
+
+### 3.5 Definir palavras
+`: nome ... ;` · `:NONAME` · `IMMEDIATE` · `CREATE ... DOES>` · `'` · `[']` · `EXECUTE` · `LITERAL`
+`POSTPONE` · `[` `]` · `STATE` · `MARKER` · `FORGET` · `FIND` · `COMPILE,`
+
+### 3.6 Erros
+`CATCH ( xt -- 0 | erro )` · `THROW ( n -- )` · `ABORT` · `ABORT" texto"`
+Depois de um erro na linha, a pilha volta ao tamanho que tinha antes da linha.
+
+### 3.7 Texto e números
+`.` `U.` `.R ( n largura -- )` `U.R` `.S` `?` `EMIT` `CR` `SPACE` `SPACES` `TYPE ( a n -- )` `PAGE`
+`." texto"` (dentro de `:`) · `.( texto)` · `S" texto"` → `( -- a n )` · `S\" texto"` · `C" texto"`
+`CHAR x` · `[CHAR] x` · `BL` · `COUNT` · `COMPARE ( a1 n1 a2 n2 -- n )` · `SEARCH` · `/STRING` · `-TRAILING`
+`<# # #S #> HOLD HOLDS SIGN` · `>NUMBER` · `BASE` `DECIMAL` `HEX`
+`KEY` `KEY?` `ACCEPT` `PARSE` `PARSE-NAME` `WORD` `EVALUATE ( a n -- )` `PAD`
+
+### 3.8 Arquivos, módulos e blocos
+`INCLUDE nome.fs` · `INCLUDED` · `OPEN-FILE CREATE-FILE CLOSE-FILE READ-FILE READ-LINE WRITE-FILE WRITE-LINE DELETE-FILE RENAME-FILE FILE-SIZE FILE-POSITION REPOSITION-FILE R/O W/O R/W BIN`
+`MODULE nome` `END-MODULE` `INSTALL nome` `UNINSTALL nome` `RELOAD` `MODULES` `LIST-MODULE nome`
+`OVERLAY nome` ... `END-OVERLAY` (dentro de uma definição, só via `EVALUATE`) · `RUN nome` · `COMPILE-NATIVE nome`
+`BLOCK BUFFER UPDATE FLUSH SAVE-BUFFERS EMPTY-BUFFERS LOAD THRU LIST SCR BLK`
+`NEEDS nome` · `HAS? ( a n -- flag )` · `RESOURCES`
+`CHAIN nome` (dentro de um `RUN`: o módulo atual sai e o próximo entra, rodando o `MAIN` dele; a pilha passa adiante)
+`APPS` lista os aplicativos · `n APP ( n -- )` roda o item n · `USE arquivo` troca o arquivo de blocos
+`CATALOG` mostra o catálogo · `CATALOG-SERVER ( a n -- )` grava o endereço dele · `DOWNLOAD nome` busca `nome.fs` no catálogo; **na Nano dá -304** (ela ainda não baixa pela rede: os módulos vão pelo editor ou pelo `modulos.bat`)
+**Apagam coisas: só use se o usuário pedir, com essas palavras.** `DELETE nome` (só uma palavra avulsa) ·
+`DELETE-MODULE nome` (o módulo guardado, texto e nativo) · `UNINSTALL-NATIVE nome` (só o nativo) · `FACTORY-RESET`
+
+### 3.9 Tempo
+`MS ( u -- )` espera u ms **cedendo a vez** · `PAUSE` cede a vez uma vez · `MS-TICKS ( -- u )` ms desde o boot.
+`IDLE-HOOK ( -- a )` variável com a palavra que roda quando a placa espera (prompt, `MS`, `PAUSE`); o
+`PEERS` usa em outras placas.
+
+### 3.10 Outras palavras do núcleo
+`\ texto` comentário até o fim da linha · `( texto)` comentário · `SEE nome` mostra a definição · `WORDS`
+`DUMP ( a n -- )` memória em hexadecimal · `LATEST ( -- a )` cabeçalho da última palavra criada
+Forth ANS, sem novidade: `>BODY` `SLITERAL` `SOURCE` `SOURCE-ID` `>IN` `REFILL` `SAVE-INPUT` `RESTORE-INPUT`
+`ENVIRONMENT?` `QUIT` · `BYE` no PC sai do `aia-forth.exe`; na Nano reinicia a placa e a USB cai por um instante
+Canal compacto das IAs (AIA-BYTE), **não use num programa**: `CODES` `SIGNATURE` `COMPACT-ON`
+`COMPACT-OFF` `COMPACT-MAX`
+
+---
+
+## 4. Palavras da placa Nano RP2040 Connect
+
+Recursos da Nano (`RESOURCES`): `GPIO ADC PWM WIFI NET MQTT I2C MIC RMT`. `NET` só aparece se o programa do
+módulo de Wi-Fi (NINA) for 1.6.0 ou mais novo. Pinos pelo número do GPIO do RP2040, **não pelo D da placa**.
+Pino inválido: -295; pino ocupado: -296; recurso ausente: -310.
+
+| Palavra | Pilha | Nota |
+|---|---|---|
+| `GPIO-OUTPUT` `GPIO-INPUT` `GPIO-PULLUP` `GPIO-PULLDOWN` | `( pino -- )` | modo |
+| `GPIO!` | `( valor pino -- )` | 0 desliga, outro liga |
+| `GPIO@` | `( pino -- flag )` | |
+| `GPIO-VALID?` | `( pino -- flag )` | |
+| `ADC@` | `( pino -- 0..4095 )` | só GPIO 26 a 29 (A0 a A3); outro pino: -295 |
+| `ADC-MV@` | `( pino -- mV )` | 0 a 3300, sem calibração |
+| `ADC-OFF` | `( -- )` | |
+| `PWM-SETUP` | `( freq bits pino -- )` | liga o PWM; bits de 1 a 16. Os GPIO 2n e 2n+1 dividem a frequência e os bits: vale o último `PWM-SETUP` |
+| `PWM!` | `( valor pino -- )` | 0 a 2^bits-1 |
+| `PWM-STOP` | `( pino -- )` | desliga e **solta** o pino (servo fica sem força) |
+| `I2C-OPEN` | `( hz -- )` | de 10000 a 1000000; os pinos são fixos: GPIO 12 (SDA) e 13 (SCL) |
+| `I2C-FOUND?` | `( end -- flag )` | |
+| `I2C-WRITE` `I2C-READ` | `( a n end -- )` | até 256 bytes por vez |
+| `I2C-REG!` | `( valor reg end -- )` | |
+| `I2C-REG@` | `( reg end -- valor )` | |
+| `RMT-TX-SETUP` | `( hz duty% pino -- )` | |
+| `RMT-SEND` | `( a n -- )` | n células ±µs; até 512 células, de 1 a 32767 µs |
+| `RMT-RX-SETUP` | `( fim-us pino -- )` | |
+| `RMT-LISTEN` `RMT-TX-OFF` `RMT-RX-OFF` | `( -- )` | |
+| `RMT-READ` | `( a cap -- n flag )` | |
+| `WIFI-JOIN` | `( rede n senha n -- )` | conecta e guarda a rede sozinho |
+| `WIFI-STATUS` | `( -- n )` | 0 desligado, 1 tentando, 2 conectado, 3 falhou |
+| `WIFI-IP` | `( a cap -- n )` | |
+| `WIFI-RSSI` | `( -- dBm )` | |
+| `.WIFI` | `( -- )` | mostra a situação |
+| `MQTT-JOIN` | `( usuario@servidor n senha n -- )` | ex.: `S" usuario@broker.local" S" senha" MQTT-JOIN`; sem login: `S" broker.local" S" " MQTT-JOIN` |
+| `MQTT-LOAD` | `( -- )` | conecta com o broker guardado |
+| `MQTT-SUB` | `( topico n qos -- )` | qos 0 ou 1 (2 dá -295); até 8 assinaturas |
+| `MQTT-PUB` | `( topico n dados n qos retain -- id )` | aceita qos 0 a 2, mas envia sempre com 0; o id é 0 |
+| `MQTT-READ` | `( topico cap dados cap -- nt nd flag )` | flag 0: nenhuma mensagem; a fila guarda 4 mensagens de até 512 bytes, o resto se perde |
+| `MQTT-STATUS` | `( -- n )` | 0 parado, 1 conectando, 2 conectado |
+| `.MQTT` | `( -- )` | |
+| `WIFI-CONFIG` | `( rede n senha n -- )` | configura sem ligar e sem guardar |
+| `WIFI-ON` `WIFI-OFF` `WIFI-CLEAR` | `( -- )` | liga, desliga, esquece na RAM |
+| `WIFI-SAVE` `WIFI-FORGET` | `( -- )` | grava e apaga a rede guardada |
+| `WIFI-SCAN` | `( -- n )` | procura redes; n achadas |
+| `WIFI-NET` | `( i a cap -- n rssi tipo )` | o nome da rede i em a |
+| `WIFI-SCAN-FREE` | `( -- )` | devolve a memória da procura |
+| `WIFI-SETUP` `WIFI-SETUP-OFF` | `( -- )` | **-310 na Nano**: ela não abre rede própria |
+| `WIFI-REASON` `WIFI-DROPS` | `( -- n )` | motivo da falha; quedas |
+| `MQTT-CONFIG` | `( uri n id n -- )` | configuração detalhada (o `MQTT-JOIN` já faz tudo) |
+| `MQTT-AUTH` | `( usuario n senha n -- )` | |
+| `MQTT-CA` | `( a n -- )` | **-300 na Nano**: com `mqtts://` valem os certificados do módulo de Wi-Fi |
+| `MQTT-ON` `MQTT-OFF` `MQTT-CLEAR` | `( -- )` | liga, desliga, esquece na RAM |
+| `MQTT-SAVE` `MQTT-FORGET` | `( -- )` | grava e apaga o broker guardado |
+| `MQTT-ERROR` | `( -- n )` | o último erro |
+| `MQTT-COUNTS` | `( -- fila perdas )` | |
+| `NET-PASSWORD` | `( a n -- )` | a senha da placa, de 8 a 32 letras: console Forth pela rede (telnet). Sem o recurso `NET`, -310 |
+| `NET-PASSWORD?` | `( -- flag )` | a placa já tem a senha da placa? |
+| `NET-ON` `NET-OFF` `NET-BYE` | `( -- )` | sem o recurso `NET`, `NET-ON` dá -310 |
+| `NET-STATUS` | `( -- n )` | |
+| `BOOT-WIFI` `BOOT-MQTT` | `( flag -- )` | o que liga sozinho no boot |
+| `BOOT-CONFIG` | `( -- )` | mostra o que liga no boot |
+| `MIC-START` `MIC-STOP` | `( -- )` | liga e desliga o microfone da placa |
+| `MIC-LEVEL` | `( ms -- media pico )` | ouve de 1 a 60000 ms; sem `MIC-START`, -296 |
+| `MIC-READ` | `( a n -- lidos )` | até 2048 amostras de 16 bits (2 bytes cada), a 24 kHz |
+| `HEAP-FREE` | `( -- n )` | |
+| `RESET-REASON` | `( -- n )` | `.RESET-REASON` mostra em texto |
+
+**Pinos (número do GPIO):**
+
+| Placa | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 | D9 | D10 | D11 | D12 | D13 | A0 | A1 | A2 | A3 | A4/SDA | A5/SCL |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GPIO | 1 | 0 | 25 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 5 | 7 | 4 | 6 | 26 | 27 | 28 | 29 | 12 | 13 |
+
+O usuário costuma dizer "D5"; no programa é `17`. O LED da placa é o **GPIO 6**, aceso com 1. O LED RGB fica no
+módulo de Wi-Fi e não tem palavra. Qualquer outro número dá -295. Os pinos são de 3,3 V. Nenhum pino atrapalha a
+partida, e não há botão BOOT.
+
+**A rede só anda enquanto o Forth espera:** Wi-Fi, MQTT e o console pela rede são atendidos à espera de tecla, no
+`MS` e no `PAUSE`. Laço longo sem um deles para a rede.
+
+**No I2C já respondem** o sensor de movimento (endereço 106) e o chip de criptografia (96). Para o sensor, use o
+módulo `IMU` do catálogo, que funciona sem ligar nada: `IMU-START`, `IMU-SHOW`, `IMU-ACCEL ( -- x y z )` em mg,
+`IMU-GYRO ( -- x y z )` em milésimos de grau por segundo, `IMU-TEMP ( -- c )` em centésimos de grau. Escreva
+`\ uses: IMU` no módulo.
+
+**Pulsos (`RMT-*`):** a precisão é de alguns µs. Com portadora, o pino vizinho do mesmo PWM também fica reservado.
+
+**Memória:** 80 KB para o Forth, cerca de 54 KB livres sem módulos (conta feita no PC). 8 MB de flash para arquivos.
+
+**`COMPILE-NATIVE`** gera código ARM Thumb na própria placa, até 1024 palavras. Palavra muito grande pode continuar
+interpretada: divida. `RECURSE` como última ação da palavra dá -5 acima de uns 62 níveis: use `BEGIN`. Depois de
+atualizar o firmware, o nativo de cada módulo tem de ser refeito.
+
+**Módulo que trava na partida:** o usuário aperta Esc no primeiro segundo.
+
+**Senhas** (`WIFI-JOIN`, `MQTT-JOIN`, `MQTT-AUTH`, `NET-PASSWORD`): nunca escreva uma senha
+num arquivo nem invente uma. Peça ao usuário para digitar no terminal da placa.
+
+### 4.2 Conversa com outras placas
+A Nano não tem o rádio entre placas dos módulos `PEERS` e `PEERS-CALL`: `NEEDS PEER` dá -311. Para falar com
+outras placas, use Wi-Fi com MQTT.
+
+### 4.3 Palavras que existem, mas não funcionam na Nano
+- **-310:** `PEER-*`, `BLE-*`, `BOOT-BLE-CONFIG`, `WIFI-SETUP`, `WIFI-SETUP-OFF`, `RGB-*`, `RGB!`, `TOUCH@` e
+  `TOUCH-OFF`. Sem o recurso `NET`, também `NET-ON`, `NET-PASSWORD` e `NET-PASSWORD?`.
+- **-300:** `MQTT-CA`, e `BOOT-BLE` com valor diferente de 0.
+- **-304:** `DOWNLOAD`.
+
+O recurso pode ser conferido antes: `S" NET" HAS?` devolve a flag.
+
+---
+
+## 5. Palavras que NÃO existem no AIA-FORTH
+
+| Não existe | Use |
+|---|---|
+| `R1@` `R2@` (ler fundo da pilha de retorno) | guarde em `VARIABLE`, ou reorganize: só o topo (`R@`) é acessível |
+| `-ROT` | `ROT ROT` |
+| `NOT` | `0=` |
+| `ENDIF` | `THEN` |
+| `CELL` `CELL-` | `1 CELLS` · `1 CELLS -` |
+| `2VARIABLE` `2CONSTANT` | `CREATE nome 2 CELLS ALLOT` |
+| `D+` `D.` e números duplos em geral | trabalhe em 32 bits (`*/` para escalas) |
+| `K` | guarde o índice externo numa `VARIABLE` |
+| `FOR ... NEXT` | `n 0 DO ... LOOP` |
+| `LOCALS|` `{ ... }` (variáveis locais) | `VARIABLE` ou palavras menores |
+| `BOUNDS` | `OVER + SWAP` |
+| `ON` `OFF` | `TRUE nome !` · `FALSE nome !` |
+| `0>=` | `0< 0=` |
+| `?LEAVE` | `IF LEAVE THEN` |
+| `UNDER+` `2ROT` `PERFORM` `NOOP` `UMIN` `TIMES` | escreva com as palavras da seção 3 |
+| `F.` `F+` e todo ponto flutuante | inteiros |
+| `ALLOCATE` `FREE` | `CREATE ... ALLOT` ou `BUFFER:` |
+| `[IF]` `[ELSE]` `[THEN]` | `HAS?` em tempo de execução |
+| `SQRT` | escreva a sua, em inteiros |
+| `SERVO-*` `MOTOR-*` `DELAY` | não há biblioteca pronta: escreva com `PWM-SETUP`, `PWM!`, `MS` |
+
+Erro comum de IA: chamar `MQTT-READ`, `MQTT-SUB` ou `MQTT-JOIN` com outra quantidade de argumentos.
+Confira a seção 4.
+
+---
+
+## 6. Como escrever sem errar a pilha
+
+- **Uma palavra, uma tarefa, até 3 itens.** Se precisar de 4 ou mais, crie palavras auxiliares.
+- **Comentário de pilha no fim de cada linha** do corpo. Ao terminar, a última linha tem de bater com o
+  lado direito do comentário da palavra.
+- **Os dois lados do `IF`** deixam a pilha igual. Cada volta do laço deixa a pilha igual.
+- **Valor usado em várias partes da palavra** (um número de braço, por exemplo): guarde numa
+  `VARIABLE` (`ARM-ID !` no começo, `ARM-ID @` onde precisar) em vez de `2 PICK` repetido.
+- **Cuidado com `DUP` + `PICK`:** `DUP 90 0 2 PICK ARM-MOVE` deixa um item a mais. Faça a conta.
+
+---
+
+## 7. Modelo completo (testado no `aia-forth.exe`)
+
+```forth
+MODULE SERVO
+NEEDS PWM
+\ Hobby servo driver: 50 Hz, 12 bits (0..4095 = 20 ms)
+50  CONSTANT SERVO-HZ
+12  CONSTANT SERVO-BITS
+102 CONSTANT SERVO-DUTY-0     \ 0.5 ms = 0 degrees
+512 CONSTANT SERVO-DUTY-180   \ 2.5 ms = 180 degrees
+
+: SERVO-INIT ( pin -- )
+  >R SERVO-HZ SERVO-BITS R> PWM-SETUP ;   \ ( hz bits pin )
+
+: ANGLE>DUTY ( angle -- duty )
+  0 MAX 180 MIN                      \ ( angle' )
+  SERVO-DUTY-180 SERVO-DUTY-0 - 180 */  \ ( offset )
+  SERVO-DUTY-0 + ;                   \ ( duty )
+
+: SERVO! ( angle pin -- )
+  SWAP ANGLE>DUTY SWAP PWM! ;        \ ( duty pin ) -> ( )
+
+: SERVO-STEP ( from to -- from' )
+  OVER < IF 1- ELSE 1+ THEN ;        \ ( from' ) one degree toward to
+
+\ Move from -> to, one degree every ms milliseconds
+: SERVO-RAMP ( from to ms pin -- )
+  >R >R                              \ ( from to )      R: ( pin ms )
+  BEGIN 2DUP <> WHILE                \ ( from to )
+    SWAP OVER SERVO-STEP             \ ( to from' )
+    DUP R> R@ SWAP >R                \ ( to from' from' pin ) R: ( pin ms )
+    SERVO!                           \ ( to from' )
+    R@ MS                            \ ( to from' )
+    SWAP                             \ ( from' to )
+  REPEAT
+  2DROP R> DROP R> DROP ;
+END-MODULE
+```
+
+Saída real do teste (`88 92 5 13 SERVO-RAMP`): `PWM!` no pino 13 com 304, 307, 309, 311 (89° a 92°), e a
+pilha vazia no fim (`.S` → `<0>`).
+
+Os números do modelo (50 Hz, 102, 512) são do servo, não da montagem, por isso podem ser constantes.
+Pinos e ângulos da montagem vão no bloco 0.
+
+---
+
+## 8. Como testar (obrigatório antes de dizer "pronto")
+
+### 8.1 Se você roda programas no computador do usuário
+O `aia-forth.exe` (na pasta do pacote) é o mesmo Forth da placa, rodando no PC. No PC as
+palavras da placa dão -310, então carregue antes o simulador abaixo, que troca cada uma por uma que
+**mostra** o que faria. Grave como `simula-placa.fs`:
+
+```forth
+\ Simulated board words for testing on the PC (aia-forth.exe)
+: NEEDS ( "name" -- )  PARSE-NAME 2DROP ;   \ every resource is simulated on the PC
+: GPIO-OUTPUT ( pin -- )  ." [GPIO-OUTPUT " . ." ]" CR ;
+: GPIO! ( value pin -- )  ." [GPIO! pin " . ." = " . ." ]" CR ;
+: PWM-SETUP ( freq bits pin -- )  ." [PWM-SETUP pin " . ." bits " . ." hz " . ." ]" CR ;
+: PWM! ( value pin -- )  ." [PWM! pin " . ." = " . ." ]" CR ;
+: PWM-STOP ( pin -- )  ." [PWM-STOP " . ." ]" CR ;
+: MS ( u -- )  DROP ;
+```
+
+Para outras palavras da placa (MQTT, ADC...), acrescente simulações no mesmo estilo, com a mesma pilha
+da seção 4.
+
+Rode, na pasta dos arquivos (o programa lê comandos da entrada):
+
+```
+(echo INCLUDE simula-placa.fs & echo INCLUDE meu-modulo.fs & echo 13 SERVO-INIT & echo .S & echo BYE) | aia-forth.exe
+```
+
+**Teste também os caminhos com dados chegando,** não só a carga do módulo. A simulação de uma
+palavra de entrada tem de entregar dados de verdade, por exemplo uma mensagem MQTT:
+
+```forth
+: MQTT-READ ( tb tc db dc -- nt nd flag )
+  DROP S" 1 ARM-REST" ROT SWAP MOVE  2DROP  8 10 TRUE ;  \ topic 8 bytes, data 10 bytes
+```
+
+**Passa quando:** nenhuma linha com `?` (palavra desconhecida ou erro), as chamadas simuladas mostram os
+valores esperados e o `.S` final mostra `<0>`. Teste cada palavra que você criou, uma por uma, com
+`.S` depois de cada uma.
+
+### 8.2 Se você não roda programas (chat no navegador)
+Faça o teste no papel: para cada palavra, escreva a pilha depois de cada linha (como no modelo) e confira
+cada palavra usada contra as seções 3 e 4. Na entrega, diga claramente: **"não testado no aia-forth.exe;
+conferido só no papel"**. O editor do AIA-FORTH vai conferir ao receber.
+
+---
+
+## 9. Formato da entrega
+
+1. Lista das palavras do AIA-FORTH que você usou, cada uma com a pilha **copiada deste arquivo**.
+2. Os arquivos `.fs`, cada um completo, com o nome do arquivo antes.
+3. O bloco 0, se houver (16 × 64, sem acentos).
+4. O resultado do teste (a saída do `aia-forth.exe`) ou a frase da seção 8.2.
+5. Perguntas e conflitos com as regras, se houver (seção 0, item 5).
+
+Não entregue programa em outra linguagem dizendo que é Forth. Programa para o PC (simulador, tela,
+controle) pode existir, mas é separado e não substitui o módulo Forth.
