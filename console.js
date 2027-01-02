@@ -16,6 +16,19 @@ const BANNER = 'AIA-FORTH 0.1';        // a placa (re)comecou
 
 const FIM = /(ok|\(-?\d+\))[ \t\n\r\f\v]*$/;          // cada linha termina em "ok" ou num erro "(-13)"
 const ERRO = /\((-?\d+)\)[ \t\n\r\f\v]*$/;
+// 01/01/2027: a resposta chega aos pedacos, e o texto de um modulo pode ter "(0)" ou "ok" bem onde um pedaco acaba. Por isso
+// o fim se reconhece pela forma exata que a placa escreve: " ok" e fim de linha, ou "palavra ? mensagem (-13)" e fim de linha.
+const FIM_ERRO = /\? ?[^\n]*\(-?\d+\)[ \t\r]*\n\s*$/, FIM_LINHA = / ok[ \t\r]*\n\s*$/;
+const FIM_DUMP = /(?:^|\n)[ \t\r]*ok[ \t\r]*\n\s*$/;     // o DUMP mostra o texto ao lado dos numeros: o "ok" vem sozinho na linha
+const acabou = r => { r = r.slice(-400); return FIM_LINHA.test(r) || FIM_ERRO.test(r); };
+const acabouDump = r => { r = r.slice(-400); return FIM_DUMP.test(r) || FIM_ERRO.test(r); };
+// LIST-MODULE: o texto vai do MODULE ao END-MODULE; o erro e uma linha so, a resposta inteira.
+const acabouModulo = r => {
+  if (FIM_TEXTO.test(r.slice(-300).replace(/\r/g, '')) && /\n[ \t\r]*$/.test(r.slice(-20))) return true;
+  const t = texto(r).trim();
+  return FIM_ERRO.test(r.slice(-400)) && !t.includes('\n') && !/^MODULE\s/.test(t);
+};
+const fimDe = linha => /^\s*LIST-MODULE\s+\S+\s*$/i.test(linha) ? acabouModulo : /\bDUMP\s*$/i.test(linha) ? acabouDump : acabou;
 const PILHA = /<(-?\d+)>\s*([\s\S]*?)\s*ok\s*$/;
 const MARCA_PAROU = '\x1b]777;aia:parou\x07', MARCA_SAIU = '\x1b]777;aia:saiu\x07', MARCA_PARADO = '\x1b]777;aia:parado\x07';
 const TELA = /\x1b\]777;aia:tela;([^\x07]*)\x07/y;   // tela virtual (modulo SCREEN), em texto
@@ -379,7 +392,7 @@ class Console {
       this.emite({ ev: 'saida', texto: this.tx(b) }); this._olha(b); this.ultimo = agora();
       if (this.devendo) {
         this.restoDev = (this.restoDev + b).slice(-4096);
-        if (FIM.test(this.restoDev)) this.devendo = false;   // o "ok" da palavra interrompida
+        if (acabou(this.restoDev)) this.devendo = false;   // o "ok" da palavra interrompida
       }
       return;
     }
@@ -399,7 +412,7 @@ class Console {
       const b = await this.alvo.le();
       if (b) {
         this.emite({ ev: 'saida', texto: this.tx(b) }); r = (r + b).slice(-4096); limite = agora() + ESPERA;
-        if (FIM.test(r.slice(-96))) break;
+        if (acabou(r)) break;
       } else if (this.parar) return false;
     }
     this.devendo = false;
@@ -479,6 +492,7 @@ class Console {
     if (this.alvo.placa && linha.trim().toUpperCase() === 'BYE') return this._reinicia(linha, mostrar);
     await this.alvo.escreve(textoParaBytes(linha + '\r\n'));
     let r = '', mostrado = 0, limite = agora() + ESPERA, avisou = false;
+    const fim = fimDe(linha);
     const enviado = agora();
     while (agora() < limite) {
       const b = await this.alvo.le();
@@ -490,7 +504,7 @@ class Console {
         continue;
       }
       r += b; limite = agora() + ESPERA;
-      if (FIM.test(r.slice(-96))) break;           // o "ok" so pode estar no fim
+      if (fim(r)) break;                           // o "ok" so pode estar no fim
       if (mostrar) {                               // palavra demorada: mostra o que ja chegou
         this.emite({ ev: 'saida', texto: this.tx(r.slice(mostrado)) }); mostrado = r.length;
         if (r.length > 65536) { r = r.slice(-4096); mostrado = r.length; }
@@ -498,7 +512,7 @@ class Console {
     }
     if (mostrar && r.length > mostrado) this.emite({ ev: 'saida', texto: this.tx(r.slice(mostrado)) });
     this._olha(r);
-    if (!FIM.test(r)) return [texto(r), null];
+    if (!fim(r)) return [texto(r), null];
     const e = ERRO.exec(r);
     return [texto(r), e ? parseInt(e[1], 10) : 0];
   }
@@ -837,7 +851,7 @@ class Console {
     if (this.mosaico) {
       [t] = await this.troca(`LIST-MODULE ${nome}`, false);
       if (this.cortada) return { texto: null, erro: T('mosaico_module_too_big') };
-    } else t = texto(await this._leAte(`LIST-MODULE ${nome}`, r => FIM_TEXTO.test(r.slice(-300).replace(/\r/g, '')) || ERRO.test(r.slice(-300))));
+    } else t = texto(await this._leAte(`LIST-MODULE ${nome}`, acabouModulo));
     if (FIM_TEXTO.test(t)) {
       t = t.replace(/\s*ok\s*$/, '');
       if (this.mosaico) t = t.replace(/^ $/gm, '');      // a linha em branco foi como um espaco
